@@ -29,6 +29,12 @@ Popisy deseti spolupracujících institucí (UPCE, SFÉRA, město Pardubice, Cze
 - **Rozvojový fond Pardubického kraje**: Odbor rozvoje a investic souhlasí, aby byl na webu zmíněn, ale chybí podrobnosti.
 - **Rozpory v podkladech, které vyřeší formuláře**: počet cirkulárních skenů (3 nebo 4), zodpovědná organizace u Objev skryté skvosty II, konečná čísla DigCompEdu, počty památek u Hradů a zámků II.
 
+### Provoz po předání (rozhodne kraj)
+
+- **Hosting**: Vercel (tarif Pro), vlastní server kraje, nebo jiný hosting v EU. Web je statický, funguje kdekoli; bezpečnostní hlavičky je pak potřeba nastavit na serveru (viz `docs/BEZPECNOST.md`).
+- **Správa kódu**: GitHub, vlastní Git server kraje (GitLab, Gitea, Azure DevOps), nebo složka na síťovém disku kraje s lokálním Gitem. Úpravy přes Claude Code fungují ve všech variantách; liší se jen způsob zveřejnění (automaticky po uložení, nebo nahráním složky `dist/` na server). Bez Gitu chybí historie změn a návrat k předchozí verzi, proto ho doporučujeme aspoň lokálně, se zálohou složky.
+- Podle rozhodnutí se upraví nasazení a závěrečný návod pro kraj.
+
 ### Bezpečnost
 
 Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kraj musí posoudit hosting (Vercel, nebo vlastní server), smlouvu o zpracování osobních údajů, veřejný repozitář, dvoufázové ověření účtů, ochranu náhledů a kontakt pro `security.txt`.
