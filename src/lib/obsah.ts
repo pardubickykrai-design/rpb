@@ -33,6 +33,8 @@ export function sklonuj(pocet: number, tvary: [string, string, string]): string 
   return `${pocet} ${tvary[2]}`;
 }
 
+export const kratkyNazevTematu = (t: Tema) => t.data.kratky_nazev ?? t.data.nazev;
+
 export const zobrazovanyNazev = (p: Projekt) => p.data.kratky_nazev ?? p.data.nazev;
 
 /** Barva textu na tematické ploše. */

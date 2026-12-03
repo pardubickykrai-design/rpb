@@ -1,7 +1,8 @@
 ---
 nazev: "HSOÚ (hospodářsky a sociálně ohrožená území)"
 kratky_nazev: "HSOÚ"
-tema: "problemove-regiony"
+tema: "rozvoj-regionu"
+podskupina: "specificky-pristup"
 typ: "oblast"
 perex: "Kraj systematicky podporuje regiony se specifickými socioekonomickými výzvami. Na Českotřebovsku, Moravskotřebovsku, Svitavsku a Králicku staví na spolupráci místních aktérů."
 cil: "Snížit rozdíly mezi částmi kraje a posílit jeho vyvážený rozvoj cílenou podporou ekonomicky a demograficky slabších oblastí."

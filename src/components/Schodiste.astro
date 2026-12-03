@@ -1,6 +1,6 @@
 ---
 // Infografika na úvodní stránce: šest tematických dlaždic seřazených do schodiště (identita v3, MASTER 6.1).
-import { sklonuj, textNaPlose, type TemaSPolozkami } from '../lib/obsah';
+import { kratkyNazevTematu, sklonuj, textNaPlose, type TemaSPolozkami } from '../lib/obsah';
 
 interface Props {
   temata: TemaSPolozkami[];
@@ -37,7 +37,7 @@ const poradi = [...temata].sort(
       >
         <span class="dlazdice__cislo" aria-hidden="true">{tema.data.cislo}</span>
         <span class="dlazdice__text">
-          <span class="dlazdice__nazev">{tema.data.nazev}</span>
+          <span class="dlazdice__nazev">{kratkyNazevTematu(tema)}</span>
           <span class="dlazdice__pocty">{pocty}</span>
         </span>
       </a>

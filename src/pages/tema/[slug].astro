@@ -20,6 +20,12 @@ export async function getStaticPaths() {
 const { polozka, predchozi, dalsi } = Astro.props;
 const { tema, projekty, oblasti } = polozka;
 const vse = [...projekty, ...oblasti];
+// Položky v pojmenovaných podskupinách se zobrazí ve vlastním bloku pod hlavními.
+const hlavniProjekty = projekty.filter((p) => !p.data.podskupina);
+const hlavniOblasti = oblasti.filter((p) => !p.data.podskupina);
+const podskupiny = tema.data.podskupiny
+  .map((ps) => ({ ...ps, projekty: projekty.filter((p) => p.data.podskupina === ps.id), oblasti: oblasti.filter((p) => p.data.podskupina === ps.id) }))
+  .filter((ps) => ps.projekty.length + ps.oblasti.length > 0);
 const skupiny = CILOVE_SKUPINY.map((c) => ({ id: c, pocet: vse.filter((p) => p.data.cilove_skupiny.includes(c)).length })).filter(
   (s) => s.pocet > 0,
 );
@@ -63,29 +69,48 @@ const skupiny = CILOVE_SKUPINY.map((c) => ({ id: c, pocet: vse.filter((p) => p.d
       </div>
     )}
 
-    {projekty.length > 0 && (
+    {hlavniProjekty.length > 0 && (
       <section class="blok" aria-labelledby="neinvesticni-projekty">
         <div class="blok__hlava">
-          <h2 id="neinvesticni-projekty">{projekty.length === 1 ? 'Neinvestiční projekt' : 'Neinvestiční projekty'}</h2>
+          <h2 id="neinvesticni-projekty">{hlavniProjekty.length === 1 ? 'Neinvestiční projekt' : 'Neinvestiční projekty'}</h2>
           <p>Realizace činností a služeb, ne pořízení majetku</p>
         </div>
         <div class="blok__projekty">
-          {projekty.map((p) => <ProjektKarta projekt={p} tema={tema} />)}
+          {hlavniProjekty.map((p) => <ProjektKarta projekt={p} tema={tema} />)}
         </div>
       </section>
     )}
 
-    {oblasti.length > 0 && (
+    {hlavniOblasti.length > 0 && (
       <section class="blok" aria-labelledby="dalsi-oblasti">
         <div class="blok__hlava">
           <h2 id="dalsi-oblasti">Další řešené oblasti</h2>
           <p>Dlouhodobé činnosti bez pevného začátku a konce</p>
         </div>
         <div class="blok__oblasti">
-          {oblasti.map((p) => <OblastKarta projekt={p} tema={tema} />)}
+          {hlavniOblasti.map((p) => <OblastKarta projekt={p} tema={tema} />)}
         </div>
       </section>
     )}
+
+    {podskupiny.map((ps) => (
+      <section class="blok blok--podskupina" aria-labelledby={`podskupina-${ps.id}`} style={`--barva:${tema.data.barva}`}>
+        <div class="blok__hlava blok__hlava--podskupina">
+          <h2 id={`podskupina-${ps.id}`}>{ps.nazev}</h2>
+          {ps.popis && <p>{ps.popis}</p>}
+        </div>
+        {ps.projekty.length > 0 && (
+          <div class="blok__projekty">
+            {ps.projekty.map((p) => <ProjektKarta projekt={p} tema={tema} />)}
+          </div>
+        )}
+        {ps.oblasti.length > 0 && (
+          <div class="blok__oblasti">
+            {ps.oblasti.map((p) => <OblastKarta projekt={p} tema={tema} />)}
+          </div>
+        )}
+      </section>
+    ))}
 
     <p class="prazdne" hidden>
       Pro tuto cílovou skupinu zde žádný projekt není.
@@ -190,6 +215,9 @@ const skupiny = CILOVE_SKUPINY.map((c) => ({ id: c, pocet: vse.filter((p) => p.d
   .blok__hlava { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
   .blok__hlava h2 { font-size: clamp(26px, 3vw, 34px); font-stretch: 110%; letter-spacing: -0.02em; }
   .blok__hlava p { font-size: 14px; color: var(--text-2); }
+  .blok--podskupina { padding: 28px; border-radius: var(--radius); background: color-mix(in srgb, var(--barva) 9%, var(--papir)); }
+  .blok__hlava--podskupina { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .blok__hlava--podskupina p { max-width: 720px; font-size: 15px; line-height: 1.5; }
   .blok__projekty { display: flex; flex-direction: column; gap: 20px; }
   .blok__oblasti { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
