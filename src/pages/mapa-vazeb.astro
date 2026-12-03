@@ -12,7 +12,7 @@ const organizace = (await getCollection('organizace')).sort((a, b) => a.data.por
 const radky = organizace
   .map((o) => {
     const bunky = temata.map((t) => {
-      const vTematu = projekty.filter((p) => p.data.tema === t.id && p.data.organizace.some((x) => x.id.id === o.id));
+      const vTematu = projekty.filter((p) => (p.data.tema === t.id || p.data.dalsi_temata.includes(t.id)) && p.data.organizace.some((x) => x.id.id === o.id));
       const vede = vTematu.filter((p) => p.data.organizace.some((x) => x.id.id === o.id && x.role === 'vedouci')).length;
       return { t, pocet: vTematu.length, vede };
     });

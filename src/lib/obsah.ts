@@ -12,12 +12,12 @@ export interface TemaSPolozkami {
 const podlePoradi = (a: Projekt, b: Projekt) =>
   a.data.poradi - b.data.poradi || a.data.nazev.localeCompare(b.data.nazev, 'cs');
 
-/** Všech šest témat v pořadí podle čísla, každé s projekty a oblastmi. Počty se vždy počítají z dat. */
+/** Všech šest témat v pořadí podle čísla, každé s projekty a oblastmi (včetně položek, které sem patří jako další téma). Počty se vždy počítají z dat. */
 export async function nactiTemata(): Promise<TemaSPolozkami[]> {
   const temata = (await getCollection('temata')).sort((a, b) => a.data.cislo - b.data.cislo);
   const polozky = (await getCollection('projekty')).sort(podlePoradi);
   return temata.map((tema) => {
-    const vTematu = polozky.filter((p) => p.data.tema === tema.id);
+    const vTematu = polozky.filter((p) => p.data.tema === tema.id || p.data.dalsi_temata.includes(tema.id));
     return {
       tema,
       projekty: vTematu.filter((p) => p.data.typ === 'projekt'),

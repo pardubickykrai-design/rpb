@@ -16,14 +16,15 @@ Formulářů bylo rozesláno 8. Vrátily se 3 (01 Odbor rozvoje a investic, 03 O
 | 05 | DSVČ (vč. EBCB a EBFO) | Hrady a zámky nás spojují II, Objev skryté skvosty II, Poznávací cesty, Kongresová turistika, Filmová turistika, popis organizace |
 | 06 | CCV Pardubice | DigCompEdu, role v IDZ, popis organizace |
 | 07 | IEVA | ReSAO (RRA PK uvádí, že projekt skončil), popis organizace |
-| 08 | TPZ PK | Zaměstnanost (v podkladu jen jedna věta), popis organizace |
+| 08 | TPZ PK | Zaměstnanost, popis organizace. Finální publikace (22. 10. 2026) uvádí, že TPZ PK v letech 2024 až 2026 nerealizoval žádný projekt, a mezi institucemi ho už neuvádí. Formulář proto nejspíš není potřeba; rozhodnout s krajem, zda Zaměstnanost na webu ponechat. |
 | bez formuláře | P-PINK | CHEERS4EU, Cirkulární hub, AI Talentový program, Podpora podnikání a podnikavosti, popis organizace. Formulář nevznikl, P-PINK si měl projekty projít interně. |
 
 Popisy deseti spolupracujících institucí (UPCE, SFÉRA, město Pardubice, CzechInvest, CzechTrade, KHK PK, Eurocentrum, CRR, TA ČR, API) a East Bohemian Airport jsou převzaté z podkladu a nikdo je zatím neověřil. U AKADEMIE Libchavy popis chybí úplně.
 
 ### Rozhodnutí, která čekají na objednatele
 
-- **Číslování témat**: HTML identita v3 (3 = Vzdělávání, 4 = Rozvoj regionů) se liší od exportu `RPB.pdf` (3 = Problémové regiony, 4 = Vzdělávání). Web je zatím podle HTML.
+- **Koordinační platforma**: finální publikace ji popisuje jako návrh Koordinační rady RPB. Ověřit u kraje, zda ji na webu představit (objednávka ji zmiňuje v bodě 4).
+- **Zaměstnanost a TPZ PK**: viz formulář 08 výše.
 - **Cílové skupiny mimo číselník**: Poznávací cesty (Média, Cestovní kanceláře, Zahraničí) a Filmová turistika (Filmaři) nemají žádnou ze sedmi skupin a ve filtru podle skupiny se neobjeví. Návrh: přiřadit k Podnikatelům a MSP.
 - **Navazující projekty jako samostatné položky**: Podpora dostupnosti sociálních služeb II a III a SMART akcelerátor+ II. Zatím jsou jen v poznámce u původního projektu, chybí k nim perex a u II a III rozpočet.
 - **Rozvojový fond Pardubického kraje**: Odbor rozvoje a investic souhlasí, aby byl na webu zmíněn, ale chybí podrobnosti.
@@ -76,6 +77,9 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 | 3. 12. 2026 | Mapa vazeb je matice organizace × téma (počet projektů, označení vedoucí role), ne síťový graf. | Zadání nechávalo volbu otevřenou. Matice je čitelnější na mobilu a je zároveň přístupnou tabulkou. |
 | 3. 12. 2026 | Přibyla stránka Cílové skupiny (rozcestník) a texty stránek O iniciativě, Kontakty a Zdroje jsou v Markdown souborech v `src/content/stranky/`. | Cílové skupiny jsou podle identity v3 položkou hlavní navigace. Textové soubory může kraj upravovat stejně jako projekty. |
 | 3. 12. 2026 | Na stránkách organizací se místo log zobrazují zkratky. | Loga se podle zadání smí použít jen se svolením organizací. |
+| 3. 12. 2026 | Témata jsou očíslovaná podle finální publikace z 22. 10. 2026: 1 Rozvoj regionů, 2 Podnikání a inovace, 3 Vzdělávání, 4 Sociální věci, 5 Cestovní ruch, 6 Udržitelnost a cirkulární ekonomika. Barvy zůstaly u témat. | Finální publikace je zdroj, podle kterého kraj web kontroluje. Dřívější rozpor mezi identitou v3 a `RPB.pdf` tím odpadá. |
+| 3. 12. 2026 | IDZ se zobrazuje ve Vzdělávání i v Podnikání a inovacích (nové pole `dalsi_temata`). V katalogu je jednou, filtr ho najde u obou témat. | Finální publikace ho uvádí v obou tématech, protože rozvíjí i podnikavost žáků. |
+| 3. 12. 2026 | Zaměstnanost přepsána podle finální publikace (TPZ PK založen 2016, cíl, současná činnost). Věta o tom, že pakt nerealizoval žádný projekt, na web nešla. | Text v předchozím podkladu měl jen jednu větu. Negativní hodnocení partnera nepatří na web bez souhlasu kraje. |
 | 3. 12. 2026 | Texty pro veřejnost: O iniciativě a panel Kam směřujeme bez interních pojmů (místo „Fáze 1: Mapování“ srozumitelný popis), role organizací „Vede“, „Spolupracuje (krajská organizace)“ a „Spolupracuje (partner)“ místo „spolupráce interní/externí“, u projektů jen datum aktualizace nebo zdroj údajů. | Web má být srozumitelný cílovým skupinám a připravený ke zveřejnění. |
 
 ## 3. Výsledky testování (3. 12. 2026)

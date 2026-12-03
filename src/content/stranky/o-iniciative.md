@@ -12,7 +12,7 @@ Pardubický kraj proto vytvořil Region příležitostí a budoucnosti. Na jedno
 
 ## Co na webu najdete
 
-- **Šest témat**: Udržitelnost a cirkulární ekonomika, Podnikání a inovace, Vzdělávání, Rozvoj regionů Pardubického kraje, Cestovní ruch a Sociální věci.
+- **Šest témat**: Rozvoj regionů Pardubického kraje, Podnikání a inovace, Vzdělávání, Sociální věci, Cestovní ruch a Udržitelnost a cirkulární ekonomika.
 - **Neinvestiční projekty**, které mají jasný začátek a konec, konkrétní cíle a vlastní rozpočet.
 - **Další řešené oblasti**, tedy dlouhodobé činnosti bez pevného konce, například podpora podnikání nebo filmová turistika.
 - **Instituce**, které projekty vedou nebo se na nich podílejí, od krajských organizací po státní agentury.

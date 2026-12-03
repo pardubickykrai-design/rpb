@@ -2,6 +2,7 @@
 nazev: "IDZ (Implementace dlouhodobého záměru)"
 kratky_nazev: "IDZ"
 tema: "vzdelavani"
+dalsi_temata: ["podnikani-a-inovace"]
 typ: "projekt"
 perex: "Hlavní nástroj kraje pro naplňování priorit ve vzdělávání. Zvyšuje kvalitu výuky a propojuje školy, jejich zřizovatele a zaměstnavatele."
 cil: "Naplňovat Dlouhodobý záměr vzdělávání a rozvoje vzdělávací soustavy Pardubického kraje a Krajský akční plán III opatřeními, která zvyšují kvalitu, dostupnost a relevanci vzdělávání."

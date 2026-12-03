@@ -1,7 +1,7 @@
 ---
 nazev: "Rozvoj regionů Pardubického kraje"
 kratky_nazev: "Rozvoj regionů"
-cislo: 4
+cislo: 1
 barva: "#7445A8"
 barva_plocha: "#7445A8"
 uvod: "Kraj se věnuje rozvoji celého svého území a regionům se specifickými potřebami poskytuje cílenou podporu. Koordinaci zajišťuje Odbor rozvoje a investic spolu s Regionální rozvojovou agenturou Pardubického kraje."

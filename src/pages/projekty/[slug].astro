@@ -28,6 +28,7 @@ const ukazObdobi = Boolean(d.obdobi?.zacatek) && zobrazit(d.overeno.harmonogram)
 const ukazFin = zobrazit(d.overeno.financovani) && (d.financovani.length > 0 || d.rozpocet);
 const zdroje = d.financovani.map((f) => ({ id: f.id, z: fin.get(f.id) })).filter((x) => x.z);
 const podobnePolozky = podobne(projekt, vse);
+const dalsiTemata = d.dalsi_temata.map((id) => temata.find((t) => t.id === id)!).filter(Boolean);
 const barvaTematu = (id: string) => temata.find((t) => t.id === id)?.data.barva ?? 'var(--nocni-modra)';
 const datum = d.aktualizovano
   ? new Date(d.aktualizovano).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -39,6 +40,9 @@ const datum = d.aktualizovano
       <Drobecky polozky={[{ nazev: tema.data.nazev, href: `/tema/${tema.id}/` }, { nazev: zobrazovanyNazev(projekt) }]} />
       <div class="hlava__stitky">
         <a class="hlava__tema" href={`/tema/${tema.id}/`}>{tema.data.cislo} · {tema.data.nazev}</a>
+        {dalsiTemata.map((t) => (
+          <a class="hlava__tema" href={`/tema/${t.id}/`}><span class="sr-only">Také v tématu </span>{t.data.cislo} · {t.data.nazev}</a>
+        ))}
         <span class="hlava__typ">{jeProjekt ? 'Neinvestiční projekt' : 'Další řešená oblast'}</span>
       </div>
       <h1>{d.nazev}</h1>

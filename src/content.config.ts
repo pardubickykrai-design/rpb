@@ -22,7 +22,7 @@ export const CILOVE_SKUPINY = [
   'neziskovy-sektor',
 ] as const;
 
-// overeno: potvrdila organizace; podklad: převzato z publikace nebo final.docx.
+// overeno: potvrdila organizace; podklad: převzato z publikace (finální verze z 22. 10. 2026) nebo jejích dřívějších verzí.
 // Oba stavy se zobrazují. k-overeni a nedolozeno se na web nedostanou (MASTER, kapitola 9).
 export const stavOvereni = z.enum(['overeno', 'podklad', 'k-overeni', 'nedolozeno']);
 
@@ -72,6 +72,8 @@ const projekty = defineCollection({
     nazev: z.string(),
     kratky_nazev: z.string().optional(),
     tema: z.enum(TEMATA),
+    // Další témata, kde se položka zobrazí také (např. IDZ ve Vzdělávání i v Podnikání a inovacích).
+    dalsi_temata: z.array(z.enum(TEMATA)).default([]),
     typ: z.enum(['projekt', 'oblast']),
     // id podskupiny z tématu, pokud položka patří do pojmenovaného bloku
     podskupina: z.string().optional(),

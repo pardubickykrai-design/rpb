@@ -35,7 +35,8 @@ const kratce = (d: string) => {
 };
 
 const polozky = temata.flatMap(({ tema, projekty, oblasti }) =>
-  [...projekty, ...oblasti].map((p) => {
+  // Každá položka jen jednou, pod svým hlavním tématem; další témata zná filtr.
+  [...projekty, ...oblasti].filter((p) => p.data.tema === tema.id).map((p) => {
     const d = p.data;
     const o = zobrazit(d.overeno.harmonogram) ? d.obdobi : undefined;
     const od = o?.zacatek ? mesic(o.zacatek, false) : undefined;
@@ -94,6 +95,7 @@ const ukonceno = polozky.filter((x) => x.p.data.typ === 'projekt' && x.stav === 
 const data = (x: (typeof polozky)[number]) => ({
   'data-id': x.id,
   'data-tema': x.tema.id,
+  'data-temata': [x.tema.id, ...x.p.data.dalsi_temata].join(' '),
   'data-cislo': String(x.tema.data.cislo),
   'data-poradi': String(x.p.data.poradi),
   'data-typ': x.p.data.typ,
@@ -316,7 +318,7 @@ const data = (x: (typeof polozky)[number]) => ({
 
 <script>
   type Polozka = {
-    id: string; tema: string; cislo: number; poradi: number; typ: string; cs: string[]; ved: string[]; org: string[];
+    id: string; tema: string; temata: string[]; cislo: number; poradi: number; typ: string; cs: string[]; ved: string[]; org: string[];
     fin: string[]; od: number | null; do: number | null; prubezne: boolean; stav: string; nazev: string;
   };
   const koren = document.querySelector<HTMLElement>('.katalog')!;
@@ -326,7 +328,7 @@ const data = (x: (typeof polozky)[number]) => ({
     const d = k.dataset;
     const rozdel = (s?: string) => (s ? s.split(' ').filter(Boolean) : []);
     return {
-      id: d.id!, tema: d.tema!, cislo: Number(d.cislo), poradi: Number(d.poradi), typ: d.typ!, cs: rozdel(d.cs),
+      id: d.id!, tema: d.tema!, temata: rozdel(d.temata), cislo: Number(d.cislo), poradi: Number(d.poradi), typ: d.typ!, cs: rozdel(d.cs),
       ved: rozdel(d.ved), org: rozdel(d.org), fin: rozdel(d.fin), od: d.od ? Number(d.od) : null,
       do: d.do === 'p' ? null : d.do ? Number(d.do) : null, prubezne: d.do === 'p', stav: d.stav ?? '', nazev: d.nazev ?? '',
     };
@@ -348,7 +350,7 @@ const data = (x: (typeof polozky)[number]) => ({
     const mnozina = (klic: string, hodnoty: string[], polozkove: string[]) =>
       klic === krome || hodnoty.length === 0 || hodnoty.some((h) => polozkove.includes(h));
     if (krome !== 'cil' && s.cil && !p.cs.includes(s.cil)) return false;
-    if (!mnozina('tema', s.tema, [p.tema])) return false;
+    if (!mnozina('tema', s.tema, p.temata)) return false;
     if (!mnozina('typ', s.typ, [p.typ])) return false;
     if (!mnozina('stav', s.stav, [p.stav])) return false;
     if (!mnozina('ved', s.ved, p.ved)) return false;
@@ -433,7 +435,7 @@ const data = (x: (typeof polozky)[number]) => ({
         if (!vyhovuje(p, s, klic)) return false;
         if (klic === 'cil') return p.cs.includes(hodnota);
         if (klic === 'letos') return p.do !== null && p.do >= dnes && p.do <= konecRoku;
-        const pole: Record<string, string[]> = { tema: [p.tema], typ: [p.typ], stav: [p.stav], ved: p.ved, org: p.org, fin: p.fin };
+        const pole: Record<string, string[]> = { tema: p.temata, typ: [p.typ], stav: [p.stav], ved: p.ved, org: p.org, fin: p.fin };
         return pole[klic]?.includes(hodnota);
       }).length;
       el.textContent = String(pocet);
