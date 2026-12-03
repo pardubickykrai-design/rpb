@@ -1,4 +1,22 @@
 ---
-import Pripravujeme from '../../components/Pripravujeme.astro';
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Katalog from '../../components/Katalog.astro';
 ---
-<Pripravujeme titulek="Projekty" faze="fáze 4" />
+<Zaklad titulek="Projekty" popis="Všechny neinvestiční projekty a další řešené oblasti Regionu příležitostí a budoucnosti s filtry podle cílové skupiny, tématu, organizace, financování a období.">
+  <div class="obal stranka">
+    <Drobecky polozky={[{ nazev: 'Projekty' }]} />
+    <div class="uvod">
+      <h1>Projekty a oblasti</h1>
+      <p>Neinvestiční projekty a další řešené oblasti napříč všemi šesti tématy. Vyberte, pro koho hledáte, nebo zúžte výběr filtry. Přepnutím na harmonogram uvidíte, kdy který projekt probíhá.</p>
+    </div>
+    <Katalog />
+  </div>
+</Zaklad>
+
+<style>
+  .stranka { display: flex; flex-direction: column; gap: 24px; padding-block: 32px 72px; }
+  .uvod { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  h1 { font-size: clamp(36px, 5vw, 56px); }
+  .uvod p { color: var(--text-perex); line-height: 1.55; }
+</style>

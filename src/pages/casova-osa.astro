@@ -1,4 +1,22 @@
 ---
-import Pripravujeme from '../components/Pripravujeme.astro';
+import Zaklad from '../layouts/Zaklad.astro';
+import Drobecky from '../components/Drobecky.astro';
+import Katalog from '../components/Katalog.astro';
 ---
-<Pripravujeme titulek="Časová osa" faze="fáze 4" />
+<Zaklad titulek="Časová osa" popis="Kdy který neinvestiční projekt v Pardubickém kraji začíná a končí, co probíhá souběžně a co se chystá.">
+  <div class="obal stranka">
+    <Drobecky polozky={[{ nazev: 'Časová osa' }]} />
+    <div class="uvod">
+      <h1>Časová osa projektů</h1>
+      <p>Na první pohled uvidíte, kdy který projekt začíná a končí, co probíhá souběžně a co se v kraji chystá. Další řešené oblasti nemají pevný konec, proto jsou označené jako průběžné.</p>
+    </div>
+    <Katalog pohled="harmonogram" />
+  </div>
+</Zaklad>
+
+<style>
+  .stranka { display: flex; flex-direction: column; gap: 24px; padding-block: 32px 72px; }
+  .uvod { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  h1 { font-size: clamp(36px, 5vw, 56px); }
+  .uvod p { color: var(--text-perex); line-height: 1.55; }
+</style>
