@@ -30,7 +30,8 @@ const skupiny = { 'primy-vliv': 'S přímým vlivem kraje', spolupracujici: 'Spo
     <p class="stitek">Fáze 2 · interní stránka</p>
     <h1>Kontrola dat</h1>
     <p class="uvod">
-      Všechny údaje převzaté z publikace a z podkladu final.docx (stav „podklad“). Žluté poznámky jsou místa k ověření
+      Ověřeno formulářem: {radky.filter((r) => r.p.data.overeno.popis === 'overeno').length} z {radky.length} položek.
+      Údaje z publikace a z podkladu final.docx, u ověřených položek aktualizované podle formulářů od organizací. Žluté poznámky jsou místa k ověření
       nebo rozhodnutí a na webu se nezobrazí. Celkem {radky.length} položek, {organizace.length} organizací,
       {pocetPoznamek} poznámek k ověření. Stav projektu je dopočítaný k dnešnímu dni.
     </p>
@@ -52,6 +53,9 @@ const skupiny = { 'primy-vliv': 'S přímým vlivem kraje', spolupracujici: 'Spo
                 <span class="typ">{p.data.typ === 'projekt' ? 'Projekt' : 'Oblast'}</span>
                 <h3>{p.data.nazev}</h3>
                 <code>{p.id}.md</code>
+                {p.data.overeno.popis === 'overeno'
+                  ? <span class="overeni overeni--ano">Ověřeno formulářem {p.data.aktualizovano}</span>
+                  : <span class="overeni">Jen podklad, čeká na formulář</span>}
               </header>
               <dl>
                 <dt>Perex</dt><dd>{p.data.perex} <small>({p.data.perex.length} znaků)</small></dd>
@@ -117,6 +121,8 @@ const skupiny = { 'primy-vliv': 'S přímým vlivem kraje', spolupracujici: 'Spo
   dt { font-weight: 700; color: var(--text-2); }
   dd { margin: 0; }
   small { color: var(--text-2); }
+  .overeni { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: #FFF4D6; font: 700 12px var(--font-text); }
+  .overeni--ano { background: #DFF2E6; color: #1E5C36; }
   .stav { margin-left: 10px; padding: 2px 8px; border-radius: 999px; background: var(--papir); font-size: 12px; font-weight: 700; }
   .telo { font-size: 15px; border-top: 1px solid var(--linka); padding-top: 12px; }
   .telo :global(h2) { font-size: 16px; font-family: var(--font-text); font-stretch: normal; letter-spacing: 0; margin: 8px 0 4px; }

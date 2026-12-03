@@ -16,6 +16,8 @@ obdobi:
 financovani: [opz-plus, pardubicky-kraj]
 rozpocet: "Celkem 12 490 470 Kč: ESF+ 11 865 946 Kč, Pardubický kraj 624 523 Kč"
 nastroje: ["Poradenství a konzultace", "Networking", "Monitoring a analýzy", "Policy learning", "Výměna dobré praxe", "Platformy a pracovní skupiny"]
+overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
+aktualizovano: "2026-11-27"
 poradi: 40
 ---
 
@@ -25,3 +27,11 @@ poradi: 40
 - Propojování systému OSPOD a jeho metodického vedení
 - Systémová a advokační práce
 - Facilitovaná setkání OSPOD
+
+## Co už se povedlo
+
+- Zapojeno 13 z 15 OSPOD obcí s rozšířenou působností a tým OSPOD Krajského úřadu
+- 29 vyškolených facilitátorů případových intervizí, na každém zapojeném OSPOD alespoň jeden
+- 10 vzdělávacích dní a 10 facilitovaných setkání vedoucích OSPOD
+- Výzkum Katedry věd o výchově Filozofické fakulty Univerzity Pardubice: dotazníková šetření, rozhovory a sběr dat k evaluaci
+- Zahájená spolupráce s odborníky z Nizozemska

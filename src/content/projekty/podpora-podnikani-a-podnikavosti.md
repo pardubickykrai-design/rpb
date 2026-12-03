@@ -7,8 +7,8 @@ cil: "Systematicky rozvíjet podnikatelské prostředí v kraji, podporovat vzni
 cilove_skupiny: [podnikatele, obcane]
 organizace:
   - { id: pardubicky-kraj, role: vedouci }
-  - { id: p-pink, role: spoluprace-interni }
-  - { id: rra-pk, role: spoluprace-interni }
+  - { id: p-pink, role: vedouci }
+  - { id: rra-pk, role: vedouci }
 obdobi:
   zacatek: "2018"
   prubezne: true
@@ -16,7 +16,7 @@ financovani: [pardubicky-kraj, op-pik, op-tak, iti]
 rozpocet: "Pardubický kraj, P-PINK, OP PIK a OP TAK, integrované územní investice (ITI)"
 nastroje: ["Dotační politika a finanční výpomoc", "Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Networking", "Akce a události", "Monitoring a analýzy", "Multi-helix spolupráce", "Výměna dobré praxe", "Platformy a pracovní skupiny"]
 k_overeni:
-  - "Role organizací: final.docx uvádí jako zodpovědné všechny tři (kraj, P-PINK, RRA PK), podklady pro organizace uvádějí kraj jako vedoucí a P-PINK s RRA PK jako spolupráci. Na webu zatím podle podkladů pro organizace."
+  - "Role organizací podle final.docx (všechny tři zodpovědné) potvrdila RRA PK ve formuláři 04. Za kraj a P-PINK formulář chybí."
 poradi: 30
 ---
 

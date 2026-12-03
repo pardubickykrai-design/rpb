@@ -9,21 +9,25 @@ cilove_skupiny: [obcane, studenti, podnikatele, velke-podniky]
 organizace:
   - { id: rra-pk, role: vedouci }
   - { id: pardubicky-kraj, role: spoluprace-interni }
-dalsi_partneri: ["Města s finančním podílem", "Česká spořitelna", "Místní podniky s finančním podílem"]
+dalsi_partneri: ["Města Česká Třebová, Moravská Třebová, Jevíčko, Králíky a Svitavy", "Česká spořitelna", "Místní podniky s finančním podílem"]
 obdobi:
-  zacatek: "2025-09"
+  zacatek: "2025-08"
   prubezne: true
 financovani: [pardubicky-kraj]
-rozpocet: "Pardubický kraj, RRA PK, města Pardubického kraje, místní firmy a banky"
+rozpocet: "Pardubický kraj, RRA PK, pět měst Pardubického kraje, místní firmy a Česká spořitelna"
 nastroje: ["Dotační politika a finanční výpomoc", "Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Marketing", "Networking", "Stipendia", "Monitoring a analýzy", "Multi-helix spolupráce"]
+overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
+aktualizovano: "2026-12-01"
 poradi: 50
 ---
 
 ## S čím vám pomůže
 
-- Stipendia pro studenty, zahraniční stáže a pracovní projekty
+- Stipendia pro vysokoškolské i středoškolské studenty, zahraniční stáže a pracovní projekty
 - Podpora vlastních projektů s přínosem pro region
 
 ## Co už se povedlo
 
+- Ve výzvě pro akademický rok 2025/2026 podpořeno 16 vysokoškolských studentů
+- Rozšíření fondu na Králicko a Svitavsko: zapojeno 5 měst ve 4 správních obvodech a více firem
 - Úspěšný start na podzim 2025 a slavnostní zahájení, při kterém prezident ČR odpálil symbolický homerun

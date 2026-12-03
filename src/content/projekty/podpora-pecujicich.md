@@ -8,24 +8,29 @@ cil: "Posílit podporu pečujících osob a rozvoj služeb duševního zdraví v
 cilove_skupiny: [neziskovy-sektor, verejny-sektor, obcane]
 organizace:
   - { id: pardubicky-kraj, role: vedouci }
+dalsi_partneri: ["Bethany, dům pomoci, z.ú. (Centrum pro pečující Pardubice)", "Oblastní charita Ústí nad Orlicí (Centrum pro pečující Letohrad)"]
 obdobi:
   zacatek: "2025-01"
   konec: "2027-12"
 financovani: [opz-plus, pardubicky-kraj]
 rozpocet: "Celkem 28 831 674 Kč: ESF+ 22 123 985 Kč, státní rozpočet 2 382 937 Kč, Pardubický kraj 4 324 751 Kč"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Networking", "Monitoring a analýzy", "Policy learning", "Výměna dobré praxe", "Platformy a pracovní skupiny"]
+overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
+aktualizovano: "2026-11-27"
 poradi: 50
 ---
 
 ## S čím vám pomůže
 
-- Koordinace a lepší dostupnost služeb duševního zdraví
-- Podpora reformy systému péče v Pardubickém kraji
+- Centra pro pečující v Pardubicích a Letohradě: poradenství, osvětové akce a tréninky paměti
+- Tým podpory pro lidi s chováním náročným na péči v pobytových službách
+- Multidisciplinární tým a podpůrné skupiny pro rodiny s dětmi
 - Vzdělávání pracovníků sociálních služeb, zdravotnictví i samospráv
-- Komplexní podpora lidem s duševními obtížemi i jejich pečujícím
 
 ## Co už se povedlo
 
-- Vznik dvou komplexních poradenských center a týmu podpory pro klienty s náročným chováním
-- Multidisciplinární tým pro rodiny s dětmi pro včasnou intervenci a zahájená analýza potřebnosti služeb duševního zdraví
-- Destigmatizační a komunikační aktivity se zapojením ambasadorů a příprava vzdělávání pracovníků
+- Zahájila činnost dvě Centra pro pečující v Pardubicích a Letohradě
+- 14 běhů vzdělávání pro pracovníky sociálních služeb a metodická setkání sociálních pracovníků obcí a veřejných opatrovníků
+- 2 svépomocné skupiny pro rodiny s dětmi („Na cestě“ a „Mezi námi“)
+- 7 vyškolených ambasadorek duševního zdraví, 7 tematických destigmatizačních programů a pilotní program na Univerzitě Pardubice
+- 8 osvětových videí s MUDr. Markem Dvořákem

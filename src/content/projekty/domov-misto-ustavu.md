@@ -13,16 +13,20 @@ obdobi:
 financovani: [opz-plus, pardubicky-kraj]
 rozpocet: "Celkem 19 128 696 Kč: ESF+ 16 259 391 Kč, Pardubický kraj 2 869 304 Kč"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Networking", "Monitoring a analýzy", "Územní intervence", "Výměna dobré praxe"]
+overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
+aktualizovano: "2026-11-27"
 poradi: 30
 ---
 
 ## S čím vám pomůže
 
 - Podpora transformace pobytových zařízení pro děti
-- Přehodnocování situace dětí v domovech pro děti se zdravotním postižením
+- Přehodnocování situace dětí v dětských domovech a odborná podpora při náročném chování
 - Vzdělávání pracovníků pobytových zařízení a dalších odborníků
 
 ## Co už se povedlo
 
-- Průběžné přehodnocování situace všech dětí v pobytových zařízeních kraje
-- Pilotní pozice case managerů ve 3 dětských domovech
+- V roce 2026 byla dokončena fyzická transformace: všechny děti žijí v transformovaných domácnostech s celkovou kapacitou 192 míst
+- Od začátku projektu podpořeno 179 dětí, přehodnocena situace 100 dětí a uspořádáno 69 případových konferencí
+- Vzděláváním prošlo 100 pracovníků
+- Pozice case managerů ve 3 dětských domovech (Pardubice, Holice, Dolní Čermná)

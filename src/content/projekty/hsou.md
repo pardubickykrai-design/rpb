@@ -3,9 +3,9 @@ nazev: "HSOÚ (hospodářsky a sociálně ohrožená území)"
 kratky_nazev: "HSOÚ"
 tema: "problemove-regiony"
 typ: "oblast"
-perex: "Cílená podpora hospodářsky a sociálně ohrožených území kraje, která čelí vyšší nezaměstnanosti, odlivu obyvatel nebo horší dostupnosti služeb."
+perex: "Kraj systematicky podporuje regiony se specifickými socioekonomickými výzvami. Na Českotřebovsku, Moravskotřebovsku, Svitavsku a Králicku staví na spolupráci místních aktérů."
 cil: "Snížit rozdíly mezi částmi kraje a posílit jeho vyvážený rozvoj cílenou podporou ekonomicky a demograficky slabších oblastí."
-cilove_skupiny: [obce, obcane, velke-podniky, podnikatele, verejny-sektor, studenti]
+cilove_skupiny: [obce, verejny-sektor, podnikatele, velke-podniky, neziskovy-sektor, obcane]
 organizace:
   - { id: pardubicky-kraj, role: vedouci }
   - { id: rra-pk, role: spoluprace-interni }
@@ -13,23 +13,27 @@ organizace:
 obdobi:
   zacatek: "2021"
   prubezne: true
-financovani: [pardubicky-kraj, mmr]
-rozpocet: "Pardubický kraj, projekty Regionální stálá konference a SMART akcelerátor+, Ministerstvo pro místní rozvoj"
+financovani: [pardubicky-kraj, op-tp, op-jak, mmr]
+rozpocet: "Rozpočet Pardubického kraje (krajské dotační programy a další nástroje regionálního rozvoje), projekt Regionální stálá konference (OP TP), projekt SMART akcelerátor+ (OP JAK) a národní dotační programy Ministerstva pro místní rozvoj"
 nastroje: ["Dotační politika a finanční výpomoc", "Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Marketing", "Networking", "Akce a události", "Platformy a pracovní skupiny", "Stipendia", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Územní intervence", "Policy learning", "Multi-helix spolupráce", "Výměna dobré praxe"]
+overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 k_overeni:
-  - "MASTER uvádí \"létající manažery\" mezi čísly ke kontrole."
-  - "Seznam ORP: publikace uvádí Českou Třebovou, final.docx dvakrát Moravskou Třebovou. Ověřit správný výčet."
+  - "Odbor rozvoje a investic souhlasí se zmínkou o Rozvojovém fondu Pardubického kraje, ale ve formuláři k němu nejsou podrobnosti. Doplnit popis."
+aktualizovano: "2026-11-27"
 poradi: 40
 ---
 
 ## S čím vám pomůže
 
-- Cílená podpora prostřednictvím projektů IROP, OP TAK a OPZ+
-- Akční plány pro ORP Česká Třebová, Moravská Třebová, Svitavy a Králíky
-- Územní intervence pro vybrané obce, kde jsou problémy největší
-- Monitoring socioekonomické situace území
+- Propojování obcí, podnikatelů, škol, neziskových organizací a dalších partnerů v území
+- Odborná a metodická podpora při přípravě a realizaci rozvojových projektů
+- Integrované plány rozvoje území, analýzy potřeb a určení strategických priorit
+- Zprostředkování dotačních příležitostí a prosazování cílené podpory ohrožených území
 
 ## Co už se povedlo
 
-- Celostátní konference HSOÚ 2025 pod záštitou prezidenta ČR (220 hostů, 35 řečníků)
-- Takzvaní létající manažeři pro poradenství v ohrožených územích
+- Funkční systém spolupráce prostřednictvím řídicích výborů a regionálních pracovních týmů
+- Regionální projektoví manažeři přímo v území: 6 lidí na 4 plné úvazky na Českotřebovsku, Moravskotřebovsku, Svitavsku a Králicku
+- Prosazení specifických dotačních nástrojů a zvýhodnění pro ohrožená území na krajské i národní úrovni
+- Dva ročníky celostátní konference o hospodářsky a sociálně ohrožených územích pod záštitou prezidenta ČR, druhý 23. dubna 2026 v České Třebové
+- Od června 2026 rozšíření podpory na další území se specifickými potřebami: Třemošnice, Chrast, Skuteč, Hlinsko a Chvaletice

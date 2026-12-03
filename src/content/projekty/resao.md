@@ -16,6 +16,8 @@ obdobi:
 financovani: [sfzp, norske-fondy, pardubicky-kraj]
 rozpocet: "Celkem 25 801 862 Kč: Norské fondy 19 738 424 Kč, SFŽP 3 483 251 Kč, Pardubický kraj 2 580 187 Kč"
 nastroje: ["Poradenství a konzultace", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Územní intervence", "Multi-helix spolupráce"]
+k_overeni:
+  - "RRA PK ve formuláři 04 uvádí u ReSAO: projekt ukončen. Formulář od IEVA (07) zatím chybí, ověřit konec a navazující aktivity."
 poradi: 30
 ---
 

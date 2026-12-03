@@ -11,10 +11,14 @@ organizace:
 obdobi:
   zacatek: "2023"
   konec: "2026"
-  poznamka: "s možností pokračování do června 2029"
+  poznamka: "navazuje SMART akcelerátor+ II od ledna 2027 do června 2029"
 financovani: [op-jak, pardubicky-kraj]
-rozpocet: "Celkem 49 100 000 Kč: OP JAK 40 400 000 Kč, Pardubický kraj 8 700 000 Kč"
+rozpocet: "Celkem 49 100 000 Kč: OP JAK 40 400 000 Kč, Pardubický kraj 8 700 000 Kč. Navazující projekt SMART akcelerátor+ II: předpoklad 65 000 000 Kč (OP JAK 55 250 000 Kč, kraj a partneři 9 750 000 Kč)."
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Marketing", "Networking", "Platformy a pracovní skupiny", "Soutěže", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Portály, databáze a katalogy", "Multi-helix spolupráce", "Pilotní ověřování", "Výměna dobré praxe"]
+overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
+k_overeni:
+  - "Navazující SMART akcelerátor+ II (2027 až 2029, hlavním partnerem bude P-PINK, pilotně se ověří Inovační centrum Pardubického kraje a dalších pět nástrojů) je zatím jen v poznámce. Rozhodnout, zda ho uvést jako samostatný projekt."
+aktualizovano: "2026-11-27"
 poradi: 10
 ---
 
@@ -29,6 +33,6 @@ poradi: 10
 
 ## Co už se povedlo
 
-- V programu PLATINN byly v roce 2024 podpořeny 4 firmy: UFIR, EXPERIA GROUP, MAINWARE a Hydrogen4all
+- V programu PLATINN bylo od roku 2023 do roku 2026 podpořeno 15 firem
 - Ustanovení 4 ambasadorů pro inovace na Univerzitě Pardubice
 - Vznik Datového portálu Pardubického kraje
