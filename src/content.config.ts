@@ -7,7 +7,7 @@ export const TEMATA = [
   'udrzitelnost-a-cirkularni-ekonomika',
   'podnikani-a-inovace',
   'vzdelavani',
-  'problemove-regiony',
+  'rozvoj-regionu',
   'cestovni-ruch',
   'socialni-veci',
 ] as const;
@@ -32,11 +32,15 @@ const temata = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/temata' }),
   schema: z.object({
     nazev: z.string(),
+    // Kratší název pro dlaždice a čipy, kde se dlouhý název nevejde.
+    kratky_nazev: z.string().optional(),
     cislo: z.number().int().min(1).max(6),
     barva: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
     barva_plocha: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
     text_na_plose: z.enum(['bila', 'nocni-modra']),
     uvod: z.string().default(''),
+    // Pojmenované skupiny položek uvnitř tématu (zobrazí se jako samostatný blok na stránce tématu).
+    podskupiny: z.array(z.object({ id: z.string(), nazev: z.string(), popis: z.string().default('') })).default([]),
   }),
 });
 
@@ -69,6 +73,8 @@ const projekty = defineCollection({
     kratky_nazev: z.string().optional(),
     tema: z.enum(TEMATA),
     typ: z.enum(['projekt', 'oblast']),
+    // id podskupiny z tématu, pokud položka patří do pojmenovaného bloku
+    podskupina: z.string().optional(),
     perex: z.string().max(200).default(''),
     cil: z.string().optional(),
     cilove_skupiny: z.array(z.enum(CILOVE_SKUPINY)).default([]),

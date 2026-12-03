@@ -1,7 +1,8 @@
 ---
 nazev: "Nadační fond HOMERUN Pardubického kraje"
 kratky_nazev: "Nadační fond HOMERUN"
-tema: "problemove-regiony"
+tema: "rozvoj-regionu"
+podskupina: "specificky-pristup"
 typ: "oblast"
 perex: "Nadační fond podporuje mladé lidi z ohrožených regionů kraje stipendii, stážemi a projekty, aby se po studiích vraceli domů a rozvíjeli místní komunity."
 cil: "Podporovat studenty, kteří odcházejí studovat mimo svůj domov, aby se vraceli do hospodářsky a sociálně ohrožených území, budovali zde komunitu absolventů a rozvíjeli kraj."

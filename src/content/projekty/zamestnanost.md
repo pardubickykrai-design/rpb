@@ -1,6 +1,6 @@
 ---
 nazev: "Zaměstnanost"
-tema: "problemove-regiony"
+tema: "rozvoj-regionu"
 typ: "oblast"
 perex: "Zaměstnanost je dlouhodobě sledovaná oblast regionálního rozvoje. Hlavním nástrojem je Teritoriální pakt zaměstnanosti Pardubického kraje."
 cilove_skupiny: []

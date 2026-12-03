@@ -1,6 +1,6 @@
 ---
 nazev: "REWARD"
-tema: "problemove-regiony"
+tema: "rozvoj-regionu"
 typ: "projekt"
 perex: "Mezinárodní projekt hledá způsoby, jak v regionu udržet a přilákat vysoce kvalifikované odborníky a zmírnit odliv talentů."
 cil: "Posílit spolupráci univerzit a průmyslu, udržet a přilákat kvalifikované pracovníky, podpořit podnikavost a zvýšit atraktivitu regionu i pro nové formy práce."

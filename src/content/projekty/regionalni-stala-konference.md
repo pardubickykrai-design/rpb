@@ -1,6 +1,6 @@
 ---
 nazev: "Regionální stálá konference"
-tema: "problemove-regiony"
+tema: "rozvoj-regionu"
 typ: "projekt"
 perex: "Krajská platforma, která spojuje regionální a místní partnery při uplatňování evropských a národních programů v regionu a pomáhá obcím s přípravou projektů."
 cil: "Zajistit koordinaci územní dimenze regionální politiky a posílit schopnost kraje čerpat evropské a národní zdroje, včetně přípravy na čerpání fondů EU v období 2028+."

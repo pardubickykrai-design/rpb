@@ -1,6 +1,7 @@
 ---
 nazev: "TWINUP4CE"
-tema: "problemove-regiony"
+tema: "rozvoj-regionu"
+podskupina: "specificky-pristup"
 typ: "projekt"
 perex: "Projekt propojuje veřejnou správu, zaměstnavatele a školy v regionálních aliancích pro rozvoj dovedností, aby vzdělávání lépe odpovídalo potřebám trhu práce."
 cil: "Podpořit regiony střední Evropy při přechodu na zelenou a digitální ekonomiku rozvojem dovedností pracovní síly."
