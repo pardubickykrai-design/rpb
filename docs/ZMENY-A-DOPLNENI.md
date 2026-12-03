@@ -29,6 +29,10 @@ Popisy deseti spolupracujících institucí (UPCE, SFÉRA, město Pardubice, Cze
 - **Rozvojový fond Pardubického kraje**: Odbor rozvoje a investic souhlasí, aby byl na webu zmíněn, ale chybí podrobnosti.
 - **Rozpory v podkladech, které vyřeší formuláře**: počet cirkulárních skenů (3 nebo 4), zodpovědná organizace u Objev skryté skvosty II, konečná čísla DigCompEdu, počty památek u Hradů a zámků II.
 
+### Bezpečnost
+
+Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kraj musí posoudit hosting (Vercel, nebo vlastní server), smlouvu o zpracování osobních údajů, veřejný repozitář, dvoufázové ověření účtů, ochranu náhledů a kontakt pro `security.txt`.
+
 ### Texty ke schválení
 
 - Úvody sedmi stránek cílových skupin a texty tlačítek „Kdo jste?“ (`src/content/cilove-skupiny/`) jsem napsala podle tabulky tónu v zadávacím dokumentu. Tlačítka jsou formulovaná rodově neutrálně („Podnikám“, „Studuji“, „Zastupuji obec“). Výběr 3 až 5 doporučených projektů pro každou skupinu je můj návrh.
