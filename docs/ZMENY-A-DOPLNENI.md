@@ -1,6 +1,6 @@
 # Co zbývá doplnit a změny oproti zadání
 
-Průběžně vedený přehled. Poslední aktualizace: 3. 12. 2026 (konec fáze 5).
+Průběžně vedený přehled. Poslední aktualizace: 3. 12. 2026 (testování ve fázi 6).
 
 Výchozí zadání tvoří poptávka (2. 9. 2026), nabídka č. 2 (17. 8. 2026), mapa webu a zadávací dokument webu (MASTER v0.3 ze 7. 10. 2026). Aktuální znění zadávacího dokumentu je v `podklady/RPB_web_MASTER_v0.3.md` (mimo repozitář).
 
@@ -29,6 +29,16 @@ Popisy deseti spolupracujících institucí (UPCE, SFÉRA, město Pardubice, Cze
 - **Rozvojový fond Pardubického kraje**: Odbor rozvoje a investic souhlasí, aby byl na webu zmíněn, ale chybí podrobnosti.
 - **Rozpory v podkladech, které vyřeší formuláře**: počet cirkulárních skenů (3 nebo 4), zodpovědná organizace u Objev skryté skvosty II, konečná čísla DigCompEdu, počty památek u Hradů a zámků II.
 
+### Provoz po předání (rozhodne kraj)
+
+- **Hosting**: Vercel (tarif Pro), vlastní server kraje, nebo jiný hosting v EU. Web je statický, funguje kdekoli; bezpečnostní hlavičky je pak potřeba nastavit na serveru (viz `docs/BEZPECNOST.md`).
+- **Správa kódu**: GitHub, vlastní Git server kraje (GitLab, Gitea, Azure DevOps), nebo složka na síťovém disku kraje s lokálním Gitem. Úpravy přes Claude Code fungují ve všech variantách; liší se jen způsob zveřejnění (automaticky po uložení, nebo nahráním složky `dist/` na server). Bez Gitu chybí historie změn a návrat k předchozí verzi, proto ho doporučujeme aspoň lokálně, se zálohou složky.
+- Podle rozhodnutí se upraví nasazení a závěrečný návod pro kraj.
+
+### Bezpečnost
+
+Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kraj musí posoudit hosting (Vercel, nebo vlastní server), smlouvu o zpracování osobních údajů, veřejný repozitář, dvoufázové ověření účtů, ochranu náhledů a kontakt pro `security.txt`.
+
 ### Texty ke schválení
 
 - Úvody sedmi stránek cílových skupin a texty tlačítek „Kdo jste?“ (`src/content/cilove-skupiny/`) jsem napsala podle tabulky tónu v zadávacím dokumentu. Tlačítka jsou formulovaná rodově neutrálně („Podnikám“, „Studuji“, „Zastupuji obec“). Výběr 3 až 5 doporučených projektů pro každou skupinu je můj návrh.
@@ -40,8 +50,10 @@ Popisy deseti spolupracujících institucí (UPCE, SFÉRA, město Pardubice, Cze
 - Doména a tarif Vercelu: bezplatný tarif Hobby je podle podmínek Vercelu jen pro nekomerční osobní použití, pro web kraje bude potřeba tarif Pro, případně jiný hosting. Rozhodne kraj.
 - Externí odkazy: zatím žádné (viz změny). Adresy z formulářů jsou připravené v `podklady/odkazy-z-formularu.md`.
 - Loga institucí: identita v3 je obsahuje, ale podle zadání se smí použít jen se svolením organizací. Zatím se zobrazují zkratky.
-- Smazat interní stránku `/kontrola-dat/`.
-- Fáze 6: prohlášení o přístupnosti, kontrola WCAG 2.1 AA, SEO (sitemap, Open Graph obrázek, kanonické adresy), testy v prohlížečích, návod pro úpravy obsahu přes Claude Code.
+- Smazat interní stránku `/kontrola-dat/` (jediná stránka, která neprošla kontrolou HTML, má duplicitní identifikátory nadpisů).
+- Prohlášení o přístupnosti (`src/content/stranky/pristupnost.md`): doplnit datum vypracování a kontakt pro zpětnou vazbu (místa jsou označena [DOPLNIT]). Po ručním testu se čtečkou obrazovky případně změnit stav na „plně v souladu“.
+- Ruční test se čtečkou obrazovky (VoiceOver nebo NVDA) a testy v Safari, Firefoxu a Edge včetně iOS a Androidu. Automatické testy proběhly v prohlížeči Chromium.
+- Závěrečná fáze: SEO (sitemap, Open Graph obrázek, kanonické adresy, robots.txt) a návod pro úpravy obsahu přes Claude Code.
 
 ## 2. Změny oproti původnímu zadání
 
@@ -64,3 +76,19 @@ Popisy deseti spolupracujících institucí (UPCE, SFÉRA, město Pardubice, Cze
 | 3. 12. 2026 | Mapa vazeb je matice organizace × téma (počet projektů, označení vedoucí role), ne síťový graf. | Zadání nechávalo volbu otevřenou. Matice je čitelnější na mobilu a je zároveň přístupnou tabulkou. |
 | 3. 12. 2026 | Přibyla stránka Cílové skupiny (rozcestník) a texty stránek O iniciativě, Kontakty a Zdroje jsou v Markdown souborech v `src/content/stranky/`. | Cílové skupiny jsou podle identity v3 položkou hlavní navigace. Textové soubory může kraj upravovat stejně jako projekty. |
 | 3. 12. 2026 | Na stránkách organizací se místo log zobrazují zkratky. | Loga se podle zadání smí použít jen se svolením organizací. |
+
+## 3. Výsledky testování (3. 12. 2026)
+
+| Test | Rozsah | Výsledek |
+|---|---|---|
+| Sestavení webu a kontrola dat schématem | 74 stránek, 27 projektů, 20 organizací | bez chyb |
+| Kontrola HTML (html-validate) | všechny stránky | bez chyb kromě interní stránky kontroly dat |
+| Přístupnost WCAG 2.1 A a AA (axe-core) | 72 stránek na šířce 1280 px a 71 na 375 px, katalog a témata i s aktivními filtry | bez nálezů po opravách |
+| Doporučené postupy přístupnosti (axe best-practice) | všechny stránky | bez nálezů po opravách |
+| Přetékání do strany | všechny stránky na 375, 768 a 1280 px | bez přetékání po opravách |
+| Odkazy | všechny interní odkazy | žádný nevede na neexistující stránku; žádný odkaz ven |
+| Chyby JavaScriptu v konzoli | všechny stránky | žádné |
+| Ovládání klávesnicí | úvodní stránka, menu, katalog | Přeskočit na obsah, viditelné zaměření, Esc zavře menu, filtry jdou odeslat tlačítkem |
+| Funkce | filtry, řazení, adresy filtrů, časová osa, hledání | fungují; hledání najde výrazy bez diakritiky i zkratky |
+
+Opravy z testování: kontrast počtů na tyrkysové a zelené dlaždici, kontrast drobečkové navigace na barevných hlavičkách, kontrast neaktivních hodnot filtrů a počtů v čipech, přístupný název odkazů v mapě vazeb, tlačítko pro odeslání filtrů, pořadí nadpisů na stránce Témata, odlišné názvy dvou vyhledávacích polí, přetékání mapy vazeb a mini osy u dlouhého období na mobilu, zavření mobilního menu klávesou Esc.

@@ -37,7 +37,7 @@ const jeAktivni = (href: string) =>
           ))}
         </ul>
       </nav>
-      <form class="hledani" action="/hledat/" role="search">
+      <form class="hledani" action="/hledat/" role="search" aria-label="Hledat na webu">
         <label for="hledani-hlavicka" class="sr-only">Hledat na webu</label>
         <input id="hledani-hlavicka" name="q" type="search" placeholder="Hledat" autocomplete="off" />
         <button type="submit" aria-label="Hledat">
@@ -55,6 +55,14 @@ const jeAktivni = (href: string) =>
     const otevreno = tlacitko.getAttribute('aria-expanded') === 'true';
     tlacitko.setAttribute('aria-expanded', String(!otevreno));
     menu?.classList.toggle('menu--otevrene', !otevreno);
+  });
+  // Esc zavře otevřené menu a vrátí zaměření na tlačítko
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && tlacitko?.getAttribute('aria-expanded') === 'true') {
+      tlacitko.setAttribute('aria-expanded', 'false');
+      menu?.classList.remove('menu--otevrene');
+      tlacitko.focus();
+    }
   });
 </script>
 

@@ -7,7 +7,7 @@ import Drobecky from '../components/Drobecky.astro';
   <div class="obal stranka">
     <Drobecky polozky={[{ nazev: 'Hledání' }]} />
     <h1>Hledání</h1>
-    <form class="pole" role="search" action="/hledat/">
+    <form class="pole" role="search" action="/hledat/" aria-label="Vyhledávání">
       <label for="dotaz" class="sr-only">Hledaný výraz</label>
       <input id="dotaz" name="q" type="search" autocomplete="off" placeholder="Například vouchery, HSOÚ, duševní zdraví" />
       <button type="submit" class="tlacitko tlacitko--plne">Hledat</button>

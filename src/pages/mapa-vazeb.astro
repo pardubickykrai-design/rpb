@@ -50,10 +50,11 @@ const nejvic = Math.max(...radky.flatMap((r) => r.bunky.map((b) => b.pocet)));
               {bunky.map(({ t, pocet, vede }) => (
                 <td style={`--barva:${t.data.barva};--sytost:${pocet ? 12 + (pocet / nejvic) * 33 : 0}%`}>
                   {pocet > 0 ? (
-                    <a href={`/projekty/?org=${o.id}&tema=${t.id}`} aria-label={`${o.data.zkratka ?? o.data.nazev}, ${t.data.nazev}: ${pocet}${vede ? ', z toho vede ' + vede : ''}`}>
+                    <a href={`/projekty/?org=${o.id}&tema=${t.id}`}>
                       {pocet}{vede > 0 && <span class="vede" aria-hidden="true">V</span>}
+                      <span class="sr-only">{` (${o.data.zkratka ?? o.data.nazev}, ${t.data.nazev}${vede ? `, vede ${vede}` : ''})`}</span>
                     </a>
-                  ) : <span class="nula" aria-label="žádný">·</span>}
+                  ) : <><span class="nula" aria-hidden="true">·</span><span class="sr-only">žádný</span></>}
                 </td>
               ))}
               <td class="celkem"><a href={`/projekty/?org=${o.id}`}>{celkem}</a></td>
@@ -66,13 +67,14 @@ const nejvic = Math.max(...radky.flatMap((r) => r.bunky.map((b) => b.pocet)));
 </Zaklad>
 
 <style>
-  .stranka { display: flex; flex-direction: column; gap: 24px; padding-block: 32px 72px; }
+  .stranka { display: flex; flex-direction: column; gap: 24px; padding-block: 32px 72px; min-width: 0; }
+  .stranka > * { min-width: 0; }
   .uvod { display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
   h1 { font-size: clamp(36px, 5vw, 56px); }
   .uvod p { color: var(--text-perex); line-height: 1.55; }
   .legenda { display: flex; align-items: center; gap: 8px; font-size: 14px; }
   .legenda__vede, .vede { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: var(--nocni-modra); color: var(--bila); font: 700 11px var(--font-text); }
-  .obal-tabulky { overflow-x: auto; border-radius: var(--radius); background: var(--bila); }
+  .obal-tabulky { position: relative; min-width: 0; max-width: 100%; overflow-x: auto; border-radius: var(--radius); background: var(--bila); }
   table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; }
   th, td { padding: 8px; border-bottom: 1px solid var(--linka); text-align: center; }
   thead th { vertical-align: bottom; border-bottom: 2px solid var(--ramecek); font: 700 12px/1.25 var(--font-text); }
