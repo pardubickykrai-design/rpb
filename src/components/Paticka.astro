@@ -1,6 +1,14 @@
 ---
 import Znak from './Znak.astro';
 
+// Zapojené organizace v patičce podle identity (MASTER 8.4), interní odkazy na jejich stránky
+const organizace = [
+  { nazev: 'RRA PK', href: '/organizace/rra-pk/' },
+  { nazev: 'P-PINK', href: '/organizace/p-pink/' },
+  { nazev: 'CCV', href: '/organizace/ccv-pardubice/' },
+  { nazev: 'TPZ PK', href: '/organizace/tpz-pk/' },
+  { nazev: 'DSVČ', href: '/organizace/dsvc/' },
+];
 const odkazy = [
   { nazev: 'Témata', href: '/temata/' },
   { nazev: 'Projekty', href: '/projekty/' },
@@ -24,11 +32,19 @@ const odkazy = [
         neinvestičních projektů v Pardubickém kraji. Údaje vycházejí z publikace Region příležitostí a budoucnosti (2025).
       </p>
     </div>
-    <nav aria-label="Odkazy v patičce">
-      <ul>
-        {odkazy.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}
-      </ul>
-    </nav>
+    <div class="paticka__navigace">
+      <nav aria-label="Odkazy v patičce">
+        <ul>
+          {odkazy.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-label="Zapojené organizace" class="paticka__org">
+        <span>Zapojené organizace</span>
+        <ul>
+          {organizace.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}
+        </ul>
+      </nav>
+    </div>
   </div>
 </footer>
 
@@ -66,6 +82,10 @@ const odkazy = [
     padding: 0;
     list-style: none;
   }
+  .paticka__navigace { display: flex; flex-wrap: wrap; gap: 32px 48px; }
+  .paticka__org { display: flex; flex-direction: column; gap: 8px; }
+  .paticka__org span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .paticka__org ul { grid-template-columns: repeat(3, auto); }
   .paticka nav a {
     display: inline-block;
     padding: 6px 0;

@@ -1,0 +1,66 @@
+# Co zbývá doplnit a změny oproti zadání
+
+Průběžně vedený přehled. Poslední aktualizace: 3. 12. 2026 (konec fáze 5).
+
+Výchozí zadání tvoří poptávka (2. 9. 2026), nabídka č. 2 (17. 8. 2026), mapa webu a zadávací dokument webu (MASTER v0.3 ze 7. 10. 2026). Aktuální znění zadávacího dokumentu je v `podklady/RPB_web_MASTER_v0.3.md` (mimo repozitář).
+
+## 1. Co zbývá doplnit
+
+### Formuláře od organizací
+
+Formulářů bylo rozesláno 8. Vrátily se 3 (01 Odbor rozvoje a investic, 03 Odbor sociálních věcí, 04 RRA PK) a pokrývají 15 z 27 projektů a oblastí.
+
+| Formulář | Organizace | Čeká se na |
+|---|---|---|
+| 02 | Pardubický kraj, Odbor školství | IDZ (klíčová aktivita 2.7) |
+| 05 | DSVČ (vč. EBCB a EBFO) | Hrady a zámky nás spojují II, Objev skryté skvosty II, Poznávací cesty, Kongresová turistika, Filmová turistika, popis organizace |
+| 06 | CCV Pardubice | DigCompEdu, role v IDZ, popis organizace |
+| 07 | IEVA | ReSAO (RRA PK uvádí, že projekt skončil), popis organizace |
+| 08 | TPZ PK | Zaměstnanost (v podkladu jen jedna věta), popis organizace |
+| bez formuláře | P-PINK | CHEERS4EU, Cirkulární hub, AI Talentový program, Podpora podnikání a podnikavosti, popis organizace. Formulář nevznikl, P-PINK si měl projekty projít interně. |
+
+Popisy deseti spolupracujících institucí (UPCE, SFÉRA, město Pardubice, CzechInvest, CzechTrade, KHK PK, Eurocentrum, CRR, TA ČR, API) a East Bohemian Airport jsou převzaté z podkladu a nikdo je zatím neověřil. U AKADEMIE Libchavy popis chybí úplně.
+
+### Rozhodnutí, která čekají na objednatele
+
+- **Číslování témat**: HTML identita v3 (3 = Vzdělávání, 4 = Rozvoj regionů) se liší od exportu `RPB.pdf` (3 = Problémové regiony, 4 = Vzdělávání). Web je zatím podle HTML.
+- **Cílové skupiny mimo číselník**: Poznávací cesty (Média, Cestovní kanceláře, Zahraničí) a Filmová turistika (Filmaři) nemají žádnou ze sedmi skupin a ve filtru podle skupiny se neobjeví. Návrh: přiřadit k Podnikatelům a MSP.
+- **Navazující projekty jako samostatné položky**: Podpora dostupnosti sociálních služeb II a III a SMART akcelerátor+ II. Zatím jsou jen v poznámce u původního projektu, chybí k nim perex a u II a III rozpočet.
+- **Rozvojový fond Pardubického kraje**: Odbor rozvoje a investic souhlasí, aby byl na webu zmíněn, ale chybí podrobnosti.
+- **Rozpory v podkladech, které vyřeší formuláře**: počet cirkulárních skenů (3 nebo 4), zodpovědná organizace u Objev skryté skvosty II, konečná čísla DigCompEdu, počty památek u Hradů a zámků II.
+
+### Texty ke schválení
+
+- Úvody sedmi stránek cílových skupin a texty tlačítek „Kdo jste?“ (`src/content/cilove-skupiny/`) jsem napsala podle tabulky tónu v zadávacím dokumentu. Tlačítka jsou formulovaná rodově neutrálně („Podnikám“, „Studuji“, „Zastupuji obec“). Výběr 3 až 5 doporučených projektů pro každou skupinu je můj návrh.
+- Stránka O iniciativě (`src/content/stranky/o-iniciative.md`) vychází z úvodu publikace a metodologie podkladu.
+
+### Před spuštěním webu
+
+- Správce obsahu webu a kontakt pro hlášení chyb: stránka Kontakty má zatím text „doplníme“. Určí kraj.
+- Doména a tarif Vercelu: bezplatný tarif Hobby je podle podmínek Vercelu jen pro nekomerční osobní použití, pro web kraje bude potřeba tarif Pro, případně jiný hosting. Rozhodne kraj.
+- Externí odkazy: zatím žádné (viz změny). Adresy z formulářů jsou připravené v `podklady/odkazy-z-formularu.md`.
+- Loga institucí: identita v3 je obsahuje, ale podle zadání se smí použít jen se svolením organizací. Zatím se zobrazují zkratky.
+- Smazat interní stránku `/kontrola-dat/`.
+- Fáze 6: prohlášení o přístupnosti, kontrola WCAG 2.1 AA, SEO (sitemap, Open Graph obrázek, kanonické adresy), testy v prohlížečích, návod pro úpravy obsahu přes Claude Code.
+
+## 2. Změny oproti původnímu zadání
+
+| Datum | Změna | Důvod |
+|---|---|---|
+| 12. 10. 2026 | Vizuál podle identity v3 (písma Archivo a Public Sans, nové tematické barvy, témata číslovaná 1 až 6, navigace Témata, Projekty, Časová osa, Instituce, Cílové skupiny). Mapa vazeb, O iniciativě a Zdroje jsou v patičce. | Rozhodnutí objednatele: identita v3 je novější než zadávací dokument. |
+| 12. 10. 2026 | Nasazení přes GitHub a Vercel. | Rozhodnutí objednatele. Každá změna v hlavní větvi se zveřejní automaticky, ostatní větve mají náhled. |
+| 12. 10. 2026 | Texty projektů se nepřepínají podle cílové skupiny, cílová skupina funguje jen jako filtr. | Varianty by znamenaly asi 180 textů navíc, nad rámec 46 hodin na copywriting v nabídce. Lze doplnit později. |
+| 12. 10. 2026 | Na webu se zobrazují i údaje z podkladu, ne jen údaje ověřené organizacemi (nový stav `podklad`). | Ověřená data v době vývoje nebyla. Ověřené údaje se postupně přepínají na `overeno`. |
+| 12. 10. 2026 | Koordinační platforma nemá vlastní stránku, přestože je v poptávce i nabídce. | Rozhodnutí objednatele. |
+| 12. 10. 2026 | Objev skryté skvosty II je samostatný projekt (celkem 27 položek). | V publikaci, schématu i podkladech pro organizace vystupuje samostatně. Lze změnit. |
+| 12. 10. 2026 | Dlaždice na úvodní stránce ukazují číslo tématu i počet projektů a oblastí. | Identita v3 má na dlaždici číslo tématu, zadávací dokument počet. Zobrazuje se obojí. |
+| 13. 10. 2026 | Žádné odkazy na jiné weby, včetně tlačítka „Pardubický kraj“ v hlavičce z identity. | Rozhodnutí objednatele. |
+| 13. 10. 2026 | Repozitář na GitHubu je veřejný. | Vercel na tarifu Hobby nenasazuje změny od spolupracovníků do soukromého repozitáře. Kód neobsahuje tajné údaje; podklady a formuláře se do repozitáře neukládají. |
+| 3. 12. 2026 | Téma „Problémové regiony“ přejmenováno na „Rozvoj regionů Pardubického kraje“ (adresa `/tema/rozvoj-regionu/`) s blokem „Regiony vyžadující specifický přístup“ (HSOÚ, TWINUP4CE, HOMERUN). | Návrh Odboru rozvoje a investic: téma se týká rozvoje celého kraje a pojem „problémové regiony“ není pro veřejnost srozumitelný. |
+| 3. 12. 2026 | Časová osa ukazuje i další řešené oblasti (jako průběžné, vyblednuté pruhy). | Zadávací dokument je na ose chce, mockup v3 je vynechával. Lze je skrýt filtrem Typ. |
+| 3. 12. 2026 | Vyhledávání je vlastní (malý index vytvořený při sestavení webu) místo nástroje Pagefind. | Web má jen desítky stránek; vlastní řešení spolehlivě hledá bez diakritiky a umí zkratky (HSOÚ, RRA PK, IDZ…) i plné názvy, což zadání vyžaduje. |
+| 3. 12. 2026 | Stránky organizací nemají tlačítko na vlastní web organizace. | Vyplývá ze zákazu externích odkazů. |
+| 3. 12. 2026 | Stránka Zdroje a citace uvádí citace bez webových adres a projekty nemají odkaz na oficiální zdroj. | Vyplývá ze zákazu externích odkazů. Adresy jsou v analytickém podkladu a v `podklady/odkazy-z-formularu.md`. |
+| 3. 12. 2026 | Mapa vazeb je matice organizace × téma (počet projektů, označení vedoucí role), ne síťový graf. | Zadání nechávalo volbu otevřenou. Matice je čitelnější na mobilu a je zároveň přístupnou tabulkou. |
+| 3. 12. 2026 | Přibyla stránka Cílové skupiny (rozcestník) a texty stránek O iniciativě, Kontakty a Zdroje jsou v Markdown souborech v `src/content/stranky/`. | Cílové skupiny jsou podle identity v3 položkou hlavní navigace. Textové soubory může kraj upravovat stejně jako projekty. |
+| 3. 12. 2026 | Na stránkách organizací se místo log zobrazují zkratky. | Loga se podle zadání smí použít jen se svolením organizací. |

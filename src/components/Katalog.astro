@@ -16,8 +16,10 @@ import { CILOVE_SKUPINY } from '../content.config';
 
 interface Props {
   pohled?: 'seznam' | 'harmonogram';
+  // předvolená cílová skupina (stránka cílové skupiny); návštěvník ji může změnit
+  cil?: string;
 }
-const { pohled = 'seznam' } = Astro.props;
+const { pohled = 'seznam', cil = '' } = Astro.props;
 
 const temata = await nactiTemata();
 const organizace = await nactiOrganizace();
@@ -105,7 +107,7 @@ const data = (x: (typeof polozky)[number]) => ({
   'data-nazev': x.nazev,
 });
 ---
-<div class="katalog" data-vychozi-pohled={pohled} data-dnes={dnesM}>
+<div class="katalog" data-vychozi-pohled={pohled} data-vychozi-cil={cil} data-dnes={dnesM}>
   <div class="souhrn">
     <p class="souhrn__cislo souhrn__cislo--cervene"><strong>{probiha}</strong> {probiha === 1 ? 'projekt právě probíhá' : probiha >= 2 && probiha <= 4 ? 'projekty právě probíhají' : 'projektů právě probíhá'}</p>
     <p class="souhrn__cislo"><strong>{ukonceno}</strong> {ukonceno === 1 ? 'projekt je ukončený' : ukonceno >= 2 && ukonceno <= 4 ? 'projekty jsou ukončené' : 'projektů je ukončeno'}</p>
@@ -474,7 +476,8 @@ const data = (x: (typeof polozky)[number]) => ({
     if (zapsat) {
       const url = new URL(location.href);
       ['cil', 'od', 'do', 'letos', 'pohled', 'razeni', ...VICE].forEach((k) => url.searchParams.delete(k));
-      if (s.cil) url.searchParams.set('cil', s.cil);
+      if (s.cil && s.cil !== koren.dataset.vychoziCil) url.searchParams.set('cil', s.cil);
+      else if (!s.cil && koren.dataset.vychoziCil) url.searchParams.set('cil', '');
       VICE.forEach((k) => s[k].length && url.searchParams.set(k, s[k].join(',')));
       if (s.od) url.searchParams.set('od', s.od);
       if (s.do) url.searchParams.set('do', s.do);
@@ -487,7 +490,7 @@ const data = (x: (typeof polozky)[number]) => ({
 
   // Načtení stavu z adresy
   const q = new URLSearchParams(location.search);
-  aktivniCil = q.get('cil') ?? '';
+  aktivniCil = q.get('cil') ?? koren.dataset.vychoziCil ?? '';
   if (q.get('pohled') === 'seznam' || q.get('pohled') === 'harmonogram') pohled = q.get('pohled')!;
   if (q.get('razeni')) razeniSelect.value = q.get('razeni')!;
   VICE.forEach((k) => (q.get(k) ?? '').split(',').filter(Boolean).forEach((h) => {

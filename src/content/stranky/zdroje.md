@@ -1,0 +1,132 @@
+---
+titulek: "Zdroje a citace"
+popis: "Z čeho vychází obsah webu Region příležitostí a budoucnosti: publikace, analytický podklad, formuláře organizací a citované zdroje."
+poradi: 30
+---
+
+## Podklady webu
+
+- Publikace Region příležitostí a budoucnosti, první fáze: mapování neinvestičních projektů regionálního rozvoje v Pardubickém kraji (2025).
+- Analytický podklad Region příležitostí a budoucnosti (2025), ze kterého pochází podrobný popis projektů, období, rozpočty a role organizací.
+- Formuláře s aktualizací údajů vyplněné zapojenými organizacemi (listopad a prosinec 2026). U projektů, které organizace ověřila, je v detailu uvedeno datum aktualizace.
+
+## Citované zdroje analytického podkladu
+
+Webové adresy zdrojů jsou uvedeny v analytickém podkladu.
+
+- Agentura pro podnikání a inovace (2025). O API [online].
+- Agentura pro sociální začleňování; Pardubický kraj (2020). Sociální podnikání v Pardubickém kraji, zkušenosti a dobrá praxe [online].
+- AMAVET (2025). XVII. ročník soutěže Festival vědy a techniky pro děti a mládež v Pardubickém kraji [online].
+- BusinessInfo.cz (2024). Pardubický kraj sdílel své know-how v sociálním podnikání [online].
+- Castles & Palaces Europe (2024). O nás, European Castle and Palace Route [online].
+- Centrum celoživotního vzdělávání Pardubice (2025). CCV Pardubice [online].
+- Centrum celoživotního vzdělávání Pardubice (2025). Poslání a činnosti [online].
+- Centrum pro regionální rozvoj České republiky (2025). O nás, Centrum pro regionální rozvoj ČR [online].
+- Cirkulární hub (2025). Cirkulární hub Pardubického kraje [online].
+- Cirkulární hub (2025). Zápisky z konference Cirkulární ekonomiky pro města a obce v Pardubicích [online].
+- Cirkulární hub Pardubického kraje (2025). Cirkulární hub, Pardubický kraj [online].
+- CzechInvest (2025). CzechInvest services, BusinessInfo.cz [online].
+- CzechTourism (2025). CzechTourism [online].
+- CzechTrade (2025). CzechTrade podpoří exportní marketing a průmyslový design malých a středních podniků, BusinessInfo.cz [online].
+- CZREGION (2025). Turistické regiony České republiky [online].
+- Český statistický úřad (2025). Školská statistika v Pardubickém kraji ve školním roce 2023/2024 [online].
+- Destinační společnost Východní Čechy (2023). Výzva, Hrady a zámky spojují II [online].
+- Destinační společnost Východní Čechy (2024). Objev skryté skvosty II [online].
+- Destinační společnost Východní Čechy (2025). Členové a partneři, Partneri, Destinační společnost Východní Čechy [online].
+- Destinační společnost Východní Čechy (2025). Destinační společnost Východní Čechy [online].
+- Destinační společnost Východní Čechy (2025). O nás, Destinační společnost Východní Čechy [online].
+- Destinační společnost Východní Čechy (2025). Press a fam tripy, marketingová podpora destinace [online].
+- Dobrovolnické centrum Pardubice (n.d.). Dobrovolnické centrum Pardubice [online].
+- Domov pro rodinu (2025). Azylový dům a projekt „Podpora dostupnosti sociálních služeb v Pardubickém kraji“ [online].
+- East Bohemia Convention Bureau. Co nabízíme [online].
+- East Bohemia Convention Bureau. O nás [online].
+- East Bohemia Film Office (2025). East Bohemia Film Office [online].
+- East Bohemia Film Office (2025). Oficiální web Film Office, Východní Čechy [online].
+- East Bohemian Airport a.s. | Letiště Pardubice (2025). O společnosti, Letiště Pardubice [online].
+- Eurocentrum Pardubice (2025). Eurocentrum Pardubice, Nakopněte svoji školu [online].
+- Fakulta ekonomicko-správní, Univerzita Pardubice (2024). Strategie rozvoje Pardubického podnikatelského inkubátoru pro roky 2024–2034 a Akční plán do roku 2029. Interní dokument P-PINK, s. 75.
+- Grebeníček, P. (2016). Podpora podnikání a inovací v rámci strategického plánování regionálního rozvoje [disertační práce, Univerzita Tomáše Bati ve Zlíně] [online].
+- Heralecký, T. (2008). Inovační management a konkurenceschopnost malých a středních podniků [disertační práce, VUT v Brně] [online].
+- HOMERUN fond (2025). Nadační fond HOMERUN Pardubického kraje [online].
+- IEVA, Institut environmentálních výzkumů a aplikací (2025). Aktuální projekty realizované IEVA: Podklady k projektu ReSAO [interní dokument]. Pardubice: IEVA, 2 s.
+- IEVA (2025). ReSAO, Implementace regionální strategie adaptačních opatření [online]. Institut environmentální politiky a adaptací.
+- Institut environmentálních výzkumů a aplikací (2025). IEVA, O nás [online].
+- Interreg Europe (2025). GH2M: Accelerating the deployment of green hydrogen mobility in EU regions [online]. Program Interreg Europe, 1. 4. 2024, 30. 6. 2028.
+- Interreg Europe (2025). CHEERS4EU: Circular Hubs serving as an Engine for European Regions to foster a Strong Green Economy 4 Europe [online]. Program Interreg Europe, 1. 4. 2024, 30. 6. 2028.
+- Klíč ke vzdělání (2024). IDZ, Implementace Dlouhodobého záměru Pardubického kraje [online].
+- Klíč ke vzdělání (n.d.). Klíč ke vzdělání [online].
+- Kongresy Pardubický kraj (2025). Kongresy Pardubický kraj [online].
+- Kraj pro rodinu (2025). Domov místo ústavu, projekt transformace péče o ohrožené děti v Pardubickém kraji [online].
+- Kraj pro rodinu (2025). Kraj pro rodinu, sociální oblast a projekty podpory rodin [online].
+- Kraj pro rodinu (2025). Podpora pečujících a rozvoj služeb duševního zdraví v Pardubickém kraji [online].
+- Kraj pro rodinu (2025). Projekt: Rozvoj služeb duševního zdraví v Pardubickém kraji [online].
+- Kraj pro rodinu (2025). Spolu k podpoře rodin s dětmi v Pardubickém kraji [online].
+- Krajská hospodářská komora Pardubického kraje (2025). O nás, KHK PK [online].
+- Krajské centrum vzdělávání (KCV) (2025). DVPP, DigCompEdu 2025 [online].
+- Ministerstvo financí ČR (2022). Implementace Regionální strategie adaptačních opatření Pardubického kraje (ReSAO) [online]. EHP a Norské fondy, Životní prostředí, Schválené projekty.
+- Ministerstvo práce a sociálních věcí ČR (2019). Sociální služby [online].
+- Ministerstvo pro místní rozvoj ČR (2023). Regionální stálé konference, platforma pro územní dimenz i regionální politiky [online].
+- Ministerstvo průmyslu a obchodu ČR (2021). Národní výzkumná a inovační strategie pro inteligentní specializaci České republiky (RIS3 2021–2027) [online]. Verze 7, aktualizováno 6. 2. 2025.
+- Ministerstvo průmyslu a obchodu ČR (2024). Příloha 2: Karty krajských RIS3 strategií (Verze 7) [online].
+- Ministerstvo školství, mládeže a tělovýchovy ČR (2020). Strategie vzdělávací politiky ČR do roku 2030+ [online].
+- Národní pedagogický institut ČR (NPI) (2025). DigCompEdu, digitální kompetence učitelů [online].
+- Parádní kraj (2024). Plány Pardubického kraje v oblasti podpory hospodářsky a sociálně ohrožených oblastí [online].
+- Parádní kraj (2024). Podpora specifických regionů Pk [online].
+- Parádní kraj (2024). Regionální stálá konference Pardubického kraje [online].
+- Parádní kraj (2024). Setkání k projektu REWARD v Portugalsku [online].
+- Parádní kraj (2025). HOMERUN: Investice do budoucnosti regionů odstartovala [online].
+- Parádní kraj (2025). Pilotní ověření Smart Akcelerátoru+ [online].
+- Parádní kraj (2025). PLATINN, Zvyšte inovační potenciál firmy [online].
+- Parádní kraj (2025). Podnikám, podpora pro firmy a začínající podnikatele [online].
+- Parádní kraj (2025). Sociální podnikání v Pardubickém kraji [online].
+- Parádní kraj (2025). Sociální podniky v Pardubickém kraji [online].
+- Pardubický kraj (2021). Strategie rozvoje Pardubického kraje 2021, 2027 [online].
+- Pardubický kraj (2023). Plán odpadového hospodářství Pardubického kraje 2021–2026 [online].
+- Pardubický kraj (2024). Smart Akcelerátor+, Pardubický kraj inovativní [online].
+- Pardubický kraj (2025). Cestovní ruch [online].
+- Pardubický kraj (2025). Kraj, rozvoj [online].
+- Pardubický kraj (2025). Kraj, sociální služby [online].
+- Pardubický kraj (2025). Krajský úřad Pardubického kraje [online].
+- Pardubický kraj (2025). Odbor kultury, sportu a cestovního ruchu (OSKCR) [online].
+- Pardubický kraj (2025). Odbor rozvoje a investic (ORI) [online].
+- Pardubický kraj (2025). Odbor sociálních věcí (OSV) [online].
+- Pardubický kraj (2025). Odbor školství (OŠ) [online].
+- Pardubický kraj (2025). Odbor životního prostředí a zemědělství (OŽP) [online].
+- Pardubický kraj (2025). Plán odpadového hospodářství Pardubického kraje [online].
+- Pardubický kraj (2025). Projekt TWIN UP, Transitional Workforce Intelligence for Upskilling Pathways: Interní dokument [interní materiál]. Pardubice: Pardubický kraj.
+- Pardubický kraj (2025). Regionální rozvoj a územní dimenze v Pardubickém kraji [online].
+- Pardubický kraj (2025). Sociální služby [online].
+- Pardubický kraj (2025). Strategie rozvoje Pardubického kraje 2021–2027 [online].
+- Pardubický kraj (2025). Školství [online].
+- Pardubický podnikatelský inkubátor (2025). O nás, Pardubický podnikatelský inkubátor P-PINK [online].
+- Pardubický podnikatelský inkubátor P-PINK (2024). P-PINK navazuje na téma cirkulární ekonomiky v PARádním kraji (projekt CHEERS4EU) [online].
+- Pardubický podnikatelský inkubátor P-PINK (2025). P-PINK: Dej svému podnikatelskému snu šanci [online].
+- P-PINK (2024). Podnikavost pro středoškoláky, IDZ [online].
+- P-PINK (2025). AI Talent Program [online].
+- P-PINK (2025). Projekt CHEERS4EU, Circular Hub Pardubického kraje [online]. Cirkulární hub Pardubického kraje.
+- P-PINK (2025a). Konzultace PINKway [online].
+- P-PINK (2025b). Naše služby, Coworking a inkubace [online].
+- P-PINK (2025c). Akademie PINKaka, vzdělávání v podnikání [online].
+- P-PINK (2025d). Showference, Networking & Inovace v regionu [online].
+- Regionální rozvojová agentura Pardubického kraje (2023). Smart akcelerátor+ / Pardubický kraj inovativní [online].
+- Regionální rozvojová agentura Pardubického kraje (2024). Projekt REWARD, Retaining and Attracting Knowledge Workers and Skills for Regional Development [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). Celostátní konference HSOÚ Pardubický kraj 2025 [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). GH2M, Accelerating the deployment of green hydrogen mobility in EU regions [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). Implementace Dlouhodobého záměru Pardubického kraje (IDZ) [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). Inovace, Program PLATINN [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). Nadační fond HOMERUN Pardubického kraje oficiálně zahájen [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). P-PINK, podpora podnikání v Pardubickém kraji [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). Projekt Smart Akcelerátor+, Pardubický kraj inovativní [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). Regionální odpadové centrum (ROC) [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). Smart akcelerátor+ / Pardubický kraj inovativní [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). Vzdělávání [online].
+- Regionální rozvojová agentura Pardubického kraje (2025). Základní informace, Regionální rozvojová agentura Pardubického kraje [online].
+- Regionální stálá konference Pardubického kraje (2023). Výroční zpráva RSK Pardubického kraje 2023 [online PDF].
+- Rozlivka, R. (2024). Inovace v podnikatelském prostředí jako faktor lokálního a regionálního rozvoje [disertační práce, Západočeská univerzita v Plzni] [online].
+- SFÉRA Pardubice (2025). Poslání, SFÉRA Pardubice [online].
+- Technologická agentura ČR (2025). „O nás“ [online].
+- Technologická agentura ČR (2025). Program ÉTA, Program na podporu aplikovaného společenskovědního a humanitního výzkumu, experimentálního vývoje a inovací ÉTA [online].
+- Technologická agentura ČR (2025). Program TREND, Program na podporu průmyslového výzkumu a inovací TREND [online].
+- Teritoriální pakt zaměstnanosti Pardubického kraje, z.ú. (2025). Projekty v realizaci [online].
+- Teritoriální pakt zaměstnanosti Pardubického kraje, z.ú. (2025). Example 18: TPZPK, Česko, Age Management Masterclass [online].
+- Univerzita Pardubice (2025). Regionální informační a kontaktní centrum, Univerzita Pardubice [online].

@@ -1,4 +1,12 @@
 ---
-import Pripravujeme from '../components/Pripravujeme.astro';
+import { getCollection } from 'astro:content';
+import TextovaStranka from '../components/TextovaStranka.astro';
+
+// Datum poslední aktualizace dat = nejnovější datum ověření u projektů
+const data = (await getCollection('projekty')).map((p) => p.data.aktualizovano).filter(Boolean).sort();
+const posledni = data.at(-1);
+const datum = posledni ? new Date(posledni).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 ---
-<Pripravujeme titulek="Zdroje a citace" faze="fáze 5" />
+<TextovaStranka id="zdroje">
+  {datum && <p><strong>Poslední aktualizace údajů:</strong> {datum}.</p>}
+</TextovaStranka>

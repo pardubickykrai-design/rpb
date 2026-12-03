@@ -1,13 +1,139 @@
 ---
-import { getCollection } from 'astro:content';
-import Pripravujeme from '../../components/Pripravujeme.astro';
+// Detail organizace (MASTER 6.5): popis role v regionu, projekty napříč tématy s rolí organizace.
+// Tlačítko na vlastní web organizace zatím není (externí odkazy nejsou povolené).
+import { getCollection, render } from 'astro:content';
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import { kratkyNazevTematu, sklonuj, zobrazovanyNazev } from '../../lib/obsah';
+import { ROLE_NAZEV, STAV_NAZEV, obdobiSlovy, stavProjektu } from '../../lib/format';
 
 export async function getStaticPaths() {
   const organizace = await getCollection('organizace');
   return organizace.map((o) => ({ params: { slug: o.id }, props: { o } }));
 }
 const { o } = Astro.props;
+const { Content } = await render(o);
+const temata = (await getCollection('temata')).sort((a, b) => a.data.cislo - b.data.cislo);
+const projekty = (await getCollection('projekty'))
+  .map((p) => ({ p, role: p.data.organizace.find((x) => x.id.id === o.id)?.role }))
+  .filter((x) => x.role);
+const poRolich = (['vedouci', 'spoluprace-interni', 'spoluprace-externi'] as const)
+  .map((r) => ({ role: r, pocet: projekty.filter((x) => x.role === r).length }))
+  .filter((r) => r.pocet > 0);
+const skupinaNazev = {
+  'primy-vliv': 'Instituce s přímým vlivem Pardubického kraje',
+  spolupracujici: 'Instituce spolupracující s Pardubickým krajem',
+  'partner-projektu': 'Partner projektu',
+}[o.data.skupina];
 ---
-<Pripravujeme titulek={o.data.nazev} faze="fáze 5">
-  <p>Stránka organizace s přehledem jejích projektů vznikne ve fázi 5.</p>
-</Pripravujeme>
+<Zaklad titulek={o.data.zkratka ?? o.data.nazev} popis={`${o.data.nazev}: role v regionálním rozvoji a projekty v Pardubickém kraji.`}>
+  <div class="obal stranka">
+    <Drobecky polozky={[{ nazev: 'Instituce', href: '/organizace/' }, { nazev: o.data.zkratka ?? o.data.nazev }]} />
+    <header class="hlava">
+      <p class="stitek">{skupinaNazev}</p>
+      <h1>{o.data.nazev}</h1>
+      {o.data.zkratka && o.data.zkratka !== o.data.nazev && <p class="hlava__zkratka">Zkratka: {o.data.zkratka}</p>}
+    </header>
+
+    <div class="mrizka">
+      <section class="popis" aria-label="Role v regionu">
+        {o.body?.trim() ? <Content /> : <p class="malo">Popis organizace doplňujeme.</p>}
+      </section>
+      {poRolich.length > 0 && (
+        <aside class="role" aria-label="Souhrn rolí">
+          <h2>Role v projektech</h2>
+          <ul>
+            {poRolich.map((r) => (
+              <li><span class:list={['bod', `bod--${r.role}`]}></span>{ROLE_NAZEV[r.role]}<strong>{r.pocet}</strong></li>
+            ))}
+          </ul>
+          <a class="role__katalog" href={`/projekty/?org=${o.id}`}>Všechny projekty organizace v katalogu</a>
+        </aside>
+      )}
+    </div>
+
+    {projekty.length > 0 ? (
+      <section class="projekty" aria-labelledby="projekty-organizace">
+        <h2 id="projekty-organizace">Projekty a oblasti ({projekty.length})</h2>
+        {temata.map((t) => {
+          const vTematu = projekty.filter((x) => x.p.data.tema === t.id).sort((a, b) => a.p.data.poradi - b.p.data.poradi);
+          return vTematu.length > 0 && (
+            <div class="tema" style={`--barva:${t.data.barva}`}>
+              <h3><a href={`/tema/${t.id}/`}><span class="tema__cislo">{t.data.cislo}</span>{kratkyNazevTematu(t)}</a></h3>
+              <ul>
+                {vTematu.map(({ p, role }) => {
+                  const stav = stavProjektu(p);
+                  return (
+                    <li>
+                      <a href={`/projekty/${p.id}/`} class="radek">
+                        <span class="radek__nazev">{zobrazovanyNazev(p)}</span>
+                        <span class="radek__typ">{p.data.typ === 'projekt' ? 'Projekt' : 'Oblast'}{p.data.obdobi?.zacatek && ` · ${obdobiSlovy(p)}`}{stav && ` · ${STAV_NAZEV[stav]}`}</span>
+                        <span class:list={['radek__role', `radek__role--${role}`]}>{ROLE_NAZEV[role!]}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+      </section>
+    ) : (
+      <p class="malo">Organizace zatím není uvedena u žádného projektu na tomto webu.</p>
+    )}
+
+    <a class="zpet" href="/organizace/">← Všechny instituce</a>
+  </div>
+</Zaklad>
+
+<style>
+  .stranka { display: flex; flex-direction: column; gap: 32px; padding-block: 32px 72px; }
+  .hlava { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1; max-width: 22ch; }
+  .hlava__zkratka { color: var(--text-2); }
+  .mrizka { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .popis { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3vw, 36px); border-radius: var(--radius); background: var(--bila); line-height: 1.6; color: var(--text-perex); }
+  .popis :global(p) { margin: 0; }
+  .role { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: var(--radius); background: var(--bila); }
+  .role h2, .projekty > h2 { font-size: 22px; font-stretch: 110%; letter-spacing: -0.01em; }
+  .role ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .role li { display: flex; align-items: center; gap: 10px; }
+  .role strong { margin-left: auto; font-size: 20px; }
+  .bod { width: 10px; height: 10px; border-radius: 2px; }
+  .bod--vedouci, .radek__role--vedouci::before { background: #D99A12; }
+  .bod--spoluprace-interni, .radek__role--spoluprace-interni::before { background: var(--modra); }
+  .bod--spoluprace-externi, .radek__role--spoluprace-externi::before { background: var(--cervena); }
+  .role__katalog { font-weight: 700; color: var(--cervena); }
+  .role__katalog:hover { text-decoration: underline; }
+  .projekty { display: flex; flex-direction: column; gap: 20px; }
+  .tema { display: flex; flex-direction: column; gap: 8px; }
+  .tema h3 { font-size: 17px; font-stretch: 110%; letter-spacing: 0; }
+  .tema h3 a { display: inline-flex; align-items: center; gap: 10px; }
+  .tema h3 a:hover { color: var(--cervena); }
+  .tema__cislo { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; background: var(--barva); color: var(--bila); font-size: 13px; }
+  .tema ul { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .radek {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "nazev role" "typ role";
+    gap: 2px 16px;
+    align-items: center;
+    padding: 12px 18px;
+    border-left: 4px solid var(--barva);
+    border-radius: 4px;
+    background: var(--bila);
+  }
+  .radek:hover .radek__nazev { color: var(--cervena); text-decoration: underline; }
+  .radek__nazev { grid-area: nazev; font-weight: 700; }
+  .radek__typ { grid-area: typ; font-size: 13px; color: var(--text-2); }
+  .radek__role { grid-area: role; display: inline-flex; align-items: center; gap: 6px; font: 700 12px/1.2 var(--font-text); letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); }
+  .radek__role::before { content: ""; width: 10px; height: 10px; border-radius: 2px; }
+  .malo { font-style: italic; color: var(--text-2); }
+  .zpet { font-weight: 700; color: var(--cervena); }
+  @media (max-width: 900px) {
+    .mrizka { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .radek { grid-template-columns: 1fr; grid-template-areas: "nazev" "typ" "role"; }
+  }
+</style>
