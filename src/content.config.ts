@@ -116,4 +116,23 @@ const projekty = defineCollection({
   }),
 });
 
-export const collections = { temata, organizace, financovani, projekty };
+// Stránky cílových skupin (MASTER 6.12). Název souboru je slug skupiny z číselníku CILOVE_SKUPINY.
+const ciloveSkupiny = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/cilove-skupiny' }),
+  schema: z.object({
+    nazev: z.string(),
+    // text tlačítka na úvodní stránce, např. "Podnikám"
+    jsem: z.string(),
+    poradi: z.number().default(100),
+    // 3 až 5 nejrelevantnějších projektů pro skupinu
+    doporucene: z.array(reference('projekty')).max(5).default([]),
+  }),
+});
+
+// Textové stránky (O iniciativě, Kontakty, Zdroje a citace)
+const stranky = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/stranky' }),
+  schema: z.object({ titulek: z.string(), popis: z.string(), poradi: z.number().default(100) }),
+});
+
+export const collections = { temata, organizace, financovani, projekty, 'cilove-skupiny': ciloveSkupiny, stranky };

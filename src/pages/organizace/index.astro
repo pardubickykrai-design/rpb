@@ -1,4 +1,96 @@
 ---
-import Pripravujeme from '../../components/Pripravujeme.astro';
+// Přehled organizací ve dvou skupinách podle podkladu (MASTER 6.6). Loga jen se svolením, zatím zkratky.
+import { getCollection } from 'astro:content';
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import { sklonuj } from '../../lib/obsah';
+
+const organizace = (await getCollection('organizace')).sort((a, b) => a.data.poradi - b.data.poradi);
+const projekty = await getCollection('projekty');
+const pocet = (id: string) => projekty.filter((p) => p.data.organizace.some((o) => o.id.id === id)).length;
+const prvniVeta = (text?: string) => (text ?? '').split(/(?<=\.)\s/)[0];
+
+const skupiny = [
+  { id: 'primy-vliv', nazev: 'S přímým vlivem Pardubického kraje', barva: 'var(--cervena)' },
+  { id: 'spolupracujici', nazev: 'Spolupracující s Pardubickým krajem', barva: 'var(--modra)' },
+  { id: 'partner-projektu', nazev: 'Další partneři projektů', barva: 'var(--text-2)' },
+] as const;
 ---
-<Pripravujeme titulek="Zapojené instituce" faze="fáze 5" />
+<Zaklad titulek="Zapojené instituce" popis="Krajské organizace, spolupracující instituce a partneři, kteří se podílejí na neinvestičních projektech Pardubického kraje.">
+  <div class="obal stranka">
+    <Drobecky polozky={[{ nazev: 'Instituce' }]} />
+    <div class="uvod">
+      <h1>Zapojené instituce</h1>
+      <p>Na přípravě a realizaci projektů se podílí široké spektrum partnerů, od krajských organizací po státní agentury. U každé instituce najdete její roli v regionu a projekty, na kterých se podílí.</p>
+    </div>
+
+    {skupiny.map((s) => {
+      const clenove = organizace.filter((o) => o.data.skupina === s.id);
+      return clenove.length > 0 && (
+        <section class="skupina" style={`--barva:${s.barva}`} aria-labelledby={`skupina-${s.id}`}>
+          <h2 id={`skupina-${s.id}`}><span class="ctverec" aria-hidden="true"></span>{s.nazev}</h2>
+          <ul class:list={['mrizka', { 'mrizka--siroka': s.id === 'primy-vliv' }]}>
+            {clenove.map((o) => (
+              <li>
+                <a href={`/organizace/${o.id}/`} class="karta">
+                  <span class="karta__znacka" aria-hidden="true">{o.data.zkratka ?? o.data.nazev}</span>
+                  <span class="karta__nazev">{o.data.zkratka ?? o.data.nazev}</span>
+                  <span class="karta__popis">{o.data.zkratka ? o.data.nazev : prvniVeta(o.body)}</span>
+                  {pocet(o.id) > 0 && <span class="karta__pocet">{sklonuj(pocet(o.id), ['projekt nebo oblast', 'projekty a oblasti', 'projektů a oblastí'])}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+  </div>
+</Zaklad>
+
+<style>
+  .stranka { display: flex; flex-direction: column; gap: 40px; padding-block: 32px 72px; }
+  .uvod { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  h1 { font-size: clamp(36px, 5vw, 56px); }
+  .uvod p { color: var(--text-perex); line-height: 1.55; }
+  .skupina { display: flex; flex-direction: column; gap: 18px; }
+  h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(22px, 2.6vw, 28px); font-stretch: 110%; letter-spacing: -0.015em; }
+  .ctverec { width: 14px; height: 14px; border-radius: 3px; background: var(--barva); }
+  .mrizka li { min-width: 0; }
+  .mrizka { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .mrizka--siroka { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .karta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 16px;
+    border-radius: var(--radius);
+    border-top: 4px solid var(--barva);
+    background: var(--bila);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .karta:hover { transform: translateY(-3px); box-shadow: var(--stin-hover); }
+  .karta__znacka {
+    display: grid;
+    place-items: center;
+    min-height: 84px;
+    margin-bottom: 8px;
+    padding: 12px;
+    border: 1px solid var(--ramecek);
+    border-radius: 6px;
+    font: 800 clamp(16px, 4.6vw, 22px)/1.05 var(--font-titulky);
+    font-stretch: 112%;
+    text-align: center;
+    overflow-wrap: anywhere;
+    color: var(--nocni-modra);
+  }
+  .karta__nazev { font: 800 17px/1.15 var(--font-titulky); font-stretch: 110%; }
+  .karta__popis { font-size: 13px; line-height: 1.4; color: var(--text-2); }
+  .karta__pocet { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--cervena); }
+  @media (max-width: 1024px) {
+    .mrizka, .mrizka--siroka { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .mrizka, .mrizka--siroka { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

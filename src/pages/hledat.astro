@@ -1,4 +1,131 @@
 ---
-import Pripravujeme from '../components/Pripravujeme.astro';
+// Vyhledávání (MASTER 6.7): projekty a oblasti, témata a instituce; bez ohledu na diakritiku, se zkratkami.
+import Zaklad from '../layouts/Zaklad.astro';
+import Drobecky from '../components/Drobecky.astro';
 ---
-<Pripravujeme titulek="Hledání" faze="fáze 5" />
+<Zaklad titulek="Hledání" popis="Hledejte v projektech, tématech a institucích Regionu příležitostí a budoucnosti." noindex>
+  <div class="obal stranka">
+    <Drobecky polozky={[{ nazev: 'Hledání' }]} />
+    <h1>Hledání</h1>
+    <form class="pole" role="search" action="/hledat/">
+      <label for="dotaz" class="sr-only">Hledaný výraz</label>
+      <input id="dotaz" name="q" type="search" autocomplete="off" placeholder="Například vouchery, HSOÚ, duševní zdraví" />
+      <button type="submit" class="tlacitko tlacitko--plne">Hledat</button>
+    </form>
+    <p class="stav" aria-live="polite"></p>
+    <div class="vysledky"></div>
+    <noscript><p>Hledání potřebuje zapnutý JavaScript. Projekty najdete také v <a href="/projekty/">katalogu</a>.</p></noscript>
+  </div>
+</Zaklad>
+
+<script>
+  type Zaznam = { skupina: string; typ: string; nazev: string; url: string; tema: string; barva: string; perex: string; text: string };
+  const SKUPINY: Record<string, string> = { projekty: 'Projekty a oblasti', temata: 'Témata', instituce: 'Instituce' };
+  const normalizuj = (s: string) => s.toLocaleLowerCase('cs').normalize('NFD').replace(/\p{M}/gu, '');
+  const pole = document.querySelector<HTMLInputElement>('#dotaz')!;
+  const stav = document.querySelector<HTMLElement>('.stav')!;
+  const vysledky = document.querySelector<HTMLElement>('.vysledky')!;
+  let index: (Zaznam & { n: string; nn: string })[] = [];
+
+  const escape = (s: string) => s.replace(/[&<>"]/g, (z) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[z]!);
+  // Zvýraznění shody bez ohledu na diakritiku: hledá v normalizovaném textu a označí stejné pozice v originálu
+  function zvyrazni(text: string, slova: string[]) {
+    const n = normalizuj(text);
+    const znacky = new Array(text.length).fill(false);
+    slova.forEach((s) => {
+      let i = n.indexOf(s);
+      while (i !== -1 && s) {
+        for (let k = i; k < i + s.length; k++) znacky[k] = true;
+        i = n.indexOf(s, i + s.length);
+      }
+    });
+    let vysledek = '';
+    let otevreno = false;
+    [...text].forEach((z, i) => {
+      if (znacky[i] && !otevreno) { vysledek += '<mark>'; otevreno = true; }
+      if (!znacky[i] && otevreno) { vysledek += '</mark>'; otevreno = false; }
+      vysledek += escape(z);
+    });
+    return vysledek + (otevreno ? '</mark>' : '');
+  }
+
+  function sklonuj(n: number) {
+    if (n === 1) return '1 výsledek';
+    if (n >= 2 && n <= 4) return `${n} výsledky`;
+    return `${n} výsledků`;
+  }
+
+  function hledej(dotaz: string) {
+    const slova = normalizuj(dotaz).split(/\s+/).filter((s) => s.length > 0);
+    vysledky.innerHTML = '';
+    if (!slova.length) { stav.textContent = ''; return; }
+    // Každé slovo musí být v názvu nebo textu; shoda v názvu má větší váhu
+    const nalezene = index
+      .map((z) => {
+        let skore = 0;
+        for (const s of slova) {
+          if (z.n.includes(s)) skore += 10;
+          else if (z.nn.includes(s)) skore += 1;
+          else return null;
+        }
+        return { z, skore };
+      })
+      .filter((x): x is { z: (typeof index)[number]; skore: number } => x !== null)
+      .sort((a, b) => b.skore - a.skore);
+    stav.textContent = nalezene.length ? `Nalezeno: ${sklonuj(nalezene.length)} pro „${dotaz}“` : `Pro „${dotaz}“ jsme nic nenašli. Zkuste jiné slovo nebo projděte katalog projektů.`;
+    Object.entries(SKUPINY).forEach(([klic, nazev]) => {
+      const vSkupine = nalezene.filter((x) => x.z.skupina === klic);
+      if (!vSkupine.length) return;
+      const sekce = document.createElement('section');
+      sekce.innerHTML = `<h2>${nazev} <span>${vSkupine.length}</span></h2><ul>${vSkupine
+        .map(({ z }) => `<li style="--barva:${z.barva || 'var(--modra)'}"><a href="${z.url}">
+          <span class="vysledek__meta">${escape(z.typ)}${z.tema ? ` · ${escape(z.tema)}` : ''}</span>
+          <span class="vysledek__nazev">${zvyrazni(z.nazev, slova)}</span>
+          <span class="vysledek__perex">${zvyrazni(z.perex, slova)}</span></a></li>`)
+        .join('')}</ul>`;
+      vysledky.appendChild(sekce);
+    });
+  }
+
+  const dotaz = new URLSearchParams(location.search).get('q') ?? '';
+  pole.value = dotaz;
+  fetch('/hledat.json')
+    .then((r) => r.json())
+    .then((data: Zaznam[]) => {
+      index = data.map((z) => ({ ...z, n: normalizuj(z.nazev), nn: normalizuj(`${z.nazev} ${z.perex} ${z.text}`) }));
+      hledej(pole.value);
+    });
+  let casovac: number | undefined;
+  pole.addEventListener('input', () => {
+    clearTimeout(casovac);
+    casovac = window.setTimeout(() => {
+      hledej(pole.value);
+      const url = new URL(location.href);
+      if (pole.value) url.searchParams.set('q', pole.value);
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }, 150);
+  });
+  document.querySelector('form.pole')!.addEventListener('submit', (e) => { e.preventDefault(); hledej(pole.value); });
+  pole.focus();
+</script>
+
+<style>
+  .stranka { display: flex; flex-direction: column; gap: 24px; padding-block: 32px 72px; min-height: 60vh; }
+  h1 { font-size: clamp(36px, 5vw, 56px); }
+  .pole { display: flex; gap: 10px; max-width: 760px; }
+  .pole input { flex: 1; min-height: 52px; padding: 12px 18px; border: 2px solid var(--nocni-modra); border-radius: 999px; background: var(--bila); color: var(--nocni-modra); font: 500 17px var(--font-text); }
+  .stav { color: var(--text-2); }
+  .vysledky { display: flex; flex-direction: column; gap: 32px; }
+  .vysledky :global(section) { display: flex; flex-direction: column; gap: 12px; }
+  .vysledky :global(h2) { font-size: 24px; font-stretch: 110%; letter-spacing: -0.01em; }
+  .vysledky :global(h2 span) { font: 600 15px var(--font-text); color: var(--text-2); }
+  .vysledky :global(ul) { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .vysledky :global(li a) { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; border-left: 5px solid var(--barva); border-radius: 4px; background: var(--bila); }
+  .vysledky :global(li a:hover .vysledek__nazev) { color: var(--cervena); text-decoration: underline; }
+  .vysledky :global(.vysledek__meta) { font: 700 11px/1.3 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+  .vysledky :global(.vysledek__nazev) { font: 800 19px/1.15 var(--font-titulky); font-stretch: 110%; }
+  .vysledky :global(.vysledek__perex) { font-size: 14px; line-height: 1.5; color: var(--text-perex); }
+  .vysledky :global(mark) { background: #FFE58A; color: inherit; border-radius: 2px; }
+  @media (max-width: 640px) { .pole { flex-direction: column; } }
+</style>

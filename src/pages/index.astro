@@ -3,9 +3,11 @@ import Zaklad from '../layouts/Zaklad.astro';
 import Schodiste from '../components/Schodiste.astro';
 import TemaKarta from '../components/TemaKarta.astro';
 import KamSmerujeme from '../components/KamSmerujeme.astro';
+import { getCollection } from 'astro:content';
 import { nactiTemata, sklonuj } from '../lib/obsah';
 
 const temata = await nactiTemata();
+const skupiny = (await getCollection('cilove-skupiny')).sort((a, b) => a.data.poradi - b.data.poradi);
 const pocetProjektu = temata.reduce((s, t) => s + t.projekty.length, 0);
 const pocetOblasti = temata.reduce((s, t) => s + t.oblasti.length, 0);
 ---
@@ -36,6 +38,13 @@ const pocetOblasti = temata.reduce((s, t) => s + t.oblasti.length, 0);
         neinvestičních projektů v kraji, ale o pevný základ pro to, kam má kraj směřovat dál.
       </p>
     </div>
+  </section>
+
+  <section class="obal jsem" aria-labelledby="kdo-jste">
+    <h2 id="kdo-jste">Kdo jste?</h2>
+    <ul>
+      {skupiny.map((sk) => <li><a href={`/cilova-skupina/${sk.id}/`}>{sk.data.jsem}</a></li>)}
+    </ul>
   </section>
 
   <section class="obal temata" id="temata" aria-labelledby="sest-temat">
@@ -95,6 +104,12 @@ const pocetOblasti = temata.reduce((s, t) => s + t.oblasti.length, 0);
     letter-spacing: -0.02em;
   }
   .pas__popis { color: #FFE3E6; line-height: 1.55; }
+
+  .jsem { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: clamp(32px, 4vw, 48px); }
+  .jsem h2 { font-size: 24px; font-stretch: 110%; letter-spacing: -0.01em; }
+  .jsem ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .jsem a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: 1.5px solid var(--nocni-modra); border-radius: 999px; font-weight: 600; }
+  .jsem a:hover { background: var(--nocni-modra); color: var(--bila); }
 
   .temata {
     display: flex;

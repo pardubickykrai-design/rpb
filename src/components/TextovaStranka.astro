@@ -1,0 +1,44 @@
+---
+// Šablona textové stránky z kolekce stranky (O iniciativě, Kontakty, Zdroje a citace).
+import { getEntry, render } from 'astro:content';
+import Zaklad from '../layouts/Zaklad.astro';
+import Drobecky from './Drobecky.astro';
+
+interface Props {
+  id: string;
+}
+const stranka = (await getEntry('stranky', Astro.props.id))!;
+const { Content } = await render(stranka);
+---
+<Zaklad titulek={stranka.data.titulek} popis={stranka.data.popis}>
+  <div class="obal stranka">
+    <Drobecky polozky={[{ nazev: stranka.data.titulek }]} />
+    <h1>{stranka.data.titulek}</h1>
+    <div class="text">
+      <Content />
+      <slot />
+    </div>
+  </div>
+</Zaklad>
+
+<style>
+  .stranka { display: flex; flex-direction: column; gap: 24px; padding-block: 32px 72px; }
+  h1 { font-size: clamp(36px, 5vw, 56px); }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 780px;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--radius);
+    background: var(--bila);
+    line-height: 1.65;
+    color: var(--text-perex);
+  }
+  .text :global(h2) { margin-top: 16px; font-size: 26px; font-stretch: 110%; letter-spacing: -0.015em; color: var(--nocni-modra); }
+  .text :global(h2:first-child) { margin-top: 0; }
+  .text :global(p) { margin: 0; }
+  .text :global(strong) { color: var(--nocni-modra); }
+  .text :global(ul) { display: flex; flex-direction: column; gap: 8px; margin: 0; padding-left: 22px; }
+  .text :global(a) { font-weight: 600; color: var(--cervena); text-decoration: underline; text-underline-offset: 3px; }
+</style>

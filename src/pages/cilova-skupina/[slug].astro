@@ -1,13 +1,118 @@
 ---
-import Pripravujeme from '../../components/Pripravujeme.astro';
-import { CILOVE_SKUPINY } from '../../content.config';
-import { CILOVE_SKUPINY_NAZEV } from '../../lib/format';
+// Stránka cílové skupiny (MASTER 6.12): úvod v řeči skupiny, doporučené projekty, kdo vám pomůže,
+// předfiltrovaný katalog se Seznamem i Harmonogramem a odkazy na ostatní skupiny.
+import { getCollection, getEntry, render } from 'astro:content';
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Katalog from '../../components/Katalog.astro';
+import { kratkyNazevTematu, nactiOrganizace, sklonuj, zkratkaOrg, zobrazovanyNazev } from '../../lib/obsah';
 
-export function getStaticPaths() {
-  return CILOVE_SKUPINY.map((c) => ({ params: { slug: c } }));
+export async function getStaticPaths() {
+  const skupiny = (await getCollection('cilove-skupiny')).sort((a, b) => a.data.poradi - b.data.poradi);
+  return skupiny.map((skupina) => ({ params: { slug: skupina.id }, props: { skupina, vsechny: skupiny } }));
 }
-const { slug } = Astro.params;
+const { skupina, vsechny } = Astro.props;
+const { Content } = await render(skupina);
+const projekty = (await getCollection('projekty')).filter((p) => p.data.cilove_skupiny.includes(skupina.id as never));
+const temata = await getCollection('temata');
+const organizace = await nactiOrganizace();
+
+// Doporučené: jen ty, které skupině opravdu patří; doplní se dalšími probíhajícími podle pořadí
+const doporucene = (await Promise.all(skupina.data.doporucene.map((r) => getEntry(r))))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  .filter((p) => p.data.cilove_skupiny.includes(skupina.id as never));
+
+// Kdo vám pomůže: organizace s největším počtem projektů pro skupinu
+const pocty = new Map<string, number>();
+projekty.forEach((p) => p.data.organizace.forEach((o) => pocty.set(o.id.id, (pocty.get(o.id.id) ?? 0) + 1)));
+const pomocnici = [...pocty.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+const tema = (id: string) => temata.find((t) => t.id === id)!;
 ---
-<Pripravujeme titulek={CILOVE_SKUPINY_NAZEV[slug]} faze="fáze 5">
-  <p>Stránka cílové skupiny s vybranými projekty vznikne ve fázi 5.</p>
-</Pripravujeme>
+<Zaklad titulek={skupina.data.nazev} popis={`Projekty a instituce v Pardubickém kraji pro cílovou skupinu ${skupina.data.nazev}.`}>
+  <div class="obal stranka">
+    <Drobecky polozky={[{ nazev: 'Cílové skupiny', href: '/cilove-skupiny/' }, { nazev: skupina.data.nazev }]} />
+    <header class="hlava">
+      <p class="stitek">Pro koho · {sklonuj(projekty.length, ['projekt nebo oblast', 'projekty a oblasti', 'projektů a oblastí'])}</p>
+      <h1>{skupina.data.nazev}</h1>
+      <div class="hlava__uvod"><Content /></div>
+    </header>
+
+    {doporucene.length > 0 && (
+      <section class="doporucene" aria-labelledby="doporucene">
+        <h2 id="doporucene">Vybrali jsme pro vás</h2>
+        <ul>
+          {doporucene.map((p) => {
+            const t = tema(p.data.tema);
+            return (
+              <li style={`--barva:${t.data.barva}`}>
+                <a href={`/projekty/${p.id}/`}>
+                  <span class="doporucene__tema">{t.data.cislo} · {kratkyNazevTematu(t)}</span>
+                  <span class="doporucene__nazev">{zobrazovanyNazev(p)}</span>
+                  <span class="doporucene__perex">{p.data.perex}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    {pomocnici.length > 0 && (
+      <section class="pomoc" aria-labelledby="kdo-pomuze">
+        <h2 id="kdo-pomuze">Kdo vám pomůže</h2>
+        <ul>
+          {pomocnici.map(([id, pocet]) => {
+            const o = organizace.get(id);
+            return (
+              <li>
+                <a href={`/organizace/${id}/`}>
+                  <span class="pomoc__zkratka">{zkratkaOrg(o)}</span>
+                  <span class="pomoc__nazev">{o?.data.nazev}</span>
+                  <span class="pomoc__pocet">{sklonuj(pocet, ['projekt pro vás', 'projekty pro vás', 'projektů pro vás'])}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    <section class="vse" aria-labelledby="vse-pro-skupinu">
+      <h2 id="vse-pro-skupinu">Všechny projekty a oblasti</h2>
+      <Katalog cil={skupina.id} />
+    </section>
+
+    <nav class="ostatni" aria-label="Další cílové skupiny">
+      <h2>Další cílové skupiny</h2>
+      <ul>
+        {vsechny.filter((s) => s.id !== skupina.id).map((s) => <li><a href={`/cilova-skupina/${s.id}/`}>{s.data.nazev}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</Zaklad>
+
+<style>
+  .stranka { display: flex; flex-direction: column; gap: 40px; padding-block: 32px 72px; }
+  .hlava { display: flex; flex-direction: column; gap: 16px; max-width: 820px; }
+  h1 { font-size: clamp(40px, 6vw, 72px); }
+  .hlava__uvod { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: var(--text-perex); }
+  .hlava__uvod :global(p) { margin: 0; }
+  h2 { font-size: clamp(24px, 3vw, 32px); font-stretch: 110%; letter-spacing: -0.02em; }
+  section, nav { display: flex; flex-direction: column; gap: 18px; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .doporucene ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .doporucene a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px; border-radius: var(--radius); border-top: 5px solid var(--barva); background: var(--bila); transition: transform .2s, box-shadow .2s; }
+  .doporucene a:hover { transform: translateY(-3px); box-shadow: var(--stin-hover); }
+  .doporucene__tema { font: 700 11px/1.3 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+  .doporucene__nazev { font: 800 21px/1.1 var(--font-titulky); font-stretch: 110%; }
+  .doporucene__perex { font-size: 14px; line-height: 1.5; color: var(--text-perex); }
+  .pomoc ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .pomoc a { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: var(--radius); background: var(--bila); border-left: 5px solid var(--modra); }
+  .pomoc a:hover .pomoc__zkratka { color: var(--cervena); }
+  .pomoc__zkratka { font: 800 20px/1.1 var(--font-titulky); font-stretch: 112%; }
+  .pomoc__nazev { font-size: 13px; color: var(--text-2); }
+  .pomoc__pocet { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--cervena); }
+  .ostatni ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ostatni a { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--bila); font-weight: 600; }
+  .ostatni a:hover { background: var(--nocni-modra); color: var(--bila); }
+</style>
