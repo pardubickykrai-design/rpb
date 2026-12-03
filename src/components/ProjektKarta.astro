@@ -1,0 +1,116 @@
+---
+// Velká karta neinvestičního projektu na stránce tématu (identita v3, stránka Téma).
+import MiniOsa from './MiniOsa.astro';
+import OrganizaceSRoli from './OrganizaceSRoli.astro';
+import { nactiFinancovani, sekce, zobrazit, type Projekt, type Tema } from '../lib/obsah';
+
+interface Props {
+  projekt: Projekt;
+  tema: Tema;
+}
+const { projekt, tema } = Astro.props;
+const fin = await nactiFinancovani();
+const d = projekt.data;
+const pomuze = zobrazit(d.overeno.popis) ? sekce(projekt, 'S čím vám pomůže') : [];
+const zdroje = zobrazit(d.overeno.financovani)
+  ? d.financovani.map((f) => fin.get(f.id)).filter(Boolean).map((f) => f!.data.zkratka ?? f!.data.nazev)
+  : [];
+---
+<article class="pk" data-cs={d.cilove_skupiny.join(' ')} style={`--barva:${tema.data.barva}`}>
+  <div class="pk__hlavni">
+    <p class="pk__typ">Neinvestiční projekt</p>
+    <h3><a href={`/projekty/${projekt.id}/`}>{d.nazev}</a></h3>
+    <p class="pk__perex">{d.perex}</p>
+    {pomuze.length > 0 && (
+      <div class="pk__pomuze">
+        <h4>S čím vám pomůže</h4>
+        <ul>{pomuze.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    )}
+    <a class="pk__detail" href={`/projekty/${projekt.id}/`}>Detail projektu <span aria-hidden="true">→</span><span class="sr-only"> {d.nazev}</span></a>
+  </div>
+  <aside class="pk__bok" aria-label={`Údaje o projektu ${d.nazev}`}>
+    {d.obdobi && zobrazit(d.overeno.harmonogram) && (
+      <div class="pk__blok">
+        <h4>Doba trvání</h4>
+        <MiniOsa projekt={projekt} barva={tema.data.barva} />
+      </div>
+    )}
+    {zdroje.length > 0 && (
+      <div class="pk__blok">
+        <h4>Financování</h4>
+        <p>{zdroje.join(', ')}</p>
+      </div>
+    )}
+    <div class="pk__blok">
+      <h4>Organizace</h4>
+      <OrganizaceSRoli projekt={projekt} kompaktni />
+    </div>
+  </aside>
+</article>
+
+<style>
+  .pk {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    background: var(--bila);
+    border-radius: var(--radius);
+    border-top: 5px solid var(--barva);
+    overflow: hidden;
+  }
+  .pk[hidden] { display: none; }
+  .pk__hlavni { display: flex; flex-direction: column; gap: 14px; padding: 28px; }
+  .pk__typ {
+    font: 700 11px/1.3 var(--font-text);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+  h3 { font-size: clamp(26px, 3vw, 34px); font-stretch: 110%; letter-spacing: -0.02em; line-height: 1.02; }
+  h3 a:hover { color: var(--cervena); }
+  .pk__perex { color: var(--text-perex); line-height: 1.55; }
+  h4 {
+    margin-bottom: 8px;
+    font: 700 12px/1.3 var(--font-text);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    font-stretch: normal;
+  }
+  .pk__pomuze ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pk__pomuze li { display: flex; gap: 10px; font-size: 15px; line-height: 1.4; }
+  .pk__pomuze li::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 2px;
+    background: var(--barva);
+  }
+  .pk__detail { margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--cervena); }
+  .pk__detail:hover { text-decoration: underline; }
+  .pk__bok {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 20px 28px;
+    border-left: 1px solid var(--linka);
+  }
+  .pk__blok { padding-block: 14px; }
+  .pk__blok + .pk__blok { border-top: 1px solid var(--linka); }
+  .pk__blok p { font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .pk { grid-template-columns: 1fr; }
+    .pk__bok { border-left: 0; border-top: 1px solid var(--linka); }
+    .pk__pomuze ul { grid-template-columns: 1fr; }
+  }
+</style>

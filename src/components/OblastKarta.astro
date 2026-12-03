@@ -1,0 +1,59 @@
+---
+// Karta další řešené oblasti na stránce tématu (identita v3).
+import { nactiOrganizace, zkratkaOrg, type Projekt, type Tema } from '../lib/obsah';
+import { datumSlovy } from '../lib/format';
+
+interface Props {
+  projekt: Projekt;
+  tema: Tema;
+}
+const { projekt, tema } = Astro.props;
+const organizace = await nactiOrganizace();
+const d = projekt.data;
+const od = d.obdobi?.zacatek ? `od ${datumSlovy(d.obdobi.zacatek)}` : '';
+const orgText = d.organizace
+  .filter((o) => o.role === 'vedouci')
+  .map((o) => zkratkaOrg(organizace.get(o.id.id)))
+  .join(' · ');
+---
+<article class="ok" data-cs={d.cilove_skupiny.join(' ')} style={`--barva:${tema.data.barva}`}>
+  <div class="ok__hlava">
+    <h3><a href={`/projekty/${projekt.id}/`}>{d.nazev}</a></h3>
+    {od && <span class="ok__od">{od}</span>}
+  </div>
+  <p class="ok__perex">{d.perex}</p>
+  <div class="ok__pata">
+    <span>{orgText}</span>
+    <a href={`/projekty/${projekt.id}/`}>Detail <span aria-hidden="true">→</span><span class="sr-only"> {d.nazev}</span></a>
+  </div>
+</article>
+
+<style>
+  .ok {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 26px;
+    background: var(--bila);
+    border-radius: var(--radius);
+    border-top: 5px solid var(--barva);
+  }
+  .ok[hidden] { display: none; }
+  .ok__hlava { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h3 { font-size: 24px; font-stretch: 110%; letter-spacing: -0.015em; line-height: 1.05; }
+  h3 a:hover { color: var(--cervena); }
+  .ok__od { flex: none; font-size: 13px; color: var(--text-2); }
+  .ok__perex { color: var(--text-perex); line-height: 1.55; font-size: 16px; }
+  .ok__pata {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--linka);
+    font-size: 14px;
+    color: var(--text-2);
+  }
+  .ok__pata a { font-weight: 700; color: var(--cervena); }
+  .ok__pata a:hover { text-decoration: underline; }
+</style>

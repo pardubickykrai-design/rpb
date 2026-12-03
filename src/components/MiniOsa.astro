@@ -1,0 +1,86 @@
+---
+// Malá časová osa období projektu se značkou "dnes" (MASTER 6.4 a 6.11).
+import type { Projekt } from '../lib/obsah';
+import { obdobiSlovy, stavProjektu, STAV_NAZEV } from '../lib/format';
+
+interface Props {
+  projekt: Projekt;
+  barva: string;
+}
+const { projekt, barva } = Astro.props;
+const o = projekt.data.obdobi;
+const dnes = new Date();
+
+const naMesic = (d: string, konec: boolean) => {
+  const [r, m] = d.split('-').map(Number);
+  return r * 12 + (m ? m - 1 : konec ? 11 : 0);
+};
+const maOsu = Boolean(o?.zacatek && o?.konec && !o.prubezne);
+let roky: number[] = [];
+let zleva = 0;
+let sirka = 0;
+let dnesPoz = 0;
+if (maOsu && o?.zacatek && o.konec) {
+  const odRok = Math.min(2022, Number(o.zacatek.slice(0, 4)));
+  const doRok = Math.max(2029, Number(o.konec.slice(0, 4)));
+  roky = Array.from({ length: doRok - odRok + 1 }, (_, i) => odRok + i);
+  const min = odRok * 12;
+  const rozsah = (doRok + 1) * 12 - min;
+  zleva = ((naMesic(o.zacatek, false) - min) / rozsah) * 100;
+  sirka = ((naMesic(o.konec, true) + 1 - naMesic(o.zacatek, false)) / rozsah) * 100;
+  dnesPoz = ((dnes.getFullYear() * 12 + dnes.getMonth() - min) / rozsah) * 100;
+}
+const stav = stavProjektu(projekt, dnes);
+---
+<div class="osa" style={`--barva:${barva}`}>
+  {maOsu && (
+    <div class="osa__graf" aria-hidden="true">
+      <div class="osa__drazka">
+        <span class:list={['osa__pruh', stav && `osa__pruh--${stav}`]} style={`left:${zleva}%;width:${sirka}%`}></span>
+        {dnesPoz > 0 && dnesPoz < 100 && <span class="osa__dnes" style={`left:${dnesPoz}%`}><span>Dnes</span></span>}
+      </div>
+      <div class="osa__roky">
+        {roky.map((r) => <span class:list={[{ 'osa__rok--ted': r === dnes.getFullYear() }]}>{r}</span>)}
+      </div>
+    </div>
+  )}
+  <p class="osa__text">
+    <strong>{obdobiSlovy(projekt)}</strong>
+    {stav && <span class:list={['stav', `stav--${stav}`]}>{STAV_NAZEV[stav]}</span>}
+  </p>
+  {o?.poznamka && <p class="osa__pozn">{o.poznamka}</p>}
+</div>
+
+<style>
+  .osa { display: flex; flex-direction: column; gap: 8px; }
+  .osa__graf { display: flex; flex-direction: column; gap: 6px; padding-top: 18px; }
+  .osa__drazka { position: relative; height: 12px; border-radius: 999px; background: var(--linka); }
+  .osa__pruh { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--barva); }
+  .osa__pruh--ukonceno { background: color-mix(in srgb, var(--barva) 40%, white); }
+  .osa__pruh--planovano { background: transparent; border: 2px dashed var(--barva); }
+  .osa__dnes { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--cervena); }
+  .osa__dnes span {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 700 10px/1.6 var(--font-text);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--cervena);
+  }
+  .osa__roky { display: flex; justify-content: space-between; font: 500 11px/1 var(--font-text); color: var(--text-2); }
+  .osa__rok--ted { color: var(--nocni-modra); font-weight: 700; }
+  .osa__text { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; }
+  .osa__pozn { font-size: 13px; color: var(--text-2); }
+  .stav {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font: 700 11px/1.3 var(--font-text);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .stav--probiha { background: var(--cervena); color: var(--bila); }
+  .stav--ukonceno { background: var(--linka); color: var(--text-2); }
+  .stav--planovano { border: 1.5px solid var(--cervena); color: var(--cervena); }
+</style>

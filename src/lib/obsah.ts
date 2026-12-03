@@ -38,3 +38,47 @@ export const zobrazovanyNazev = (p: Projekt) => p.data.kratky_nazev ?? p.data.na
 /** Barva textu na tematické ploše. */
 export const textNaPlose = (t: Tema) =>
   t.data.text_na_plose === 'bila' ? 'var(--bila)' : 'var(--nocni-modra)';
+
+/** Odrážky z jedné sekce těla projektu, např. sekce(p, 'S čím vám pomůže'). */
+export function sekce(p: Projekt, nadpis: string): string[] {
+  const radky = (p.body ?? '').split('\n');
+  const start = radky.findIndex((r) => r.trim() === `## ${nadpis}`);
+  if (start === -1) return [];
+  const vysledek: string[] = [];
+  for (const r of radky.slice(start + 1)) {
+    if (r.startsWith('## ')) break;
+    const m = r.match(/^\s*-\s+(.*)$/);
+    if (m) vysledek.push(m[1].trim());
+  }
+  return vysledek;
+}
+
+/** Na web jdou jen údaje ověřené organizací nebo převzaté z podkladu (MASTER, kapitola 9). */
+export const zobrazit = (stav: string) => stav === 'overeno' || stav === 'podklad';
+
+export type Organizace = CollectionEntry<'organizace'>;
+
+export async function nactiOrganizace(): Promise<Map<string, Organizace>> {
+  const vse = await getCollection('organizace');
+  return new Map(vse.map((o) => [o.id, o]));
+}
+
+export async function nactiFinancovani(): Promise<Map<string, CollectionEntry<'financovani'>>> {
+  const vse = await getCollection('financovani');
+  return new Map(vse.map((f) => [f.id, f]));
+}
+
+export const zkratkaOrg = (o?: Organizace) => (o ? (o.data.zkratka ?? o.data.nazev) : '');
+
+/** Podobné položky: stejné téma, pak shoda cílových skupin. */
+export function podobne(p: Projekt, vse: Projekt[], pocet = 3): Projekt[] {
+  const skore = (q: Projekt) =>
+    (q.data.tema === p.data.tema ? 10 : 0) + q.data.cilove_skupiny.filter((c) => p.data.cilove_skupiny.includes(c)).length;
+  return vse
+    .filter((q) => q.id !== p.id)
+    .map((q) => ({ q, s: skore(q) }))
+    .filter(({ s }) => s > 0)
+    .sort((a, b) => b.s - a.s || a.q.data.poradi - b.q.data.poradi)
+    .slice(0, pocet)
+    .map(({ q }) => q);
+}
