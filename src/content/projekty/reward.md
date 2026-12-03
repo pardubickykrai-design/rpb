@@ -11,7 +11,7 @@ dalsi_partneri: ["Savonlinna Development Services (Finsko), vedoucí partner pro
 obdobi:
   zacatek: "2024-04"
   konec: "2028-06"
-  poznamka: "z toho 3 měsíce závěrečné fáze"
+  poznamka: "poslední tři měsíce slouží k uzavření projektu"
 financovani: [interreg-europe]
 rozpocet: "Interreg Europe, celkem 2 197 465 EUR, z toho RRA PK 210 810 EUR"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Policy learning", "Multi-helix spolupráce", "Výměna dobré praxe", "Platformy a pracovní skupiny", "Exkurze a studijní návštěvy"]

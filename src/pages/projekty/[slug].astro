@@ -73,7 +73,7 @@ const datum = d.aktualizovano
         </section>
       )}
       {pomuze.length === 0 && povedlo.length === 0 && !d.cil && (
-        <p class="malo">Podrobnosti k této položce doplňujeme.</p>
+        <p class="malo">Podrobnosti vám poskytne organizace uvedená v části Zapojené organizace.</p>
       )}
     </article>
 
@@ -138,9 +138,7 @@ const datum = d.aktualizovano
     <KamSmerujeme />
     <div class="pata__radek">
       <p class="pata__zdroj">
-        {d.overeno.popis === 'overeno'
-          ? `Údaje ověřila zapojená organizace${datum ? `, aktualizováno ${datum}` : ''}.`
-          : 'Údaje vycházejí z publikace Region příležitostí a budoucnosti (2025).'}
+        {datum ? `Údaje aktualizovány ${datum}.` : 'Zdroj údajů: publikace Region příležitostí a budoucnosti (2025).'}
       </p>
       <div class="pata__odkazy">
         <a href={`/tema/${tema.id}/`}>← Zpět na téma {tema.data.nazev}</a>

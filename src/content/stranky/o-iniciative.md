@@ -1,40 +1,45 @@
 ---
 titulek: "O iniciativě"
-popis: "Region příležitostí a budoucnosti: proč Pardubický kraj mapuje neinvestiční projekty, co obsahuje první fáze a co bude následovat."
+popis: "Region příležitostí a budoucnosti: proč Pardubický kraj představuje své neinvestiční projekty, co na webu najdete a kam kraj směřuje."
 poradi: 10
 ---
 
-## Naše vize pro Pardubický kraj
+## Nejde o stavby, ale o lidi
 
-Pardubický kraj si vyjasňuje, kam má v oblasti neinvestičních projektů dlouhodobě směřovat. Proto začal pracovat na ideovém rámci Region příležitostí a budoucnosti.
+Když se mluví o rozvoji kraje, většina lidí si představí nové silnice, budovy nebo opravené mosty. Stejně důležité jsou ale projekty, které nic nestaví: poradenství pro podnikatele, stipendia pro studenty, podpora rodin, péče o duševní zdraví, spolupráce obcí nebo propagace regionu. Říkáme jim neinvestiční projekty a stojí na lidech, nápadech, strategiích a spolupráci.
 
-Neinvestiční projekty nejsou o stavbách, ale o hlavách, nápadech, strategiích a spolupráci. Zaměřují se na organizační, vzdělávací, poradenské, výzkumné, kulturní a sociální aktivity.
+Pardubický kraj proto vytvořil Region příležitostí a budoucnosti. Na jednom místě ukazuje, co kraj a jeho partneři v těchto oblastech dělají, pro koho to je a co se už podařilo.
 
-## Fáze 1: Mapování (probíhá)
+## Co na webu najdete
 
-V první fázi jsme vybrali hlavní oblasti a v nich klíčové neinvestiční projekty. Sbíráme, popisujeme a předběžně vyhodnocujeme, co tyto projekty a další aktivity přinesly pro rozvoj kraje. Cílem je přehledný a srozumitelný souhrn toho, co se už udělalo, jako pevný základ pro další kroky.
+- **Šest témat**: Udržitelnost a cirkulární ekonomika, Podnikání a inovace, Vzdělávání, Rozvoj regionů Pardubického kraje, Cestovní ruch a Sociální věci.
+- **Neinvestiční projekty**, které mají jasný začátek a konec, konkrétní cíle a vlastní rozpočet.
+- **Další řešené oblasti**, tedy dlouhodobé činnosti bez pevného konce, například podpora podnikání nebo filmová turistika.
+- **Instituce**, které projekty vedou nebo se na nich podílejí, od krajských organizací po státní agentury.
 
-**Web představuje jen vybrané aktivity a projekty vybraných institucí.** Nejde o úplný přehled všech neinvestičních projektů v Pardubickém kraji.
+U každého projektu najdete, s čím vám může pomoci, co už se povedlo, kdy probíhá, odkud je financovaný a kdo za ním stojí.
 
-## Fáze 2: Vyhodnocení
+Představujeme vybrané projekty a aktivity krajských i partnerských institucí. Nejde o úplný výčet všeho, co se v kraji děje.
 
-Ve druhé fázi kraj vyhodnotí dosavadní přístup k rozvoji: zda podporované oblasti pokrývají vše, co vyžaduje řešení, jak efektivně se čerpají finanční prostředky a jaký je výhled s ohledem na plánovací období 2028+. Vznikne systematický a srozumitelný postup pro přípravu a realizaci dalších neinvestičních aktivit, který se promítne do koncepčních dokumentů kraje.
+## Jak se ve webu vyznat
 
-## Jak je obsah uspořádaný
+- Víte, **kdo jste**, ale nevíte, kde hledat? Začněte na stránce [Cílové skupiny](/cilove-skupiny/). Najdete tam projekty pro občany, obce, podnikatele, studenty, veřejnou správu i neziskové organizace.
+- Zajímá vás **konkrétní oblast**? Vyberte si jedno ze [šesti témat](/temata/).
+- Chcete **všechno na jednom místě**? V [katalogu projektů](/projekty/) můžete filtrovat podle tématu, organizace, zdroje financování nebo období.
+- Chcete vědět, **co právě probíhá**? Podívejte se na [časovou osu](/casova-osa/).
 
-Web pracuje se šesti tématy, která představují nejvýznamnější pilíře konkurenceschopnosti, udržitelného rozvoje a kvality života v kraji. Každé téma dělíme na dvě části:
+## Kdo se na projektech podílí
 
-- **Neinvestiční projekty** mají jasně stanovený začátek a konec, konkrétní cíle a vymezené zdroje. Hlavním cílem není pořízení majetku, ale činnosti a služby.
-- **Další řešené oblasti** jsou dlouhodobé činnosti, které nemají pevný začátek ani konec a nejsou financované jedním projektem.
+U každého projektu uvádíme zapojené organizace a jejich roli:
 
-U každé položky uvádíme období, zdroje financování, cíl, zapojené organizace a jejich roli, aktivity a nástroje a to, co se už povedlo.
+- **Vede** organizace, která za projekt odpovídá a řídí ho.
+- **Spolupracuje (krajská organizace)** znamená organizaci, kterou kraj řídí nebo se na jejím fungování podílí, například Regionální rozvojová agentura nebo Pardubický podnikatelský inkubátor.
+- **Spolupracuje (partner)** je organizace mimo kraj, která přispívá odbornými znalostmi, službami nebo partnerstvím, například univerzita nebo neziskovka.
 
-## Role organizací
+## Kam kraj směřuje
 
-- **Vedoucí organizace** nese hlavní odpovědnost za přípravu, řízení a realizaci projektu.
-- **Interní spolupracující organizace** jsou organizace přímo řízené Pardubickým krajem nebo ty, na jejichž fungování se kraj podílí.
-- **Externí spolupracující organizace** stojí mimo působnost kraje a přispívají odbornými znalostmi, službami nebo partnerstvím.
+Přehled projektů je prvním krokem. Kraj na něj naváže vyhodnocením: podívá se, zda podporované oblasti pokrývají vše, co region potřebuje, jak efektivně se využívají peníze z evropských i národních zdrojů a co bude důležité v novém období fondů EU po roce 2028. Výsledky se promítnou do toho, jak bude kraj připravovat další projekty.
 
-## Odkud údaje pocházejí
+## Aktuálnost údajů
 
-Obsah vychází z publikace Region příležitostí a budoucnosti (2025) a z analytického podkladu ke stejné publikaci. Zapojené organizace údaje průběžně ověřují a aktualizují. U ověřených projektů najdete v detailu datum poslední aktualizace. Přehled zdrojů je na stránce [Zdroje a citace](/zdroje/).
+Údaje k projektům průběžně aktualizují zapojené organizace. U každého projektu najdete datum poslední aktualizace nebo zdroj údajů. Pokud narazíte na nepřesnost, dejte nám vědět přes stránku [Kontakty](/kontakty/).

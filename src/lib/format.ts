@@ -47,7 +47,7 @@ export const CILOVE_SKUPINY_NAZEV: Record<string, string> = {
 };
 
 export const ROLE_NAZEV: Record<string, string> = {
-  vedouci: 'Vedoucí',
-  'spoluprace-interni': 'Spolupráce interní',
-  'spoluprace-externi': 'Spolupráce externí',
+  vedouci: 'Vede',
+  'spoluprace-interni': 'Spolupracuje (krajská organizace)',
+  'spoluprace-externi': 'Spolupracuje (partner)',
 };

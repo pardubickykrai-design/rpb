@@ -10,7 +10,7 @@ organizace:
 obdobi:
   zacatek: "2024-04"
   konec: "2028-06"
-  poznamka: "z toho 3 měsíce závěrečné fáze"
+  poznamka: "poslední tři měsíce slouží k uzavření projektu"
 financovani: [interreg-europe]
 rozpocet: "Interreg Europe, celkem 1 740 422 EUR, z toho P-PINK 188 410 EUR"
 nastroje: ["Vzdělávání a rozvoj dovedností", "Marketing", "Networking", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Policy learning", "Multi-helix spolupráce", "Výměna dobré praxe", "Platformy a pracovní skupiny", "Exkurze a studijní návštěvy"]

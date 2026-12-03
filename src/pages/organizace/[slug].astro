@@ -5,7 +5,10 @@ import { getCollection, render } from 'astro:content';
 import Zaklad from '../../layouts/Zaklad.astro';
 import Drobecky from '../../components/Drobecky.astro';
 import { kratkyNazevTematu, sklonuj, zobrazovanyNazev } from '../../lib/obsah';
-import { ROLE_NAZEV, STAV_NAZEV, obdobiSlovy, stavProjektu } from '../../lib/format';
+import { STAV_NAZEV, obdobiSlovy, stavProjektu } from '../../lib/format';
+
+// Na stránce organizace stačí rozlišit, zda projekt vede, nebo na něm spolupracuje
+const ROLE_NAZEV: Record<string, string> = { vedouci: 'Vede', 'spoluprace-interni': 'Spolupracuje', 'spoluprace-externi': 'Spolupracuje' };
 
 export async function getStaticPaths() {
   const organizace = await getCollection('organizace');
@@ -37,7 +40,7 @@ const skupinaNazev = {
 
     <div class="mrizka">
       <section class="popis" aria-label="Role v regionu">
-        {o.body?.trim() ? <Content /> : <p class="malo">Popis organizace doplňujeme.</p>}
+        {o.body?.trim() ? <Content /> : <p>{o.data.nazev} je partnerem Pardubického kraje v projektech uvedených níže.</p>}
       </section>
       {poRolich.length > 0 && (
         <aside class="role" aria-label="Souhrn rolí">
@@ -79,7 +82,7 @@ const skupinaNazev = {
         })}
       </section>
     ) : (
-      <p class="malo">Organizace zatím není uvedena u žádného projektu na tomto webu.</p>
+      <p class="malo">Instituce je partnerem Pardubického kraje v oblasti regionálního rozvoje. Konkrétní projekty s jejím zapojením na tomto webu nejsou.</p>
     )}
 
     <a class="zpet" href="/organizace/">← Všechny instituce</a>
