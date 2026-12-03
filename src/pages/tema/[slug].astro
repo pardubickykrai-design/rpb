@@ -207,7 +207,8 @@ const skupiny = CILOVE_SKUPINY.map((c) => ({ id: c, pocet: vse.filter((p) => p.d
   }
   .cip:hover { border-color: var(--nocni-modra); }
   .cip[aria-pressed='true'] { background: var(--nocni-modra); border-color: var(--nocni-modra); color: var(--bila); }
-  .cip__pocet { margin-left: 4px; opacity: .65; font-weight: 500; }
+  .cip__pocet { margin-left: 4px; font-weight: 500; color: var(--text-2); }
+  .cip[aria-pressed='true'] .cip__pocet { color: inherit; }
   .filtr__vysledek { font-size: 14px; color: var(--text-2); }
 
   .blok { display: flex; flex-direction: column; gap: 20px; }

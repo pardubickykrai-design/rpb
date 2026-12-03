@@ -5,8 +5,13 @@ import { sklonuj, textNaPlose, zobrazovanyNazev, type TemaSPolozkami } from '../
 
 interface Props {
   polozka: TemaSPolozkami;
+  // úroveň nadpisu karty podle okolní stránky (na stránce Témata 2, na úvodní stránce 3)
+  uroven?: 2 | 3;
 }
 const { tema, projekty, oblasti } = Astro.props.polozka;
+const uroven = Astro.props.uroven ?? 3;
+const Nadpis = `h${uroven}`;
+const Podnadpis = `h${uroven + 1}`;
 const naPlose = textNaPlose(tema);
 ---
 <article class="karta" style={`--plocha:${tema.data.barva_plocha};--barva:${tema.data.barva};--na-plose:${naPlose}`}>
@@ -15,7 +20,7 @@ const naPlose = textNaPlose(tema);
       <span class="karta__cislo" aria-hidden="true">{tema.data.cislo}</span>
       <Znak varianta="aktualni" velikost={56} zvyraznit={tema.data.cislo} />
     </span>
-    <h3 class="karta__nazev">{tema.data.nazev}</h3>
+    <Nadpis class="karta__nazev">{tema.data.nazev}</Nadpis>
     <span class="karta__pocty">
       {projekty.length > 0 && <span>{sklonuj(projekty.length, ['projekt', 'projekty', 'projektů'])}</span>}
       {oblasti.length > 0 && <span>{sklonuj(oblasti.length, ['oblast', 'oblasti', 'oblastí'])}</span>}
@@ -24,7 +29,7 @@ const naPlose = textNaPlose(tema);
   <div class="karta__telo">
     {projekty.length > 0 && (
       <div class="skupina">
-        <h4 class="skupina__titulek">Neinvestiční projekty</h4>
+        <Podnadpis class="skupina__titulek">Neinvestiční projekty</Podnadpis>
         <ul>
           {projekty.map((p) => <li class="plny"><a href={`/projekty/${p.id}/`}>{zobrazovanyNazev(p)}</a></li>)}
         </ul>
@@ -32,7 +37,7 @@ const naPlose = textNaPlose(tema);
     )}
     {oblasti.length > 0 && (
       <div class="skupina">
-        <h4 class="skupina__titulek">Další řešené oblasti</h4>
+        <Podnadpis class="skupina__titulek">Další řešené oblasti</Podnadpis>
         <ul>
           {oblasti.map((p) => <li class="obrys"><a href={`/projekty/${p.id}/`}>{zobrazovanyNazev(p)}</a></li>)}
         </ul>

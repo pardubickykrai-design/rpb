@@ -181,6 +181,7 @@ const data = (x: (typeof polozky)[number]) => ({
             <label><input type="checkbox" name="fin" value={f.id} /><span>{f.nazev}</span><span class="pocet" data-pocet-pro={`fin:${f.id}`}></span></label>
           ))}
         </fieldset>
+        <button type="submit" class="filtry__pouzit">Použít filtry</button>
       </form>
     </details>
 
@@ -198,7 +199,7 @@ const data = (x: (typeof polozky)[number]) => ({
             <option value="nazev">podle názvu</option>
           </select>
         </label>
-        <p class="lista__pocet" aria-live="polite"><strong>{polozky.length}</strong> položek</p>
+        <p class="lista__pocet" aria-live="polite" tabindex="-1"><strong>{polozky.length}</strong> položek</p>
       </div>
 
       <div class="aktivni" hidden>
@@ -506,6 +507,12 @@ const data = (x: (typeof polozky)[number]) => ({
   if (q.get('letos')) (form.elements.namedItem('letos') as HTMLInputElement).checked = true;
 
   form.addEventListener('change', () => vykresli());
+  // Filtry se uplatní hned; tlačítko je pro uživatele bez myši a pro čtečky
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    vykresli();
+    koren.querySelector<HTMLElement>('.lista__pocet')?.focus();
+  });
   razeniSelect.addEventListener('change', () => vykresli());
   koren.querySelectorAll<HTMLButtonElement>('.cs-radek .cip').forEach((b) =>
     b.addEventListener('click', () => {
@@ -616,7 +623,8 @@ const data = (x: (typeof polozky)[number]) => ({
   }
   .cip:hover { border-color: var(--nocni-modra); }
   .cip[aria-pressed='true'] { background: var(--nocni-modra); border-color: var(--nocni-modra); color: var(--bila); }
-  .pocet { margin-left: auto; padding-left: 6px; font-size: 12px; font-weight: 500; opacity: .65; }
+  .pocet { margin-left: auto; padding-left: 6px; font-size: 12px; font-weight: 500; color: var(--text-2); }
+  .cip[aria-pressed='true'] .pocet { color: inherit; }
   .cip .pocet { margin-left: 4px; padding: 0; }
 
   .rozvrzeni { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -624,11 +632,18 @@ const data = (x: (typeof polozky)[number]) => ({
   .filtry { position: sticky; top: 16px; background: var(--bila); border-radius: var(--radius); max-height: calc(100vh - 32px); overflow: auto; }
   .filtry summary { padding: 16px 20px; font: 700 15px/1.2 var(--font-text); cursor: pointer; }
   .filtry__aktivni { color: var(--cervena); }
+  .filtry__pouzit { margin-top: 12px; min-height: 44px; border: 0; border-radius: 999px; background: var(--nocni-modra); color: var(--bila); font: 600 14px var(--font-text); cursor: pointer; }
+  /* Na počítači se filtry uplatní hned, tlačítko je viditelné jen při práci z klávesnice */
+  @media (min-width: 901px) {
+    .filtry__pouzit:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  }
   .filtry__obsah { display: flex; flex-direction: column; gap: 4px; padding: 0 20px 20px; }
   fieldset { margin: 0; padding: 12px 0; border: 0; border-top: 1px solid var(--linka); display: flex; flex-direction: column; gap: 2px; }
   legend { padding: 0; margin-bottom: 8px; float: left; width: 100%; }
   fieldset label { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; cursor: pointer; }
-  fieldset label.nula { opacity: .45; }
+  /* Hodnota bez výsledků: šedý text, ale stále s dostatečným kontrastem */
+  fieldset label.nula { color: var(--text-2); }
+  fieldset label.nula .ctverecek { opacity: .4; }
   fieldset input[type='checkbox'] { width: 18px; height: 18px; margin: 0; accent-color: var(--nocni-modra); flex: none; }
   .ctverecek { width: 10px; height: 10px; border-radius: 2px; background: var(--barva); flex: none; }
   .obdobi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

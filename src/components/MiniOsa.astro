@@ -17,18 +17,23 @@ const naMesic = (d: string, konec: boolean) => {
 };
 const maOsu = Boolean(o?.zacatek && o?.konec && !o.prubezne);
 let roky: number[] = [];
+// U dlouhého období se popisuje jen každý n-tý rok, aby se popisky vešly i na mobil
+let krok = 1;
 let zleva = 0;
 let sirka = 0;
 let dnesPoz = 0;
+let poziceRoku = (r: number) => 0;
 if (maOsu && o?.zacatek && o.konec) {
   const odRok = Math.min(2022, Number(o.zacatek.slice(0, 4)));
   const doRok = Math.max(2029, Number(o.konec.slice(0, 4)));
   roky = Array.from({ length: doRok - odRok + 1 }, (_, i) => odRok + i);
+  krok = Math.ceil(roky.length / 8);
   const min = odRok * 12;
   const rozsah = (doRok + 1) * 12 - min;
   zleva = ((naMesic(o.zacatek, false) - min) / rozsah) * 100;
   sirka = ((naMesic(o.konec, true) + 1 - naMesic(o.zacatek, false)) / rozsah) * 100;
   dnesPoz = ((dnes.getFullYear() * 12 + dnes.getMonth() - min) / rozsah) * 100;
+  poziceRoku = (r: number) => ((r * 12 - min) / rozsah) * 100;
 }
 const stav = stavProjektu(projekt, dnes);
 ---
@@ -40,7 +45,7 @@ const stav = stavProjektu(projekt, dnes);
         {dnesPoz > 0 && dnesPoz < 100 && <span class="osa__dnes" style={`left:${dnesPoz}%`}><span>Dnes</span></span>}
       </div>
       <div class="osa__roky">
-        {roky.map((r) => <span class:list={[{ 'osa__rok--ted': r === dnes.getFullYear() }]}>{r}</span>)}
+        {roky.filter((r, i) => i % krok === 0).map((r) => <span class:list={[{ 'osa__rok--ted': r === dnes.getFullYear() }]} style={`left:${poziceRoku(r)}%`}>{r}</span>)}
       </div>
     </div>
   )}
@@ -69,7 +74,8 @@ const stav = stavProjektu(projekt, dnes);
     text-transform: uppercase;
     color: var(--cervena);
   }
-  .osa__roky { display: flex; justify-content: space-between; font: 500 11px/1 var(--font-text); color: var(--text-2); }
+  .osa__roky { position: relative; height: 14px; overflow: hidden; font: 500 11px/1 var(--font-text); color: var(--text-2); }
+  .osa__roky span { position: absolute; top: 0; }
   .osa__rok--ted { color: var(--nocni-modra); font-weight: 700; }
   .osa__text { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; }
   .osa__pozn { font-size: 13px; color: var(--text-2); }
