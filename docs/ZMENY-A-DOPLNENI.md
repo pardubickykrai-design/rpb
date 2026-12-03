@@ -28,7 +28,19 @@ Popisy deseti spolupracujících institucí (UPCE, SFÉRA, město Pardubice, Cze
 - **Cílové skupiny mimo číselník**: Poznávací cesty (Média, Cestovní kanceláře, Zahraničí) a Filmová turistika (Filmaři) nemají žádnou ze sedmi skupin a ve filtru podle skupiny se neobjeví. Návrh: přiřadit k Podnikatelům a MSP.
 - **Navazující projekty jako samostatné položky**: Podpora dostupnosti sociálních služeb II a III a SMART akcelerátor+ II. Zatím jsou jen v poznámce u původního projektu, chybí k nim perex a u II a III rozpočet.
 - **Rozvojový fond Pardubického kraje**: Odbor rozvoje a investic souhlasí, aby byl na webu zmíněn, ale chybí podrobnosti.
-- **Rozpory v podkladech, které vyřeší formuláře**: počet cirkulárních skenů (3 nebo 4), zodpovědná organizace u Objev skryté skvosty II, konečná čísla DigCompEdu, počty památek u Hradů a zámků II.
+- **Rozpory v podkladech, které vyřeší formuláře**: konečná čísla DigCompEdu, počty památek u Hradů a zámků II.
+
+### Rozdíly mezi finální publikací (22. 10. 2026) a formuláři
+
+Na webu platí novější údaje z formulářů. Kraj by měl vědět, že se liší od publikace:
+
+- **Regionální stálá konference**: web uvádí novou etapu 2026 a 2027 (2 895 875 Kč), publikace jen etapu 2024 a 2025.
+- **SMART akcelerátor+**: publikace uvádí OP JAK 49 100 000 Kč, kraj 8 700 000 Kč a celkem 53 800 000 Kč, což nesedí. Web podle formuláře: OP JAK 40 400 000 Kč, kraj 8 700 000 Kč, celkem 49 100 000 Kč.
+- **Sociální podnikání**: roční alokace 1,3 mil. Kč (formulář), publikace uvádí přibližně 1,5 mil. Kč.
+- **GH2M**: celkový rozpočet 1 885 691 EUR (formulář), publikace 1 715 776 EUR.
+- **HOMERUN**: web uvádí pět měst a Českou spořitelnu (formulář), publikace tři města (Moravská Třebová, Jevíčko, Česká Třebová) a navíc individuální dárce.
+- **HSOÚ, Spolu k podpoře rodin s dětmi, IDZ**: formuláře doplnily spolupracující organizace (P-PINK, AKADEMIE Libchavy, CCV, SFÉRA), které v tabulkách publikace nejsou.
+- **Název tématu**: publikace používá „Problémové regiony“, web „Rozvoj regionů Pardubického kraje“ podle návrhu Odboru rozvoje a investic.
 
 ### Provoz po předání (rozhodne kraj)
 
@@ -64,7 +76,7 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 | 12. 10. 2026 | Nasazení přes GitHub a Vercel. | Rozhodnutí objednatele. Každá změna v hlavní větvi se zveřejní automaticky, ostatní větve mají náhled. |
 | 12. 10. 2026 | Texty projektů se nepřepínají podle cílové skupiny, cílová skupina funguje jen jako filtr. | Varianty by znamenaly asi 180 textů navíc, nad rámec 46 hodin na copywriting v nabídce. Lze doplnit později. |
 | 12. 10. 2026 | Na webu se zobrazují i údaje z podkladu, ne jen údaje ověřené organizacemi (nový stav `podklad`). | Ověřená data v době vývoje nebyla. Ověřené údaje se postupně přepínají na `overeno`. |
-| 12. 10. 2026 | Koordinační platforma nemá vlastní stránku, přestože je v poptávce i nabídce. | Rozhodnutí objednatele. |
+| 12. 10. 2026 | Koordinační platforma nemá vlastní stránku, přestože ji objednávka zmiňuje. | Rozhodnutí zpracovatele: finální publikace ji popisuje jen jako návrh Koordinační rady RPB. Ověřuje se s krajem (viz otevřené body). |
 | 12. 10. 2026 | Objev skryté skvosty II je samostatný projekt (celkem 27 položek). | V publikaci, schématu i podkladech pro organizace vystupuje samostatně. Lze změnit. |
 | 12. 10. 2026 | Dlaždice na úvodní stránce ukazují číslo tématu i počet projektů a oblastí. | Identita v3 má na dlaždici číslo tématu, zadávací dokument počet. Zobrazuje se obojí. |
 | 13. 10. 2026 | Žádné odkazy na jiné weby, včetně tlačítka „Pardubický kraj“ v hlavičce z identity. | Rozhodnutí objednatele. |

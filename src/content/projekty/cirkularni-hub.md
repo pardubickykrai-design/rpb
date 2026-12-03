@@ -13,8 +13,6 @@ obdobi:
 financovani: [interreg-europe]
 rozpocet: "Interreg Europe (projekt CHEERS4EU) a P-PINK"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Marketing", "Networking", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Multi-helix spolupráce", "Výměna dobré praxe"]
-k_overeni:
-  - "Počet cirkulárních skenů: publikace uvádí 3, final.docx uvádí 4 města (Choceň, Svitavy, Moravská Třebová, Žamberk)."
 poradi: 50
 ---
 
@@ -26,5 +24,5 @@ poradi: 50
 
 ## Co už se povedlo
 
-- 3 realizované cirkulární skeny s konkrétními akčními kroky
+- Cirkulární skeny pro 4 města (Choceň, Svitavy, Moravská Třebová, Žamberk) s konkrétními doporučeními
 - Pilotní ročník konference Cirkulární ekonomika ve městech a regionech

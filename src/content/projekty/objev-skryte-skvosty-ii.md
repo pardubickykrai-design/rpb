@@ -14,9 +14,8 @@ financovani: [interreg-cz-pl]
 rozpocet: "Interreg Česko–Polsko 2021–2027, DSVČ 80 939 EUR, celkový rozpočet konsorcia 650 773 EUR"
 nastroje: ["Marketing", "Akce a události", "Monitoring a analýzy", "Výměna dobré praxe", "Platformy a pracovní skupiny"]
 k_overeni:
-  - "Zodpovědná organizace: final.docx uvádí \"Destinační agentura Východní Čechy\", jinde DSVČ. Ověřit. Podle internetového průzkumu je vedoucím partnerem konsorcia Okresní hospodářská komora Liberec."
   - "Publikace uvádí u cílových skupin i \"Zahraničí\"."
-  - "\"S čím vám pomůže\" není v publikaci, odvozeno z popisu aktivit ve final.docx."
+  - "\"S čím vám pomůže\" není v publikaci, odvozeno z popisu aktivit v analytickém podkladu."
 poradi: 20
 ---
 
