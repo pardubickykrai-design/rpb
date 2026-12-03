@@ -9,6 +9,13 @@ const organizace = [
   { nazev: 'TPZ PK', href: '/organizace/tpz-pk/' },
   { nazev: 'DSVČ', href: '/organizace/dsvc/' },
 ];
+// Externí odkazy schválené krajem (3. 12. 2026)
+const uzitecne = [
+  { nazev: 'Pardubický kraj', href: 'https://www.pardubickykraj.cz/' },
+  { nazev: 'RRA PK', href: 'https://rrapk.cz/' },
+  { nazev: 'Datový portál PK', href: 'https://data.pardubickykraj.cz/' },
+  { nazev: 'Školský portál PK', href: 'https://www.klickevzdelani.cz/' },
+];
 const odkazy = [
   { nazev: 'Témata', href: '/temata/' },
   { nazev: 'Projekty', href: '/projekty/' },
@@ -36,6 +43,12 @@ const odkazy = [
       <nav aria-label="Odkazy v patičce">
         <ul>
           {odkazy.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-label="Užitečné odkazy" class="paticka__org paticka__uzitecne">
+        <span>Užitečné odkazy</span>
+        <ul>
+          {uzitecne.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}
         </ul>
       </nav>
       <nav aria-label="Zapojené organizace" class="paticka__org">
@@ -86,6 +99,7 @@ const odkazy = [
   .paticka__org { display: flex; flex-direction: column; gap: 8px; }
   .paticka__org span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .paticka__org ul { grid-template-columns: repeat(3, auto); }
+  .paticka__uzitecne ul { grid-template-columns: repeat(2, auto); }
   .paticka nav a {
     display: inline-block;
     padding: 6px 0;

@@ -2,6 +2,7 @@
 nazev: "Pardubický kraj a Krajský úřad Pardubického kraje"
 zkratka: "Pardubický kraj"
 skupina: "primy-vliv"
+web: "https://www.pardubickykraj.cz/"
 poradi: 10
 ---
 Pardubický kraj určuje strategické priority regionálního rozvoje a schvaluje rozvojové dokumenty a projekty. Krajský úřad je zajišťuje odborně a administrativně prostřednictvím svých odborů.

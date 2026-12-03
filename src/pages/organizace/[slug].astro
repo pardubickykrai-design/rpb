@@ -1,6 +1,6 @@
 ---
 // Detail organizace (MASTER 6.5): popis role v regionu, projekty napříč tématy s rolí organizace.
-// Tlačítko na vlastní web organizace zatím není (externí odkazy nejsou povolené).
+// Odkaz na web organizace jen tam, kde ho kraj schválil (pole web v datech organizace).
 import { getCollection, render } from 'astro:content';
 import Zaklad from '../../layouts/Zaklad.astro';
 import Drobecky from '../../components/Drobecky.astro';
@@ -36,6 +36,9 @@ const skupinaNazev = {
       <p class="stitek">{skupinaNazev}</p>
       <h1>{o.data.nazev}</h1>
       {o.data.zkratka && o.data.zkratka !== o.data.nazev && <p class="hlava__zkratka">Zkratka: {o.data.zkratka}</p>}
+      {o.data.web && (
+        <a class="hlava__web" href={o.data.web}>Web organizace: {o.data.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>
+      )}
     </header>
 
     <div class="mrizka">
@@ -139,4 +142,6 @@ const skupinaNazev = {
   @media (max-width: 640px) {
     .radek { grid-template-columns: 1fr; grid-template-areas: "nazev" "typ" "role"; }
   }
+  .hlava__web { align-self: flex-start; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .hlava__web:hover { color: var(--cervena); }
 </style>

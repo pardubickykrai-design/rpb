@@ -61,7 +61,10 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 
 - Kontakty a Prohlášení o přístupnosti uvádějí jako správce Krajský úřad Pardubického kraje, Odbor rozvoje a investic, Komenského náměstí 125, 532 11 Pardubice. Kraj má ověřit adresu a doplnit e-mail nebo telefon pro dotazy a hlášení chyb.
 - Doména a tarif Vercelu: bezplatný tarif Hobby je podle podmínek Vercelu jen pro nekomerční osobní použití, pro web kraje bude potřeba tarif Pro, případně jiný hosting. Rozhodne kraj.
-- Externí odkazy: zatím žádné (viz změny). Adresy z formulářů jsou připravené v `podklady/odkazy-z-formularu.md`.
+- Externí odkazy: kraj schválil odkazy na Pardubický kraj, RRA PK, Datový portál PK a Školský portál PK (patička, stránky kraje a RRA PK). Další adresy z formulářů jsou připravené v `podklady/odkazy-z-formularu.md`, na web jdou jen se souhlasem kraje.
+- Loga: kraj představí 16. 12. 2026 nové logo a novou barevnou škálu, ve které bude i RPB. Po zveřejnění upravit barvy (proměnné v `src/styles/`) a doplnit logo. Loga EU na webu nebudou.
+- Kontaktní e-mail: kraj zvažuje obecnou adresu, případně kontakt na odpovědnou osobu. Čeká se na přesnou adresu.
+- Koordinační platforma: podle kraje se na webu neuvádí.
 - Loga institucí: identita v3 je obsahuje, ale podle zadání se smí použít jen se svolením organizací. Zatím se zobrazují zkratky.
 - Interní stránka `/kontrola-dat/` je dostupná jen při lokální práci (`astro dev`); ve veřejném sestavení přesměruje na úvodní stránku.
 - Prohlášení o přístupnosti (`src/content/stranky/pristupnost.md`) je datované 3. 12. 2026; při zveřejnění aktualizovat datum. Po ručním testu se čtečkou obrazovky případně změnit stav na „plně v souladu“.
@@ -92,6 +95,7 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 | 3. 12. 2026 | Témata jsou očíslovaná podle finální publikace z 22. 10. 2026: 1 Rozvoj regionů, 2 Podnikání a inovace, 3 Vzdělávání, 4 Sociální věci, 5 Cestovní ruch, 6 Udržitelnost a cirkulární ekonomika. Barvy zůstaly u témat. | Finální publikace je zdroj, podle kterého kraj web kontroluje. Dřívější rozpor mezi identitou v3 a `RPB.pdf` tím odpadá. |
 | 3. 12. 2026 | IDZ se zobrazuje ve Vzdělávání i v Podnikání a inovacích (nové pole `dalsi_temata`). V katalogu je jednou, filtr ho najde u obou témat. | Finální publikace ho uvádí v obou tématech, protože rozvíjí i podnikavost žáků. |
 | 3. 12. 2026 | Zaměstnanost přepsána podle finální publikace (TPZ PK založen 2016, cíl, současná činnost). Věta o tom, že pakt nerealizoval žádný projekt, na web nešla. | Text v předchozím podkladu měl jen jednu větu. Negativní hodnocení partnera nepatří na web bez souhlasu kraje. |
+| 3. 12. 2026 | Odkazy na Pardubický kraj, RRA PK, Datový portál PK a Školský portál PK. | Kraj je schválil, ostatní externí odkazy zatím ne. |
 | 3. 12. 2026 | Texty pro veřejnost: O iniciativě a panel Kam směřujeme bez interních pojmů (místo „Fáze 1: Mapování“ srozumitelný popis), role organizací „Vede“, „Spolupracuje (krajská organizace)“ a „Spolupracuje (partner)“ místo „spolupráce interní/externí“, u projektů jen datum aktualizace nebo zdroj údajů. | Web má být srozumitelný cílovým skupinám a připravený ke zveřejnění. |
 
 ## 3. Výsledky testování (3. 12. 2026)
