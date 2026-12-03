@@ -1,17 +1,22 @@
 ---
 titulek: "Kontakty"
-popis: "Na koho se obrátit s dotazem k webu Region příležitostí a budoucnosti nebo k jednotlivým projektům."
+popis: "Na koho se obrátit s dotazem k webu Region příležitostí a budoucnosti nebo ke konkrétnímu projektu."
 poradi: 20
 ---
 
-## Správce obsahu webu
-
-Web Region příležitostí a budoucnosti je iniciativou Pardubického kraje. Kontakt na správce obsahu doplníme.
-
 ## Dotaz ke konkrétnímu projektu
 
-U každého projektu a oblasti najdete zapojené organizace. S dotazem k projektu se obraťte přímo na vedoucí organizaci. Přehled všech organizací najdete na stránce [Zapojené instituce](/organizace/).
+Nejrychleji vám pomůže organizace, která projekt vede. Najdete ji v detailu každého projektu v části Zapojené organizace. Přehled všech organizací je na stránce [Zapojené instituce](/organizace/).
+
+## Správce webu
+
+Web Region příležitostí a budoucnosti je iniciativou Pardubického kraje. Obsah spravuje:
+
+**Krajský úřad Pardubického kraje**<br>
+Odbor rozvoje a investic<br>
+Komenského náměstí 125<br>
+532 11 Pardubice
 
 ## Našli jste chybu nebo neaktuální údaj?
 
-Údaje průběžně ověřujeme se zapojenými organizacemi. Pokud narazíte na chybu nebo zastaralou informaci, dejte nám prosím vědět. Kontakt pro hlášení chyb doplníme.
+Údaje k projektům průběžně aktualizujeme se zapojenými organizacemi. Pokud narazíte na chybu nebo zastaralou informaci, napište správci webu. Opravu zajistíme co nejdříve.

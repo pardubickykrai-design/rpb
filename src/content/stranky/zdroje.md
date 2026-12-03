@@ -1,18 +1,15 @@
 ---
 titulek: "Zdroje a citace"
-popis: "Z čeho vychází obsah webu Region příležitostí a budoucnosti: publikace, analytický podklad, formuláře organizací a citované zdroje."
+popis: "Z čeho vychází obsah webu Region příležitostí a budoucnosti a jaké zdroje byly použity."
 poradi: 30
 ---
 
-## Podklady webu
+## Z čeho vychází obsah webu
 
-- Publikace Region příležitostí a budoucnosti, první fáze: mapování neinvestičních projektů regionálního rozvoje v Pardubickém kraji (2025).
-- Analytický podklad Region příležitostí a budoucnosti (2025), ze kterého pochází podrobný popis projektů, období, rozpočty a role organizací.
-- Formuláře s aktualizací údajů vyplněné zapojenými organizacemi (listopad a prosinec 2026). U projektů, které organizace ověřila, je v detailu uvedeno datum aktualizace.
+- Publikace Region příležitostí a budoucnosti: mapování neinvestičních projektů regionálního rozvoje v Pardubickém kraji (Pardubický kraj, 2025).
+- Údaje, které k jednotlivým projektům poskytly a průběžně aktualizují zapojené organizace. U každého projektu je uvedeno datum poslední aktualizace.
 
-## Citované zdroje analytického podkladu
-
-Webové adresy zdrojů jsou uvedeny v analytickém podkladu.
+## Použité zdroje
 
 - Agentura pro podnikání a inovace (2025). O API [online].
 - Agentura pro sociální začleňování; Pardubický kraj (2020). Sociální podnikání v Pardubickém kraji, zkušenosti a dobrá praxe [online].

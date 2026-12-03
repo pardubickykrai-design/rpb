@@ -46,12 +46,12 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 
 ### Před spuštěním webu
 
-- Správce obsahu webu a kontakt pro hlášení chyb: stránka Kontakty má zatím text „doplníme“. Určí kraj.
+- Kontakty a Prohlášení o přístupnosti uvádějí jako správce Krajský úřad Pardubického kraje, Odbor rozvoje a investic, Komenského náměstí 125, 532 11 Pardubice. Kraj má ověřit adresu a doplnit e-mail nebo telefon pro dotazy a hlášení chyb.
 - Doména a tarif Vercelu: bezplatný tarif Hobby je podle podmínek Vercelu jen pro nekomerční osobní použití, pro web kraje bude potřeba tarif Pro, případně jiný hosting. Rozhodne kraj.
 - Externí odkazy: zatím žádné (viz změny). Adresy z formulářů jsou připravené v `podklady/odkazy-z-formularu.md`.
 - Loga institucí: identita v3 je obsahuje, ale podle zadání se smí použít jen se svolením organizací. Zatím se zobrazují zkratky.
-- Smazat interní stránku `/kontrola-dat/` (jediná stránka, která neprošla kontrolou HTML, má duplicitní identifikátory nadpisů).
-- Prohlášení o přístupnosti (`src/content/stranky/pristupnost.md`): doplnit datum vypracování a kontakt pro zpětnou vazbu (místa jsou označena [DOPLNIT]). Po ručním testu se čtečkou obrazovky případně změnit stav na „plně v souladu“.
+- Interní stránka `/kontrola-dat/` je dostupná jen při lokální práci (`astro dev`); ve veřejném sestavení přesměruje na úvodní stránku.
+- Prohlášení o přístupnosti (`src/content/stranky/pristupnost.md`) je datované 3. 12. 2026; při zveřejnění aktualizovat datum. Po ručním testu se čtečkou obrazovky případně změnit stav na „plně v souladu“.
 - Ruční test se čtečkou obrazovky (VoiceOver nebo NVDA) a testy v Safari, Firefoxu a Edge včetně iOS a Androidu. Automatické testy proběhly v prohlížeči Chromium.
 - Závěrečná fáze: SEO (sitemap, Open Graph obrázek, kanonické adresy, robots.txt) a návod pro úpravy obsahu přes Claude Code.
 
@@ -76,6 +76,7 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 | 3. 12. 2026 | Mapa vazeb je matice organizace × téma (počet projektů, označení vedoucí role), ne síťový graf. | Zadání nechávalo volbu otevřenou. Matice je čitelnější na mobilu a je zároveň přístupnou tabulkou. |
 | 3. 12. 2026 | Přibyla stránka Cílové skupiny (rozcestník) a texty stránek O iniciativě, Kontakty a Zdroje jsou v Markdown souborech v `src/content/stranky/`. | Cílové skupiny jsou podle identity v3 položkou hlavní navigace. Textové soubory může kraj upravovat stejně jako projekty. |
 | 3. 12. 2026 | Na stránkách organizací se místo log zobrazují zkratky. | Loga se podle zadání smí použít jen se svolením organizací. |
+| 3. 12. 2026 | Texty pro veřejnost: O iniciativě a panel Kam směřujeme bez interních pojmů (místo „Fáze 1: Mapování“ srozumitelný popis), role organizací „Vede“, „Spolupracuje (krajská organizace)“ a „Spolupracuje (partner)“ místo „spolupráce interní/externí“, u projektů jen datum aktualizace nebo zdroj údajů. | Web má být srozumitelný cílovým skupinám a připravený ke zveřejnění. |
 
 ## 3. Výsledky testování (3. 12. 2026)
 

@@ -1,5 +1,7 @@
 ---
-// Interní přehled všech dat ke kontrole (fáze 2). Před spuštěním webu se stránka odstraní.
+// Interní přehled všech dat ke kontrole. Dostupný jen při lokální práci (astro dev);
+// ve veřejném sestavení stránka přesměruje na úvodní stránku, aby se interní poznámky nedostaly na web.
+if (import.meta.env.PROD) return Astro.redirect('/');
 import { getCollection, getEntry, render } from 'astro:content';
 import Zaklad from '../layouts/Zaklad.astro';
 import { nactiTemata } from '../lib/obsah';
