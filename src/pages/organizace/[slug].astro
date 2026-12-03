@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Pripravujeme from '../../components/Pripravujeme.astro';
+
+export async function getStaticPaths() {
+  const organizace = await getCollection('organizace');
+  return organizace.map((o) => ({ params: { slug: o.id }, props: { o } }));
+}
+const { o } = Astro.props;
+---
+<Pripravujeme titulek={o.data.nazev} faze="fáze 5">
+  <p>Stránka organizace s přehledem jejích projektů vznikne ve fázi 5.</p>
+</Pripravujeme>

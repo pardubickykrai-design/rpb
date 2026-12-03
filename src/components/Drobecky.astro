@@ -1,0 +1,31 @@
+---
+// Drobečková navigace (MASTER 4.1): Domů › Téma › Projekt
+interface Props {
+  polozky: { nazev: string; href?: string }[];
+}
+const { polozky } = Astro.props;
+---
+<nav class="drobecky" aria-label="Drobečková navigace">
+  <ol>
+    <li><a href="/">Domů</a></li>
+    {polozky.map((p) => (
+      <li>{p.href ? <a href={p.href}>{p.nazev}</a> : <span aria-current="page">{p.nazev}</span>}</li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .drobecky ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 500 14px/1.4 var(--font-text);
+  }
+  li + li::before { content: "›"; margin: 0 8px; opacity: .6; }
+  a { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 3px; opacity: .85; }
+  a:hover { opacity: 1; }
+  span { font-weight: 700; }
+</style>

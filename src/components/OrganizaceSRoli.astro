@@ -1,0 +1,67 @@
+---
+// Zapojené organizace s barevně odlišenou rolí (MASTER 6.4, legenda z mapy webu).
+import { nactiOrganizace, zkratkaOrg, type Projekt } from '../lib/obsah';
+import { ROLE_NAZEV } from '../lib/format';
+
+interface Props {
+  projekt: Projekt;
+  kompaktni?: boolean;
+}
+const { projekt, kompaktni = false } = Astro.props;
+const organizace = await nactiOrganizace();
+const role = ['vedouci', 'spoluprace-interni', 'spoluprace-externi'] as const;
+const skupiny = role
+  .map((r) => ({ role: r, polozky: projekt.data.organizace.filter((o) => o.role === r) }))
+  .filter((s) => s.polozky.length > 0);
+---
+<div class:list={['org', { 'org--kompaktni': kompaktni }]}>
+  {skupiny.map((s) => (
+    <div class="org__skupina">
+      <span class:list={['org__role', `org__role--${s.role}`]}>{ROLE_NAZEV[s.role]}</span>
+      <ul>
+        {s.polozky.map((o) => {
+          const org = organizace.get(o.id.id);
+          return (
+            <li>
+              <a href={`/organizace/${o.id.id}/`} title={org?.data.nazev}>
+                {kompaktni ? zkratkaOrg(org) : org?.data.nazev}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+  {projekt.data.dalsi_partneri.length > 0 && (
+    <div class="org__skupina">
+      <span class="org__role">Další partneři</span>
+      <ul>
+        {projekt.data.dalsi_partneri.map((p) => <li class="org__text">{p}</li>)}
+      </ul>
+    </div>
+  )}
+</div>
+
+<style>
+  .org { display: flex; flex-direction: column; gap: 14px; }
+  .org--kompaktni { gap: 10px; }
+  .org__skupina { display: flex; flex-direction: column; gap: 6px; }
+  .org__role {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 11px/1.3 var(--font-text);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+  .org__role::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--text-2); }
+  .org__role--vedouci::before { background: #D99A12; }
+  .org__role--spoluprace-interni::before { background: var(--modra); }
+  .org__role--spoluprace-externi::before { background: var(--cervena); }
+  ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  a { font-weight: 600; color: var(--nocni-modra); text-decoration: underline; text-decoration-color: var(--ramecek); text-underline-offset: 3px; }
+  a:hover { color: var(--cervena); text-decoration-color: currentColor; }
+  .org--kompaktni ul { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
+  .org__text { font-size: 15px; }
+</style>

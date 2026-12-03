@@ -1,13 +1,214 @@
 ---
-import { getCollection } from 'astro:content';
-import Pripravujeme from '../../components/Pripravujeme.astro';
+// Stránka tématu (MASTER 6.3): stejná šablona pro všech šest témat.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Znak from '../../components/Znak.astro';
+import ProjektKarta from '../../components/ProjektKarta.astro';
+import OblastKarta from '../../components/OblastKarta.astro';
+import { nactiTemata, sklonuj, textNaPlose } from '../../lib/obsah';
+import { CILOVE_SKUPINY_NAZEV } from '../../lib/format';
+import { CILOVE_SKUPINY } from '../../content.config';
 
 export async function getStaticPaths() {
-  const temata = await getCollection('temata');
-  return temata.map((tema) => ({ params: { slug: tema.id }, props: { tema } }));
+  const temata = await nactiTemata();
+  return temata.map((polozka, i) => ({
+    params: { slug: polozka.tema.id },
+    props: { polozka, predchozi: temata[i - 1]?.tema, dalsi: temata[i + 1]?.tema },
+  }));
 }
-const { tema } = Astro.props;
+
+const { polozka, predchozi, dalsi } = Astro.props;
+const { tema, projekty, oblasti } = polozka;
+const vse = [...projekty, ...oblasti];
+const skupiny = CILOVE_SKUPINY.map((c) => ({ id: c, pocet: vse.filter((p) => p.data.cilove_skupiny.includes(c)).length })).filter(
+  (s) => s.pocet > 0,
+);
 ---
-<Pripravujeme titulek={tema.data.nazev} faze="fáze 3">
-  <p>Stránka tématu s projekty a dalšími řešenými oblastmi vznikne ve fázi 3.</p>
-</Pripravujeme>
+<Zaklad titulek={tema.data.nazev} popis={tema.data.uvod}>
+  <header class="hlava" style={`--plocha:${tema.data.barva_plocha};--na-plose:${textNaPlose(tema)}`}>
+    <div class="obal hlava__mrizka">
+      <div class="hlava__levy">
+        <Drobecky polozky={[{ nazev: 'Témata', href: '/temata/' }, { nazev: tema.data.nazev }]} />
+        <div class="hlava__znak">
+          <span class="hlava__cislo" aria-hidden="true">{tema.data.cislo}</span>
+          <Znak varianta="aktualni" velikost={84} zvyraznit={tema.data.cislo} />
+        </div>
+        <h1>{tema.data.nazev}</h1>
+      </div>
+      <div class="hlava__pravy">
+        <p>{tema.data.uvod}</p>
+        <p class="hlava__pocty">
+          {[
+            projekty.length ? sklonuj(projekty.length, ['neinvestiční projekt', 'neinvestiční projekty', 'neinvestičních projektů']) : '',
+            oblasti.length ? sklonuj(oblasti.length, ['další řešená oblast', 'další řešené oblasti', 'dalších řešených oblastí']) : '',
+          ].filter(Boolean).join(' · ')}
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="obal obsah">
+    {skupiny.length > 1 && (
+      <div class="filtr" role="group" aria-labelledby="filtr-titulek">
+        <span id="filtr-titulek" class="filtr__titulek">Pro koho</span>
+        <div class="filtr__cipy">
+          <button type="button" class="cip" data-cil="" aria-pressed="true">Všechny</button>
+          {skupiny.map((s) => (
+            <button type="button" class="cip" data-cil={s.id} aria-pressed="false">
+              {CILOVE_SKUPINY_NAZEV[s.id]} <span class="cip__pocet">{s.pocet}</span>
+            </button>
+          ))}
+        </div>
+        <p class="filtr__vysledek" aria-live="polite"></p>
+      </div>
+    )}
+
+    {projekty.length > 0 && (
+      <section class="blok" aria-labelledby="neinvesticni-projekty">
+        <div class="blok__hlava">
+          <h2 id="neinvesticni-projekty">{projekty.length === 1 ? 'Neinvestiční projekt' : 'Neinvestiční projekty'}</h2>
+          <p>Realizace činností a služeb, ne pořízení majetku</p>
+        </div>
+        <div class="blok__projekty">
+          {projekty.map((p) => <ProjektKarta projekt={p} tema={tema} />)}
+        </div>
+      </section>
+    )}
+
+    {oblasti.length > 0 && (
+      <section class="blok" aria-labelledby="dalsi-oblasti">
+        <div class="blok__hlava">
+          <h2 id="dalsi-oblasti">Další řešené oblasti</h2>
+          <p>Dlouhodobé činnosti bez pevného začátku a konce</p>
+        </div>
+        <div class="blok__oblasti">
+          {oblasti.map((p) => <OblastKarta projekt={p} tema={tema} />)}
+        </div>
+      </section>
+    )}
+
+    <p class="prazdne" hidden>
+      Pro tuto cílovou skupinu zde žádný projekt není.
+      <button type="button" class="prazdne__zrusit">Zobrazit vše</button>
+    </p>
+
+    <nav class="sousede" aria-label="Sousední témata">
+      {predchozi ? (
+        <a href={`/tema/${predchozi.id}/`} style={`--barva:${predchozi.data.barva}`}>
+          <span class="sousede__smer">← Předchozí téma</span>
+          <span class="sousede__nazev">{predchozi.data.cislo}. {predchozi.data.nazev}</span>
+        </a>
+      ) : <span></span>}
+      {dalsi && (
+        <a href={`/tema/${dalsi.id}/`} class="sousede__dalsi" style={`--barva:${dalsi.data.barva}`}>
+          <span class="sousede__smer">Další téma →</span>
+          <span class="sousede__nazev">{dalsi.data.cislo}. {dalsi.data.nazev}</span>
+        </a>
+      )}
+    </nav>
+  </div>
+</Zaklad>
+
+<script>
+  // Filtr cílové skupiny jen pro toto téma. Výběr je v adrese (?cil=), takže jde sdílet.
+  const tlacitka = [...document.querySelectorAll<HTMLButtonElement>('.filtr .cip')];
+  const karty = [...document.querySelectorAll<HTMLElement>('[data-cs]')];
+  const vysledek = document.querySelector('.filtr__vysledek');
+  const prazdne = document.querySelector<HTMLElement>('.prazdne');
+
+  function sklonujPolozky(n: number) {
+    if (n === 1) return '1 položka';
+    if (n >= 2 && n <= 4) return `${n} položky`;
+    return `${n} položek`;
+  }
+
+  function nastav(cil: string, zapsat = true) {
+    let pocet = 0;
+    karty.forEach((k) => {
+      const videt = !cil || (k.dataset.cs ?? '').split(' ').includes(cil);
+      k.hidden = !videt;
+      if (videt) pocet++;
+    });
+    document.querySelectorAll<HTMLElement>('.blok').forEach((b) => {
+      b.hidden = !b.querySelector('[data-cs]:not([hidden])');
+    });
+    tlacitka.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.cil === cil)));
+    if (vysledek) vysledek.textContent = cil ? `Zobrazeno: ${sklonujPolozky(pocet)}` : '';
+    if (prazdne) prazdne.hidden = pocet > 0;
+    if (zapsat) {
+      const url = new URL(location.href);
+      if (cil) url.searchParams.set('cil', cil);
+      else url.searchParams.delete('cil');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  tlacitka.forEach((t) => t.addEventListener('click', () => nastav(t.dataset.cil ?? '')));
+  document.querySelector('.prazdne__zrusit')?.addEventListener('click', () => nastav(''));
+  const zAdresy = new URLSearchParams(location.search).get('cil');
+  if (zAdresy && tlacitka.some((t) => t.dataset.cil === zAdresy)) nastav(zAdresy, false);
+</script>
+
+<style>
+  .hlava { background: var(--plocha); color: var(--na-plose); }
+  .hlava__mrizka {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: end;
+    padding-block: 36px 56px;
+  }
+  .hlava__levy { display: flex; flex-direction: column; gap: 24px; }
+  .hlava__znak { display: flex; align-items: flex-end; gap: 20px; }
+  .hlava__cislo { font: 800 clamp(72px, 10vw, 120px)/0.8 var(--font-titulky); font-stretch: 115%; letter-spacing: -0.04em; }
+  h1 { font-size: clamp(40px, 6vw, 72px); line-height: 0.98; }
+  .hlava__pravy { display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 1.55; }
+  .hlava__pocty { font-weight: 700; font-size: 15px; }
+
+  .obsah { display: flex; flex-direction: column; gap: 48px; padding-block: 40px 72px; }
+
+  .filtr { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .filtr__titulek { font: 700 12px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+  .filtr__cipy { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cip {
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1.5px solid var(--ramecek);
+    border-radius: 999px;
+    background: var(--bila);
+    color: var(--nocni-modra);
+    font: 600 14px/1.2 var(--font-text);
+    cursor: pointer;
+  }
+  .cip:hover { border-color: var(--nocni-modra); }
+  .cip[aria-pressed='true'] { background: var(--nocni-modra); border-color: var(--nocni-modra); color: var(--bila); }
+  .cip__pocet { margin-left: 4px; opacity: .65; font-weight: 500; }
+  .filtr__vysledek { font-size: 14px; color: var(--text-2); }
+
+  .blok { display: flex; flex-direction: column; gap: 20px; }
+  .blok[hidden] { display: none; }
+  .blok__hlava { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .blok__hlava h2 { font-size: clamp(26px, 3vw, 34px); font-stretch: 110%; letter-spacing: -0.02em; }
+  .blok__hlava p { font-size: 14px; color: var(--text-2); }
+  .blok__projekty { display: flex; flex-direction: column; gap: 20px; }
+  .blok__oblasti { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+  .prazdne { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 24px; background: var(--bila); border-radius: var(--radius); }
+  .prazdne[hidden] { display: none; }
+  .prazdne__zrusit { padding: 8px 16px; border: 0; border-radius: 999px; background: var(--cervena); color: var(--bila); font: 600 14px var(--font-text); cursor: pointer; }
+
+  .sousede { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--ramecek); }
+  .sousede a { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-left: 5px solid var(--barva); background: var(--bila); border-radius: 4px; }
+  .sousede__dalsi { text-align: right; border-left: 0 !important; border-right: 5px solid var(--barva); }
+  .sousede__smer { font-size: 13px; color: var(--text-2); }
+  .sousede__nazev { font-weight: 700; }
+  .sousede a:hover .sousede__nazev { color: var(--cervena); }
+
+  @media (max-width: 900px) {
+    .hlava__mrizka { grid-template-columns: 1fr; gap: 24px; }
+    .blok__oblasti { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .sousede { flex-direction: column; }
+  }
+</style>

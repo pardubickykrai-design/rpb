@@ -1,0 +1,13 @@
+---
+import Pripravujeme from '../../components/Pripravujeme.astro';
+import { CILOVE_SKUPINY } from '../../content.config';
+import { CILOVE_SKUPINY_NAZEV } from '../../lib/format';
+
+export function getStaticPaths() {
+  return CILOVE_SKUPINY.map((c) => ({ params: { slug: c } }));
+}
+const { slug } = Astro.params;
+---
+<Pripravujeme titulek={CILOVE_SKUPINY_NAZEV[slug]} faze="fáze 5">
+  <p>Stránka cílové skupiny s vybranými projekty vznikne ve fázi 5.</p>
+</Pripravujeme>

@@ -1,13 +1,221 @@
 ---
+// Detail projektu nebo oblasti (MASTER 6.4). Zobrazují se jen bloky ve stavu overeno nebo podklad.
 import { getCollection } from 'astro:content';
-import Pripravujeme from '../../components/Pripravujeme.astro';
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import MiniOsa from '../../components/MiniOsa.astro';
+import OrganizaceSRoli from '../../components/OrganizaceSRoli.astro';
+import KamSmerujeme from '../../components/KamSmerujeme.astro';
+import { nactiFinancovani, podobne, sekce, textNaPlose, zobrazit, zobrazovanyNazev } from '../../lib/obsah';
+import { CILOVE_SKUPINY_NAZEV, obdobiSlovy } from '../../lib/format';
 
 export async function getStaticPaths() {
   const projekty = await getCollection('projekty');
-  return projekty.map((projekt) => ({ params: { slug: projekt.id }, props: { projekt } }));
+  const temata = await getCollection('temata');
+  return projekty.map((projekt) => ({
+    params: { slug: projekt.id },
+    props: { projekt, tema: temata.find((t) => t.id === projekt.data.tema)!, vse: projekty, temata },
+  }));
 }
-const { projekt } = Astro.props;
+
+const { projekt, tema, vse, temata } = Astro.props;
+const d = projekt.data;
+const fin = await nactiFinancovani();
+const jeProjekt = d.typ === 'projekt';
+const pomuze = zobrazit(d.overeno.popis) ? sekce(projekt, 'S čím vám pomůže') : [];
+const povedlo = zobrazit(d.overeno.vysledky) ? sekce(projekt, 'Co už se povedlo') : [];
+const ukazObdobi = Boolean(d.obdobi?.zacatek) && zobrazit(d.overeno.harmonogram);
+const ukazFin = zobrazit(d.overeno.financovani) && (d.financovani.length > 0 || d.rozpocet);
+const zdroje = d.financovani.map((f) => ({ id: f.id, z: fin.get(f.id) })).filter((x) => x.z);
+const podobnePolozky = podobne(projekt, vse);
+const barvaTematu = (id: string) => temata.find((t) => t.id === id)?.data.barva ?? 'var(--nocni-modra)';
+const datum = d.aktualizovano
+  ? new Date(d.aktualizovano).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' })
+  : '';
 ---
-<Pripravujeme titulek={projekt.data.nazev} faze="fáze 3">
-  <p>Detail projektu vznikne ve fázi 3.</p>
-</Pripravujeme>
+<Zaklad titulek={d.nazev} popis={d.perex}>
+  <header class="hlava" style={`--plocha:${tema.data.barva_plocha};--na-plose:${textNaPlose(tema)}`}>
+    <div class="obal hlava__obsah">
+      <Drobecky polozky={[{ nazev: tema.data.nazev, href: `/tema/${tema.id}/` }, { nazev: zobrazovanyNazev(projekt) }]} />
+      <div class="hlava__stitky">
+        <a class="hlava__tema" href={`/tema/${tema.id}/`}>{tema.data.cislo} · {tema.data.nazev}</a>
+        <span class="hlava__typ">{jeProjekt ? 'Neinvestiční projekt' : 'Další řešená oblast'}</span>
+      </div>
+      <h1>{d.nazev}</h1>
+      {d.perex && <p class="hlava__perex">{d.perex}</p>}
+    </div>
+  </header>
+
+  <div class="obal mrizka" style={`--barva:${tema.data.barva}`}>
+    <article class="hlavni">
+      {pomuze.length > 0 && (
+        <section>
+          <h2>S čím vám pomůže</h2>
+          <ul class="odrazky">{pomuze.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+      {povedlo.length > 0 && (
+        <section>
+          <h2>Co už se povedlo</h2>
+          <ul class="odrazky odrazky--vysledky">{povedlo.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+      {d.cil && zobrazit(d.overeno.popis) && (
+        <section>
+          <h2>{jeProjekt ? 'Cíl projektu' : 'Cíl oblasti'}</h2>
+          <p>{d.cil}</p>
+        </section>
+      )}
+      {d.nastroje.length > 0 && (
+        <section>
+          <h2>Nástroje</h2>
+          <ul class="nastroje">{d.nastroje.map((n) => <li>{n}</li>)}</ul>
+        </section>
+      )}
+      {pomuze.length === 0 && povedlo.length === 0 && !d.cil && (
+        <p class="malo">Podrobnosti k této položce doplňujeme.</p>
+      )}
+    </article>
+
+    <aside class="bok" aria-label="Údaje">
+      {ukazObdobi && (
+        <section>
+          <h2>{d.obdobi?.prubezne ? 'Řešeno' : 'Doba trvání'}</h2>
+          <MiniOsa projekt={projekt} barva={tema.data.barva} />
+          {!d.obdobi?.prubezne && (
+            <a class="odkaz" href={`/casova-osa/?zvyraznit=${projekt.id}`}>Zobrazit na časové ose</a>
+          )}
+        </section>
+      )}
+      {ukazFin && (
+        <section>
+          <h2>Financování</h2>
+          {zdroje.length > 0 && (
+            <ul class="zdroje">
+              {zdroje.map(({ id, z }) => (
+                <li><a href={`/projekty/?financovani=${id}`}>{z!.data.nazev}{z!.data.zkratka && ` (${z!.data.zkratka})`}</a></li>
+              ))}
+            </ul>
+          )}
+          {d.rozpocet && <p class="rozpocet">{d.rozpocet}</p>}
+        </section>
+      )}
+      {(d.organizace.length > 0 || d.dalsi_partneri.length > 0) && (
+        <section>
+          <h2>Zapojené organizace</h2>
+          <OrganizaceSRoli projekt={projekt} />
+        </section>
+      )}
+      {d.cilove_skupiny.length > 0 && (
+        <section>
+          <h2>Pro koho</h2>
+          <ul class="cs">
+            {d.cilove_skupiny.map((c) => <li><a href={`/cilova-skupina/${c}/`}>{CILOVE_SKUPINY_NAZEV[c]}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </aside>
+  </div>
+
+  {podobnePolozky.length > 0 && (
+    <section class="obal podobne" aria-labelledby="podobne">
+      <h2 id="podobne">Podobné projekty a oblasti</h2>
+      <ul>
+        {podobnePolozky.map((q) => (
+          <li style={`--barva:${barvaTematu(q.data.tema)}`}>
+            <a href={`/projekty/${q.id}/`}>
+              <span class="podobne__typ">{q.data.typ === 'projekt' ? 'Projekt' : 'Oblast'}{q.data.obdobi?.zacatek && ` · ${obdobiSlovy(q)}`}</span>
+              <span class="podobne__nazev">{zobrazovanyNazev(q)}</span>
+              <span class="podobne__perex">{q.data.perex}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <div class="obal pata">
+    <KamSmerujeme />
+    <div class="pata__radek">
+      <p class="pata__zdroj">
+        {d.overeno.popis === 'overeno'
+          ? `Údaje ověřila zapojená organizace${datum ? `, aktualizováno ${datum}` : ''}.`
+          : 'Údaje vycházejí z publikace Region příležitostí a budoucnosti (2025).'}
+      </p>
+      <div class="pata__odkazy">
+        <a href={`/tema/${tema.id}/`}>← Zpět na téma {tema.data.nazev}</a>
+        <a href="/projekty/">Všechny projekty</a>
+      </div>
+    </div>
+  </div>
+</Zaklad>
+
+<style>
+  .hlava { background: var(--plocha); color: var(--na-plose); }
+  .hlava__obsah { display: flex; flex-direction: column; gap: 18px; padding-block: 32px 48px; }
+  .hlava__stitky { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 8px; }
+  .hlava__tema {
+    padding: 6px 14px;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    font: 700 13px/1.2 var(--font-text);
+  }
+  .hlava__tema:hover { background: var(--na-plose); color: var(--plocha); }
+  .hlava__typ { font: 700 12px/1 var(--font-text); letter-spacing: .1em; text-transform: uppercase; }
+  h1 { font-size: clamp(36px, 5.5vw, 64px); line-height: 1; max-width: 18ch; }
+  .hlava__perex { max-width: 720px; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; }
+
+  .mrizka {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: -24px;
+  }
+  .hlavni, .bok { background: var(--bila); border-radius: var(--radius); }
+  .hlavni { display: flex; flex-direction: column; gap: 32px; padding: clamp(24px, 3vw, 40px); }
+  .bok { display: flex; flex-direction: column; padding: 8px 28px; }
+  .bok section { display: flex; flex-direction: column; gap: 10px; padding-block: 20px; }
+  .bok section + section { border-top: 1px solid var(--linka); }
+  .hlavni section { display: flex; flex-direction: column; gap: 14px; }
+  h2 { font-size: 24px; font-stretch: 110%; letter-spacing: -0.015em; }
+  .bok h2 { font: 700 12px/1.3 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); font-stretch: normal; }
+  .hlavni p { line-height: 1.6; color: var(--text-perex); }
+
+  .odrazky { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .odrazky li { display: flex; gap: 14px; line-height: 1.5; }
+  .odrazky li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 7px; border-radius: 2px; background: var(--barva); }
+  .odrazky--vysledky li::before { background: transparent; border: 2.5px solid var(--barva); }
+
+  .nastroje, .cs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .nastroje li { padding: 5px 12px; border-radius: 999px; background: var(--papir); font-size: 13px; font-weight: 600; }
+  .cs a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--papir); font-size: 14px; font-weight: 600; }
+  .cs a:hover { background: var(--nocni-modra); color: var(--bila); }
+  .malo { font-style: italic; }
+
+  .zdroje { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .zdroje a, .odkaz { font-weight: 600; text-decoration: underline; text-decoration-color: var(--ramecek); text-underline-offset: 3px; }
+  .zdroje a:hover, .odkaz:hover { color: var(--cervena); text-decoration-color: currentColor; }
+  .odkaz { font-size: 14px; color: var(--modra); }
+  .rozpocet { font-size: 14px; line-height: 1.5; color: var(--text-2); }
+
+  .podobne { display: flex; flex-direction: column; gap: 20px; padding-block: 56px 16px; }
+  .podobne h2 { font-size: clamp(26px, 3vw, 32px); }
+  .podobne ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .podobne a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 20px 22px; background: var(--bila); border-radius: var(--radius); border-top: 5px solid var(--barva); transition: transform .2s, box-shadow .2s; }
+  .podobne a:hover { transform: translateY(-3px); box-shadow: var(--stin-hover); }
+  .podobne__typ { font: 700 11px/1.3 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+  .podobne__nazev { font: 800 20px/1.1 var(--font-titulky); font-stretch: 110%; }
+  .podobne__perex { font-size: 14px; line-height: 1.5; color: var(--text-perex); }
+
+  .pata { display: flex; flex-direction: column; gap: 24px; padding-block: 40px 72px; }
+  .pata__radek { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--text-2); }
+  .pata__odkazy { display: flex; flex-wrap: wrap; gap: 20px; }
+  .pata__odkazy a { font-weight: 700; color: var(--cervena); }
+  .pata__odkazy a:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .mrizka { grid-template-columns: 1fr; }
+    .podobne ul { grid-template-columns: 1fr; }
+  }
+</style>
