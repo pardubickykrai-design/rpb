@@ -17,6 +17,7 @@ rozpocet: "Interreg Europe, celkem 2 197 465 EUR, z toho RRA PK 210 810 EUR"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Policy learning", "Multi-helix spolupráce", "Výměna dobré praxe", "Platformy a pracovní skupiny", "Exkurze a studijní návštěvy"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-12-01"
+cisla: [{ hodnota: "8", popis: "evropských zemí v partnerství" }]
 poradi: 20
 ---
 

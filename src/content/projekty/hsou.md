@@ -21,6 +21,7 @@ overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky:
 k_overeni:
   - "Odbor rozvoje a investic souhlasí se zmínkou o Rozvojovém fondu Pardubického kraje, ale ve formuláři k němu nejsou podrobnosti. Doplnit popis."
 aktualizovano: "2026-11-27"
+cisla: [{ hodnota: "6", popis: "regionálních projektových manažerů v území" }, { hodnota: "2", popis: "celostátní konference" }, { hodnota: "5", popis: "nových území od června 2026" }]
 poradi: 40
 ---
 
@@ -38,3 +39,11 @@ poradi: 40
 - Prosazení specifických dotačních nástrojů a zvýhodnění pro ohrožená území na krajské i národní úrovni
 - Dva ročníky celostátní konference o hospodářsky a sociálně ohrožených územích pod záštitou prezidenta ČR, druhý 23. dubna 2026 v České Třebové
 - Od června 2026 rozšíření podpory na další území se specifickými potřebami: Třemošnice, Chrast, Skuteč, Hlinsko a Chvaletice
+
+## Aktivity
+
+- Snižování regionálních rozdílů
+- Řešení sociálních témat v území
+- Koordinace udržitelného cestovního ruchu
+- Nadační fond HOMERUN
+- Pravidelná setkání řídicích výborů

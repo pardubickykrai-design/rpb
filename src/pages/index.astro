@@ -1,4 +1,5 @@
 ---
+import { CILOVE_SKUPINY_BARVA } from '../lib/format';
 import Zaklad from '../layouts/Zaklad.astro';
 import Schodiste from '../components/Schodiste.astro';
 import TemaKarta from '../components/TemaKarta.astro';
@@ -23,6 +24,7 @@ const pocetOblasti = temata.reduce((s, t) => s + t.oblasti.length, 0);
         </p>
         <div class="hero__akce">
           <a class="tlacitko tlacitko--plne" href="/temata/">Prozkoumat témata</a>
+          <a class="tlacitko tlacitko--obrys" href="/casova-osa/">Časová osa projektů</a>
           <a class="tlacitko tlacitko--obrys" href="/organizace/">Zapojené instituce</a>
         </div>
       </div>
@@ -43,7 +45,7 @@ const pocetOblasti = temata.reduce((s, t) => s + t.oblasti.length, 0);
   <section class="obal jsem" aria-labelledby="kdo-jste">
     <h2 id="kdo-jste">Kdo jste?</h2>
     <ul>
-      {skupiny.map((sk) => <li><a href={`/cilova-skupina/${sk.id}/`}>{sk.data.jsem}</a></li>)}
+      {skupiny.map((sk) => <li><a href={`/cilova-skupina/${sk.id}/`}><span class="cs-tecka" style={`--cs:${CILOVE_SKUPINY_BARVA[sk.id]}`} aria-hidden="true"></span>{sk.data.nazev}</a></li>)}
     </ul>
   </section>
 

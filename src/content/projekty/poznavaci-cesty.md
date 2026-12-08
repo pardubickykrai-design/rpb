@@ -15,6 +15,7 @@ rozpocet: "Pardubický kraj a DSVČ"
 nastroje: ["Marketing", "Networking", "Monitoring a analýzy", "Exkurze a studijní návštěvy"]
 k_overeni:
   - "Cílové skupiny v publikaci (Média, Cestovní kanceláře, Zahraničí) nejsou v číselníku sedmi skupin. Rozhodnout, jak je přiřadit."
+cisla: [{ hodnota: "23", popis: "poznávacích cest v roce 2024" }]
 poradi: 30
 ---
 
@@ -25,3 +26,8 @@ poradi: 30
 ## Co už se povedlo
 
 - V roce 2024 proběhlo 23 poznávacích cest, především pro novináře, cestovní kanceláře, influencery a konzuly
+
+## Aktivity
+
+- Prezentace turistických atraktivit kraje
+- Zvaní blogerů a influencerů

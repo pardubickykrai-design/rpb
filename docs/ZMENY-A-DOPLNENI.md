@@ -42,6 +42,19 @@ Na webu platí novější údaje z formulářů. Kraj by měl vědět, že se li
 - **HSOÚ, Spolu k podpoře rodin s dětmi, IDZ**: formuláře doplnily spolupracující organizace (P-PINK, AKADEMIE Libchavy, CCV, SFÉRA), které v tabulkách publikace nejsou.
 - **Název tématu**: publikace používá „Problémové regiony“, web „Rozvoj regionů Pardubického kraje“ podle návrhu Odboru rozvoje a investic.
 
+### Otázky z týmové revize (8. 12. 2026)
+
+- Mají na webu zůstat nástroje z infografik, případně jako filtr?
+- Souhlasí kraj se sjednoceným seznamem cílových skupin a jejich barvami a se zelenou pro „probíhá“?
+- Smíme zveřejnit jmenné kontakty, nebo jen obecné e-maily institucí?
+- Budou na webu fotky (kolik, odkud, autorská práva)?
+- Z jakých podkladů primárně čerpat a jak zobrazit zdroje (podstránka, poznámky u textu, obojí)?
+- Kdo a jak často bude web aktualizovat?
+- Ponechat stránku O iniciativě?
+- TWINUP4CE: pravidla programu vyžadují logo Interreg CENTRAL EUROPE s vlajkou EU, kraj ale napsal, že loga EU na webu nebudou.
+- ReSAO: podle IEVA jde o strategii, ne o projekt. Vést ji jako „další řešenou oblast“?
+- SMART akcelerátor+ II: ověřit oficiální název role P-PINK a termín schválení žádosti.
+
 ### Provoz po předání (rozhodne kraj)
 
 - **Hosting**: Vercel (tarif Pro), vlastní server kraje, nebo jiný hosting v EU. Web je statický, funguje kdekoli; bezpečnostní hlavičky je pak potřeba nastavit na serveru (viz `docs/BEZPECNOST.md`).
@@ -97,6 +110,11 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 | 3. 12. 2026 | Zaměstnanost přepsána podle finální publikace (TPZ PK založen 2016, cíl, současná činnost). Věta o tom, že pakt nerealizoval žádný projekt, na web nešla. | Text v předchozím podkladu měl jen jednu větu. Negativní hodnocení partnera nepatří na web bez souhlasu kraje. |
 | 3. 12. 2026 | Odkazy na Pardubický kraj, RRA PK, Datový portál PK a Školský portál PK. | Kraj je schválil, ostatní externí odkazy zatím ne. |
 | 3. 12. 2026 | Texty pro veřejnost: O iniciativě a panel Kam směřujeme bez interních pojmů (místo „Fáze 1: Mapování“ srozumitelný popis), role organizací „Vede“, „Spolupracuje (krajská organizace)“ a „Spolupracuje (partner)“ místo „spolupráce interní/externí“, u projektů jen datum aktualizace nebo zdroj údajů. | Web má být srozumitelný cílovým skupinám a připravený ke zveřejnění. |
+| 8. 12. 2026 | Úpravy podle týmové revize sekce Témata: volba „Zastupuji firmu nebo společnost“ (skupina Firmy a společnosti), stav „probíhá“ zeleně místo červeně, „plánováno“ modře, časová osa v patičce a na úvodní stránce, jednotné barvy cílových skupin na celém webu. | Revize RPB_upravy_webu_temata.md, body označené ✅. |
+| 8. 12. 2026 | U projektů a oblastí nové bloky: dlaždice s čísly, Konkrétní aktivity (podle infografik), Jak se zapojit, Více informací (odkazy na oficiální stránky projektu), u SMART akcelerátoru+ blok Pokračování (SMART akcelerátor+ II). Na stránkách cílových skupin návod Jak se zapojit. U institucí odkaz na jejich web. | Revize: chyběly konkrétní aktivity, čísla, kontakty a prokliky na instituce. |
+| 8. 12. 2026 | Strategie rozvoje PK: doplněno, že platí do roku 2027 a naváže na ni připravovaná strategie od roku 2028. | Revize, bod Udržitelnost. |
+| 8. 12. 2026 | Aktualizace za rok 2026 od P-PINK (CHEERS4EU, Cirkulární hub, podnikavost, IDZ, AI talenti, SMART akcelerátor+ II) a podklad TWINUP4CE. Položky označené [interní], jména studentů a kontaktní osoby na web nešly. | Podklady P-PINK a odboru regionálního rozvoje. |
+| 8. 12. 2026 | ReSAO podle formuláře IEVA (7. 12. 2026): dlouhodobá strategie bez data konce, kraj od roku 2025 přispívá 2 mil. Kč ročně, 6 dokončených a 7 připravovaných opatření, bez spolupráce RRA PK a ENVICONS. ENVICONS odebrán z přehledu institucí. | Formulář 07 IEVA. Rozpočet 25,8 mil. Kč patřil projektu Aplikace adaptačních opatření v Pardubickém kraji. |
 
 ## 3. Výsledky testování (3. 12. 2026)
 

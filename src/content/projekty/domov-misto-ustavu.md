@@ -15,6 +15,7 @@ rozpocet: "Celkem 19 128 696 Kč: ESF+ 16 259 391 Kč, Pardubický kraj 2 869 30
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Networking", "Monitoring a analýzy", "Územní intervence", "Výměna dobré praxe"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-11-27"
+cisla: [{ hodnota: "192", popis: "míst v transformovaných domácnostech" }, { hodnota: "179", popis: "podpořených dětí" }, { hodnota: "100", popis: "dětí s přehodnocenou situací" }, { hodnota: "69", popis: "případových konferencí" }]
 poradi: 30
 ---
 
@@ -30,3 +31,7 @@ poradi: 30
 - Od začátku projektu podpořeno 179 dětí, přehodnocena situace 100 dětí a uspořádáno 69 případových konferencí
 - Vzděláváním prošlo 100 pracovníků
 - Pozice case managerů ve 3 dětských domovech (Pardubice, Holice, Dolní Čermná)
+
+## Aktivity
+
+- Koordinovaná případová práce a případové konference

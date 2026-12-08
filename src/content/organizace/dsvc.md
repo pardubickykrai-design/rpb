@@ -1,5 +1,6 @@
 ---
 nazev: "Destinační společnost Východní Čechy"
+web: "https://www.vychodni-cechy.org/"
 zkratka: "DSVČ"
 skupina: "primy-vliv"
 poradi: 40

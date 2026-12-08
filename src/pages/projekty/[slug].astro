@@ -6,8 +6,8 @@ import Drobecky from '../../components/Drobecky.astro';
 import MiniOsa from '../../components/MiniOsa.astro';
 import OrganizaceSRoli from '../../components/OrganizaceSRoli.astro';
 import KamSmerujeme from '../../components/KamSmerujeme.astro';
-import { nactiFinancovani, podobne, sekce, textNaPlose, zobrazit, zobrazovanyNazev } from '../../lib/obsah';
-import { CILOVE_SKUPINY_NAZEV, obdobiSlovy } from '../../lib/format';
+import { nactiFinancovani, nactiOrganizace, podobne, sekce, textNaPlose, zobrazit, zobrazovanyNazev } from '../../lib/obsah';
+import { CILOVE_SKUPINY_BARVA, CILOVE_SKUPINY_NAZEV, obdobiSlovy } from '../../lib/format';
 
 export async function getStaticPaths() {
   const projekty = await getCollection('projekty');
@@ -24,6 +24,12 @@ const fin = await nactiFinancovani();
 const jeProjekt = d.typ === 'projekt';
 const pomuze = zobrazit(d.overeno.popis) ? sekce(projekt, 'S čím vám pomůže') : [];
 const povedlo = zobrazit(d.overeno.vysledky) ? sekce(projekt, 'Co už se povedlo') : [];
+const aktivity = zobrazit(d.overeno.popis) ? sekce(projekt, 'Aktivity') : [];
+const zapojit = zobrazit(d.overeno.popis) ? sekce(projekt, 'Jak se zapojit') : [];
+const pokracovani = zobrazit(d.overeno.popis) ? sekce(projekt, 'Pokračování') : [];
+const cisla = zobrazit(d.overeno.vysledky) ? d.cisla : [];
+const organizaceVse = await nactiOrganizace();
+const vedouci = d.organizace.filter((o) => o.role === 'vedouci').map((o) => ({ id: o.id.id, o: organizaceVse.get(o.id.id) }));
 const ukazObdobi = Boolean(d.obdobi?.zacatek) && zobrazit(d.overeno.harmonogram);
 const ukazFin = zobrazit(d.overeno.financovani) && (d.financovani.length > 0 || d.rozpocet);
 const zdroje = d.financovani.map((f) => ({ id: f.id, z: fin.get(f.id) })).filter((x) => x.z);
@@ -52,16 +58,36 @@ const datum = d.aktualizovano
 
   <div class="obal mrizka" style={`--barva:${tema.data.barva}`}>
     <article class="hlavni">
+      {cisla.length > 0 && (
+        <section aria-label="V číslech">
+          <ul class="cisla">
+            {cisla.map((c) => <li><strong>{c.hodnota}</strong><span>{c.popis}</span></li>)}
+          </ul>
+        </section>
+      )}
       {pomuze.length > 0 && (
         <section>
           <h2>S čím vám pomůže</h2>
           <ul class="odrazky">{pomuze.map((x) => <li>{x}</li>)}</ul>
         </section>
       )}
+      {aktivity.length > 0 && (
+        <section>
+          <h2>Konkrétní aktivity</h2>
+          <ul class="odrazky">{aktivity.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
       {povedlo.length > 0 && (
         <section>
           <h2>Co už se povedlo</h2>
           <ul class="odrazky odrazky--vysledky">{povedlo.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+      {pokracovani.length > 0 && (
+        <section class="pokracovani">
+          <h2>Pokračování</h2>
+          <ul class="odrazky">{pokracovani.map((x) => <li>{x}</li>)}</ul>
+          <p><a href="/casova-osa/">Zobrazit na časové ose</a></p>
         </section>
       )}
       {d.cil && zobrazit(d.overeno.popis) && (
@@ -76,8 +102,24 @@ const datum = d.aktualizovano
           <ul class="nastroje">{d.nastroje.map((n) => <li>{n}</li>)}</ul>
         </section>
       )}
-      {pomuze.length === 0 && povedlo.length === 0 && !d.cil && (
-        <p class="malo">Podrobnosti vám poskytne organizace uvedená v části Zapojené organizace.</p>
+      <section class="zapojit">
+        <h2>Jak se zapojit</h2>
+        {zapojit.length > 0 && <ul class="odrazky">{zapojit.map((x) => <li>{x}</li>)}</ul>}
+        {vedouci.length > 0 && (
+          <p>
+            {zapojit.length > 0 ? 'Podrobnosti vám poskytne' : 'S dotazem nebo zájmem o zapojení se obraťte na'}{' '}
+            {vedouci.map((v, i) => (
+              <>{i > 0 && (i === vedouci.length - 1 ? ' a ' : ', ')}<a href={`/organizace/${v.id}/`}>{v.o?.data.nazev}</a></>
+            ))}
+            {vedouci.length === 1 && vedouci[0].o?.data.web && <> (<a href={vedouci[0].o.data.web}>web organizace</a>)</>}.
+          </p>
+        )}
+      </section>
+      {d.odkazy.length > 0 && (
+        <section>
+          <h2>Více informací</h2>
+          <ul class="vice">{d.odkazy.map((o) => <li><a href={o.url}>{o.nazev}</a></li>)}</ul>
+        </section>
       )}
     </article>
 
@@ -114,7 +156,7 @@ const datum = d.aktualizovano
         <section>
           <h2>Pro koho</h2>
           <ul class="cs">
-            {d.cilove_skupiny.map((c) => <li><a href={`/cilova-skupina/${c}/`}>{CILOVE_SKUPINY_NAZEV[c]}</a></li>)}
+            {d.cilove_skupiny.map((c) => <li><a href={`/cilova-skupina/${c}/`}><span class="cs-tecka" style={`--cs:${CILOVE_SKUPINY_BARVA[c]}`} aria-hidden="true"></span>{CILOVE_SKUPINY_NAZEV[c]}</a></li>)}
           </ul>
         </section>
       )}
@@ -194,6 +236,16 @@ const datum = d.aktualizovano
   .cs a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--papir); font-size: 14px; font-weight: 600; }
   .cs a:hover { background: var(--nocni-modra); color: var(--bila); }
   .malo { font-style: italic; }
+  .cisla { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .cisla li { display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; border-radius: var(--radius); background: var(--papir); border-top: 4px solid var(--barva); }
+  .cisla strong { font: 800 clamp(30px, 3.4vw, 40px)/1 var(--font-titulky); font-stretch: 115%; letter-spacing: -0.02em; }
+  .cisla span { font-size: 14px; line-height: 1.4; color: var(--text-perex); }
+  .pokracovani { padding: 22px 24px; border-radius: var(--radius); border: 2px solid var(--barva); }
+  .pokracovani a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .zapojit { padding: 22px 24px; border-radius: var(--radius); background: var(--papir); }
+  .zapojit a, .vice a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .zapojit a:hover, .vice a:hover { color: var(--cervena); }
+  .vice { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
 
   .zdroje { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
   .zdroje a, .odkaz { font-weight: 600; text-decoration: underline; text-decoration-color: var(--ramecek); text-underline-offset: 3px; }

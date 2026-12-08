@@ -1,5 +1,6 @@
 ---
 nazev: "Pardubický podnikatelský inkubátor"
+web: "https://p-pink.cz/"
 zkratka: "P-PINK"
 skupina: "primy-vliv"
 poradi: 30

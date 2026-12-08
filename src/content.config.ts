@@ -103,6 +103,10 @@ const projekty = defineCollection({
     financovani: z.array(reference('financovani')).default([]),
     rozpocet: z.string().optional(),
     nastroje: z.array(z.string()).default([]),
+    // Nejvýš čtyři výrazná čísla (dlaždice nahoře v detailu), např. { hodnota: "24", popis: "zapojených škol" }.
+    cisla: z.array(z.object({ hodnota: z.string(), popis: z.string() })).max(4).default([]),
+    // Odkazy na oficiální stránky projektu (jen schválené zdroje).
+    odkazy: z.array(z.object({ nazev: z.string(), url: z.string().url() })).default([]),
     overeno: z
       .object({
         popis: stavOvereni.default('podklad'),
@@ -128,6 +132,8 @@ const ciloveSkupiny = defineCollection({
     poradi: z.number().default(100),
     // 3 až 5 nejrelevantnějších projektů pro skupinu
     doporucene: z.array(reference('projekty')).max(5).default([]),
+    // Krátký návod „Jak se zapojit“: 2 až 4 kroky v řeči skupiny.
+    zapojit: z.array(z.string()).max(4).default([]),
   }),
 });
 

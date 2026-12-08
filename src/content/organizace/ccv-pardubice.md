@@ -1,5 +1,6 @@
 ---
 nazev: "Centrum celoživotního vzdělávání Pardubice"
+web: "https://www.ccvpardubice.cz/"
 zkratka: "CCV Pardubice"
 skupina: "primy-vliv"
 poradi: 50

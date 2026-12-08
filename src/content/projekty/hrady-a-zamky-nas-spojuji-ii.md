@@ -16,6 +16,8 @@ nastroje: ["Marketing", "Akce a události", "Monitoring a analýzy", "Portály, 
 k_overeni:
   - "Publikace uvádí u cílových skupin i \"Zahraničí\", které není v číselníku sedmi skupin."
   - "MASTER uvádí počty památek (35 a 23) mezi čísly ke kontrole."
+odkazy:
+  - { nazev: "Evropská stezka hradů a zámků", url: "https://castlesandpalaces.eu/cs/o-nas" }
 poradi: 10
 ---
 
@@ -29,3 +31,7 @@ poradi: 10
 - Redesign webů pro větší přehlednost pro návštěvníky
 - Evropská stezka hradů a zámků Česko–Polsko zpřístupnila krásy pohraničí
 - Katalog inspirativních výletů
+
+## Aktivity
+
+- Propagační a informační aktivity

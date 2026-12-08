@@ -17,6 +17,7 @@ rozpocet: "Krajský dotační program s roční alokací 1,3 milionu Kč (2025 i
 nastroje: ["Dotační politika a finanční výpomoc", "Poradenství a konzultace", "Networking", "Akce a události", "Platformy a pracovní skupiny", "Soutěže", "Monitoring a analýzy", "Výměna dobré praxe", "Portály, databáze a katalogy"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-11-27"
+cisla: [{ hodnota: "37", popis: "sociálních podniků v kraji" }, { hodnota: "1 200", popis: "zaměstnaných znevýhodněných lidí" }, { hodnota: "13", popis: "podpořených žádostí v roce 2026" }]
 poradi: 20
 ---
 
@@ -35,3 +36,9 @@ poradi: 20
 - Titul Instituce roku 2026 v národních cenách sociálního podnikání Zlatá vážka
 - Dotační program přizpůsobený novému zákonu o integračních sociálních podnicích
 - Spolupráce s regiony Centre-Val de Loire (Francie) a Valonsko (Belgie)
+
+## Aktivity
+
+- Spoint Business Coffee
+- Mapa sociálních podniků
+- Soutěž Parádní sociální nápad

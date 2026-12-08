@@ -24,6 +24,10 @@
   --t-cestovni: #1F7F89;
   --t-socialni: #B53D74;
 
+  /* Stav projektu: zelená probíhá, šedá ukončeno, modrá připravuje se (kontrast s bílou ≥ 4,5 : 1) */
+  --stav-probiha: #1E7A46;
+  --stav-planovano: #3862AA;
+
   --font-titulky: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
   --font-text: 'Public Sans Variable', 'Public Sans', system-ui, sans-serif;
 
@@ -137,4 +141,17 @@ img, svg { display: block; max-width: 100%; }
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Tečka cílové skupiny: každá skupina má na celém webu stejnou barvu (--cs). */
+.cs-tecka {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--cs);
+  box-shadow: 0 0 0 1.5px var(--bila);
+  vertical-align: 0;
 }

@@ -19,6 +19,9 @@ rozpocet: "Pardubický kraj, RRA PK, pět měst Pardubického kraje, místní fi
 nastroje: ["Dotační politika a finanční výpomoc", "Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Marketing", "Networking", "Stipendia", "Monitoring a analýzy", "Multi-helix spolupráce"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-12-01"
+cisla: [{ hodnota: "16", popis: "podpořených vysokoškolských studentů (2025/2026)" }, { hodnota: "5", popis: "zapojených měst" }]
+odkazy:
+  - { nazev: "Nadační fond HOMERUN", url: "https://homerunfond.cz/" }
 poradi: 50
 ---
 
@@ -32,3 +35,10 @@ poradi: 50
 - Ve výzvě pro akademický rok 2025/2026 podpořeno 16 vysokoškolských studentů
 - Rozšíření fondu na Králicko a Svitavsko: zapojeno 5 měst ve 4 správních obvodech a více firem
 - Úspěšný start na podzim 2025 a slavnostní zahájení, při kterém prezident ČR odpálil symbolický homerun
+
+## Aktivity
+
+- Pomoc při zprostředkování bydlení
+- Odborné stáže
+- Podpora zapojení do místních firem a podnikání
+- Program Mladí v regionu

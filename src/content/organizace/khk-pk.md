@@ -1,5 +1,6 @@
 ---
 nazev: "Krajská hospodářská komora Pardubického kraje"
+web: "https://www.khkpce.cz/"
 zkratka: "KHK PK"
 skupina: "spolupracujici"
 poradi: 140

@@ -15,6 +15,9 @@ rozpocet: "Pardubický kraj a DSVČ"
 nastroje: ["Poradenství a konzultace", "Marketing", "Networking", "Monitoring a analýzy", "Portály, databáze a katalogy", "Akce a události"]
 k_overeni:
   - "Publikace uvádí u cílových skupin i \"Odborná veřejnost\" a \"Zahraničí\", které nejsou v číselníku."
+cisla: [{ hodnota: "200+", popis: "návštěvníků konference Enjoy the Event" }, { hodnota: "16", popis: "řečníků" }, { hodnota: "23", popis: "vystavovatelů" }]
+odkazy:
+  - { nazev: "East Bohemia Convention Bureau", url: "https://kongresypardubickykraj.cz/cs" }
 poradi: 40
 ---
 
@@ -28,3 +31,7 @@ poradi: 40
 
 - Další ročník konference Enjoy the Event s více než 200 návštěvníky, 16 řečníky a 23 vystavovateli
 - Vyřizování poptávek a informování zadavatelů akcí o možnostech v regionu
+
+## Aktivity
+
+- Katalog kongresových zařízení v kraji

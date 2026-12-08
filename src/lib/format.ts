@@ -21,6 +21,17 @@ export function obdobiSlovy(p: Projekt): string {
 export type Stav = 'planovano' | 'probiha' | 'ukonceno';
 export const STAV_NAZEV: Record<Stav, string> = { planovano: 'Plánováno', probiha: 'Probíhá', ukonceno: 'Ukončeno' };
 
+/** Barva cílové skupiny, stejná na celém webu (tečka u štítků a filtrů). */
+export const CILOVE_SKUPINY_BARVA: Record<string, string> = {
+  obcane: '#E39B2D',
+  obce: '#8B5E34',
+  podnikatele: '#6B4FBB',
+  'velke-podniky': '#2F3E8F',
+  studenti: '#3C7DD9',
+  'verejny-sektor': '#1F7A8C',
+  'neziskovy-sektor': '#C2557A',
+};
+
 /** Stav se dopočítá z období k datu sestavení webu, pokud není v souboru uveden ručně. */
 export function stavProjektu(p: Projekt, dnes = new Date()): Stav | undefined {
   if (p.data.stav) return p.data.stav;
@@ -40,7 +51,7 @@ export const CILOVE_SKUPINY_NAZEV: Record<string, string> = {
   obcane: 'Občané',
   obce: 'Obce, města a regiony',
   podnikatele: 'Podnikatelé a MSP',
-  'velke-podniky': 'Velké podniky',
+  'velke-podniky': 'Firmy a společnosti',
   studenti: 'Žáci a studenti',
   'verejny-sektor': 'Veřejný sektor',
   'neziskovy-sektor': 'Neziskový sektor',

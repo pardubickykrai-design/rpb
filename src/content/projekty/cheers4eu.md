@@ -14,6 +14,15 @@ obdobi:
 financovani: [interreg-europe]
 rozpocet: "Interreg Europe, celkem 1 740 422 EUR, z toho P-PINK 188 410 EUR"
 nastroje: ["Vzdělávání a rozvoj dovedností", "Marketing", "Networking", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Policy learning", "Multi-helix spolupráce", "Výměna dobré praxe", "Platformy a pracovní skupiny", "Exkurze a studijní návštěvy"]
+dalsi_partneri:
+  - "Provincie Limburg (Nizozemsko), vedoucí partner projektu"
+  - "Partneři z Dánska, Rakouska, Portugalska, Španělska a Finska"
+cisla: [{ hodnota: "7", popis: "partnerů ze 7 zemí EU" }, { hodnota: "15+", popis: "měst a obcí zapojených do projektů Cirkulárního hubu" }]
+odkazy:
+  - { nazev: "CHEERS4EU na webu Cirkulárního hubu", url: "https://cirkularni-hub.cz/cheers4eu/" }
+  - { nazev: "CHEERS4EU na webu Interreg Europe", url: "https://www.interregeurope.eu/cheers4eu" }
+  - { nazev: "Studijní návštěva v Pardubicích", url: "https://cirkularni-hub.cz/cheers4eu-study-visit-pardubice/" }
+aktualizovano: "2026-12-08"
 poradi: 10
 ---
 
@@ -26,3 +35,13 @@ poradi: 10
 
 - Otevření tématu cirkulární ekonomiky v Pardubickém kraji
 - Vznik Cirkulárního hubu Pardubického kraje
+- Mezinárodní studijní návštěva partnerů projektu v Pardubicích (29. až 30. září 2026) o tom, jak promítnout cirkulární ekonomiku do regionálních strategií a akčních plánů
+- Připomínky ke krajské strategii RIS3 a průzkum mezi zainteresovanými stranami v kraji
+- O převzetí cirkulárního skenu se zajímá španělské město Alcoi
+
+## Aktivity
+
+- Identifikace klíčových faktorů pro vznik a fungování cirkulárního hubu
+- Vypracování návrhů pro regionální politiku v oblasti cirkulární ekonomiky
+- Mezinárodní studijní návštěvy a výměna dobré praxe s partnery ze 7 evropských zemí
+- Připomínkování krajské inovační strategie RIS3 a průzkum mezi zainteresovanými stranami v kraji

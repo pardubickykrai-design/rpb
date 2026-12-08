@@ -57,6 +57,14 @@ const tema = (id: string) => temata.find((t) => t.id === id)!;
       </section>
     )}
 
+    {skupina.data.zapojit.length > 0 && (
+      <section class="zapojit" aria-labelledby="jak-se-zapojit">
+        <h2 id="jak-se-zapojit">Jak se zapojit</h2>
+        <ol>{skupina.data.zapojit.map((krok) => <li>{krok}</li>)}</ol>
+        <p>U každého projektu najdete v části Jak se zapojit, na koho se obrátit.</p>
+      </section>
+    )}
+
     {pomocnici.length > 0 && (
       <section class="pomoc" aria-labelledby="kdo-pomuze">
         <h2 id="kdo-pomuze">Kdo vám pomůže</h2>
@@ -112,6 +120,11 @@ const tema = (id: string) => temata.find((t) => t.id === id)!;
   .pomoc__zkratka { font: 800 20px/1.1 var(--font-titulky); font-stretch: 112%; }
   .pomoc__nazev { font-size: 13px; color: var(--text-2); }
   .pomoc__pocet { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--cervena); }
+  .zapojit { padding: 26px 28px; border-radius: var(--radius); background: var(--bila); max-width: 900px; }
+  .zapojit ol { margin: 0; padding: 0; list-style: none; counter-reset: krok; display: flex; flex-direction: column; gap: 14px; }
+  .zapojit li { counter-increment: krok; position: relative; padding-left: 46px; line-height: 1.55; }
+  .zapojit li::before { content: counter(krok); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--nocni-modra); color: var(--bila); font-weight: 800; font-size: 15px; }
+  .zapojit p { margin: 0; font-size: 14px; color: var(--text-2); }
   .ostatni ul { display: flex; flex-wrap: wrap; gap: 8px; }
   .ostatni a { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--bila); font-weight: 600; }
   .ostatni a:hover { background: var(--nocni-modra); color: var(--bila); }

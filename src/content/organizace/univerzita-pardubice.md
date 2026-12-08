@@ -1,5 +1,6 @@
 ---
 nazev: "Univerzita Pardubice a Centrum transferu technologií a znalostí"
+web: "https://www.upce.cz/"
 zkratka: "UPCE"
 skupina: "spolupracujici"
 poradi: 90

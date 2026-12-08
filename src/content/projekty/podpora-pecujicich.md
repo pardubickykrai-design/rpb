@@ -17,6 +17,7 @@ rozpocet: "Celkem 28 831 674 Kč: ESF+ 22 123 985 Kč, státní rozpočet 2 382 
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Networking", "Monitoring a analýzy", "Policy learning", "Výměna dobré praxe", "Platformy a pracovní skupiny"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-11-27"
+cisla: [{ hodnota: "2", popis: "Centra pro pečující" }, { hodnota: "14", popis: "běhů vzdělávání" }, { hodnota: "7", popis: "ambasadorek duševního zdraví" }, { hodnota: "8", popis: "osvětových videí" }]
 poradi: 50
 ---
 
@@ -34,3 +35,10 @@ poradi: 50
 - 2 svépomocné skupiny pro rodiny s dětmi („Na cestě“ a „Mezi námi“)
 - 7 vyškolených ambasadorek duševního zdraví, 7 tematických destigmatizačních programů a pilotní program na Univerzitě Pardubice
 - 8 osvětových videí s MUDr. Markem Dvořákem
+
+## Aktivity
+
+- Analýza potřebnosti služeb duševního zdraví
+- Komplex prevence pro rodiny s dětmi
+- Řízení a koordinace reformy péče o duševní zdraví
+- Komunikační strategie reformy

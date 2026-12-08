@@ -15,6 +15,9 @@ rozpocet: "Pardubický kraj (Plán odpadového hospodářství) a kolektivní sy
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Marketing", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Územní intervence", "Multi-helix spolupráce"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-12-01"
+cisla: [{ hodnota: "117 kg", popis: "tříděného odpadu na obyvatele" }, { hodnota: "2. místo", popis: "mezi kraji ve výtěžnosti tříděného odpadu" }]
+odkazy:
+  - { nazev: "Regionální odpadové centrum", url: "https://www.odpadypk.cz/regionalni-odpadove-centrum" }
 poradi: 40
 ---
 
@@ -31,3 +34,9 @@ poradi: 40
 - Celková výtěžnost tříděného odpadu (papír, plasty, sklo, nápojové kartony, kovy a dřevo) 117 kg na obyvatele, 2. místo mezi kraji podle dat EKO-KOM
 - Každoroční výtvarná soutěž Zdravá a nemocná příroda Pardubického kraje pro děti
 - Web www.odpadypk.cz se seznamem sběrných dvorů v celém kraji
+
+## Aktivity
+
+- Intenzifikace sběru komunálních a obalových odpadů
+- Krajská komunikační kampaň
+- Informování o legislativních změnách

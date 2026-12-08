@@ -1,5 +1,6 @@
 ---
 nazev: "East Bohemian Airport a.s."
+web: "https://www.airport-pardubice.cz/"
 skupina: "primy-vliv"
 poradi: 80
 ---

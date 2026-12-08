@@ -1,7 +1,7 @@
 ---
 // Karta další řešené oblasti na stránce tématu (identita v3).
-import { nactiOrganizace, zkratkaOrg, type Projekt, type Tema } from '../lib/obsah';
-import { datumSlovy } from '../lib/format';
+import { nactiOrganizace, sekce, zkratkaOrg, zobrazit, type Projekt, type Tema } from '../lib/obsah';
+import { CILOVE_SKUPINY_BARVA, CILOVE_SKUPINY_NAZEV, datumSlovy } from '../lib/format';
 
 interface Props {
   projekt: Projekt;
@@ -15,6 +15,11 @@ const orgText = d.organizace
   .filter((o) => o.role === 'vedouci')
   .map((o) => zkratkaOrg(organizace.get(o.id.id)))
   .join(' · ');
+// Co oblast konkrétně dělá: aktivity, jinak „S čím vám pomůže“ (nejvýš čtyři body)
+const body = zobrazit(d.overeno.popis)
+  ? (sekce(projekt, 'Aktivity').length ? sekce(projekt, 'Aktivity') : sekce(projekt, 'S čím vám pomůže')).slice(0, 4)
+  : [];
+const cislo = zobrazit(d.overeno.vysledky) ? d.cisla[0] : undefined;
 ---
 <article class="ok" data-cs={d.cilove_skupiny.join(' ')} style={`--barva:${tema.data.barva}`}>
   <div class="ok__hlava">
@@ -22,6 +27,17 @@ const orgText = d.organizace
     {od && <span class="ok__od">{od}</span>}
   </div>
   <p class="ok__perex">{d.perex}</p>
+  {(body.length > 0 || cislo) && (
+    <div class="ok__obsah">
+      {body.length > 0 && <ul class="ok__body">{body.map((b) => <li>{b}</li>)}</ul>}
+      {cislo && <p class="ok__cislo"><strong>{cislo.hodnota}</strong> {cislo.popis}</p>}
+    </div>
+  )}
+  {d.cilove_skupiny.length > 0 && (
+    <ul class="ok__cs" aria-label="Pro koho">
+      {d.cilove_skupiny.map((c) => <li><span class="cs-tecka" style={`--cs:${CILOVE_SKUPINY_BARVA[c]}`} aria-hidden="true"></span>{CILOVE_SKUPINY_NAZEV[c]}</li>)}
+    </ul>
+  )}
   <div class="ok__pata">
     <span>{orgText}</span>
     <a href={`/projekty/${projekt.id}/`}>Detail <span aria-hidden="true">→</span><span class="sr-only"> {d.nazev}</span></a>
@@ -44,6 +60,14 @@ const orgText = d.organizace
   h3 a:hover { color: var(--cervena); }
   .ok__od { flex: none; font-size: 13px; color: var(--text-2); }
   .ok__perex { color: var(--text-perex); line-height: 1.55; font-size: 16px; }
+  .ok__obsah { display: flex; flex-direction: column; gap: 12px; }
+  .ok__body { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; }
+  .ok__body li { display: flex; gap: 10px; }
+  .ok__body li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 2px; background: var(--barva); }
+  .ok__cislo { font-size: 14px; color: var(--text-perex); }
+  .ok__cislo strong { font: 800 22px/1 var(--font-titulky); font-stretch: 115%; color: var(--text); }
+  .ok__cs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .ok__cs li { padding: 3px 10px; border-radius: 999px; background: var(--papir); font-size: 12px; font-weight: 600; }
   .ok__pata {
     display: flex;
     justify-content: space-between;

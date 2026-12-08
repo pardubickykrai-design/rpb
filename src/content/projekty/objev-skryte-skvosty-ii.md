@@ -16,6 +16,8 @@ nastroje: ["Marketing", "Akce a události", "Monitoring a analýzy", "Výměna d
 k_overeni:
   - "Publikace uvádí u cílových skupin i \"Zahraničí\"."
   - "\"S čím vám pomůže\" není v publikaci, odvozeno z popisu aktivit v analytickém podkladu."
+odkazy:
+  - { nazev: "Projekt na webu Destinační společnosti Východní Čechy", url: "https://www.vychodni-cechy.org/cs/projekty/projekty-v-realizaci/118-objev-skryte-skvosty-ii" }
 poradi: 20
 ---
 
@@ -28,3 +30,9 @@ poradi: 20
 
 - Výběr méně turisticky vytížených lokalit pod společnou česko-polskou značkou Objev skryté skvosty
 - Tipy na takzvané tajné skvosty, tedy atraktivní místa s nižší návštěvností
+
+## Aktivity
+
+- Marketingová propagace skrytých skvostů
+- Tvorba turistického produktu
+- Katalog inspirativních výletů

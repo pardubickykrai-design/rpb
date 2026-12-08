@@ -16,6 +16,8 @@ rozpocet: "Interreg Europe, celkem 1 885 691 EUR, z toho RRA PK 183 126 EUR"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Marketing", "Networking", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Policy learning", "Multi-helix spolupráce", "Výměna dobré praxe", "Platformy a pracovní skupiny", "Exkurze a studijní návštěvy"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-12-01"
+odkazy:
+  - { nazev: "GH2M na webu Interreg Europe", url: "https://www.interregeurope.eu/gh2m" }
 poradi: 20
 ---
 
@@ -30,3 +32,9 @@ poradi: 20
 - Zmapování potřeb regionální infrastruktury pro plánování udržitelné vodíkové mobility
 - Studijní návštěvy v irském Galway (březen 2026) a ve Stockholmu (září 2026), včetně ukázky vodíkových plnicích stanic a prototypu vodíkového tahače
 - Navázání kontaktu s výrobcem vodíkových autobusů IVECO
+
+## Aktivity
+
+- Urychlení zavádění ekologické vodíkové mobility
+- Analýza regionálních politik pro rozvoj vodíkové mobility
+- Doporučení, jak začlenit vodíkovou mobilitu do regionálních strategií udržitelné dopravy

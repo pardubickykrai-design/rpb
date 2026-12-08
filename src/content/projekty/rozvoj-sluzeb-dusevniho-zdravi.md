@@ -16,6 +16,7 @@ rozpocet: "Celkem 14 309 580 Kč: ESF+ 10 980 456 Kč, Pardubický kraj 3 329 12
 nastroje: ["Poradenství a konzultace", "Networking", "Policy learning", "Vzdělávání a rozvoj dovedností", "Monitoring a analýzy", "Výměna dobré praxe", "Platformy a pracovní skupiny"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-11-27"
+cisla: [{ hodnota: "180+", popis: "proškolených pracovníků" }, { hodnota: "70", popis: "destigmatizačních besed" }]
 poradi: 20
 ---
 
@@ -30,3 +31,11 @@ poradi: 20
 - 70 destigmatizačních besed a kampaň „I duše potřebuje servis“
 - Krajský standard kvality služeb pro osoby s duševním onemocněním
 - Koordinátoři reformy péče o duševní zdraví pro sociální i zdravotní oblast
+
+## Aktivity
+
+- Podpora reformy péče o duševní zdraví
+- Zvyšování povědomí o duševním zdraví
+- Podpora lidí s duševními obtížemi a jejich blízkých
+- Poradenská centra
+- Platforma o duševním zdraví

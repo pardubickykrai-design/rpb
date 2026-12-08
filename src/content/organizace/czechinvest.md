@@ -1,5 +1,6 @@
 ---
 nazev: "CzechInvest"
+web: "https://www.czechinvest.org/"
 skupina: "spolupracujici"
 poradi: 120
 ---

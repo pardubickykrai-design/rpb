@@ -33,3 +33,11 @@ poradi: 10
 - V roce 2025 2 řádná zasedání a 4 hlasování per rollam, v roce 2026 2 řádná zasedání a 1 hlasování per rollam
 - Sběr projektových záměrů pro Regionální partnerský plán na období 2028+
 - Hloubková analýza potřeb a priorit krajů pro programové období 2028+
+
+## Aktivity
+
+- Koordinace územní dimenze
+- Komunikace s ministerstvy a řídicími orgány operačních programů
+- Naplňování Strategie regionálního rozvoje ČR 21+
+- Systém podpory specifických regionů
+- Přenos potřeb kraje na národní úroveň

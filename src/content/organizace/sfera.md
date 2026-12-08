@@ -1,5 +1,6 @@
 ---
 nazev: "Vzdělávací centrum SFÉRA"
+web: "https://www.sferapardubice.eu/"
 zkratka: "SFÉRA"
 skupina: "spolupracujici"
 poradi: 100

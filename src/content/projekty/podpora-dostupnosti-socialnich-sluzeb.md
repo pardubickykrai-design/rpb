@@ -19,6 +19,7 @@ overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky:
 k_overeni:
   - "Navazující projekty Podpora dostupnosti sociálních služeb v Pk II (intervenční centra, sociální rehabilitace, osobní asistence a centrum duševního zdraví, 2026 až 2028) a III (centrum duševního zdraví pro děti a adolescenty, 2026 až 2028) mají vlastní rozhodnutí. Rozhodnout, zda je na webu uvést jako samostatné projekty; chybí k nim rozpočty."
 aktualizovano: "2026-11-27"
+cisla: [{ hodnota: "27", popis: "podpořených poskytovatelů sociálních služeb" }, { hodnota: "1 001", popis: "podpořených osob" }, { hodnota: "243", popis: "lůžek v azylových domech" }]
 poradi: 10
 ---
 

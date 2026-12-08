@@ -1,5 +1,6 @@
 ---
 nazev: "Centrum pro regionální rozvoj České republiky, územní odbor Pardubice"
+web: "https://www.crr.gov.cz/"
 zkratka: "CRR"
 skupina: "spolupracujici"
 poradi: 160

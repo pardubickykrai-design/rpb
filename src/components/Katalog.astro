@@ -11,7 +11,7 @@ import {
   zobrazit,
   zobrazovanyNazev,
 } from '../lib/obsah';
-import { CILOVE_SKUPINY_NAZEV, STAV_NAZEV, obdobiSlovy, stavProjektu } from '../lib/format';
+import { CILOVE_SKUPINY_BARVA, CILOVE_SKUPINY_NAZEV, STAV_NAZEV, obdobiSlovy, stavProjektu } from '../lib/format';
 import { CILOVE_SKUPINY } from '../content.config';
 
 interface Props {
@@ -121,7 +121,7 @@ const data = (x: (typeof polozky)[number]) => ({
       <button type="button" class="cip" data-filtr="cil" data-hodnota="" aria-pressed="true">Všichni</button>
       {volbyCs.map((c) => (
         <button type="button" class="cip" data-filtr="cil" data-hodnota={c} aria-pressed="false">
-          {CILOVE_SKUPINY_NAZEV[c]} <span class="pocet" data-pocet-pro={`cil:${c}`}></span>
+          <span class="cs-tecka" style={`--cs:${CILOVE_SKUPINY_BARVA[c]}`} aria-hidden="true"></span>{CILOVE_SKUPINY_NAZEV[c]} <span class="pocet" data-pocet-pro={`cil:${c}`}></span>
         </button>
       ))}
     </div>
@@ -226,7 +226,7 @@ const data = (x: (typeof polozky)[number]) => ({
               {x.vedouci.length > 0 && <><dt>Vede</dt><dd>{x.vedouci.map((id) => zkratkaOrg(organizace.get(id))).join(', ')}</dd></>}
             </dl>
             {x.p.data.cilove_skupiny.length > 0 && (
-              <ul class="karta__cs">{x.p.data.cilove_skupiny.map((c) => <li>{CILOVE_SKUPINY_NAZEV[c]}</li>)}</ul>
+              <ul class="karta__cs">{x.p.data.cilove_skupiny.map((c) => <li><span class="cs-tecka" style={`--cs:${CILOVE_SKUPINY_BARVA[c]}`} aria-hidden="true"></span>{CILOVE_SKUPINY_NAZEV[c]}</li>)}</ul>
             )}
             <a class="karta__detail" href={`/projekty/${x.id}/`}>Detail <span aria-hidden="true">→</span><span class="sr-only"> {x.p.data.nazev}</span></a>
           </li>
@@ -609,7 +609,7 @@ const data = (x: (typeof polozky)[number]) => ({
   .souhrn { display: flex; flex-wrap: wrap; gap: 12px; }
   .souhrn__cislo { display: flex; align-items: baseline; gap: 10px; padding: 14px 20px; border-radius: var(--radius); background: var(--bila); font-size: 14px; }
   .souhrn__cislo strong { font: 800 32px/1 var(--font-titulky); font-stretch: 115%; }
-  .souhrn__cislo--cervene { background: var(--cervena); color: var(--bila); }
+  .souhrn__cislo--cervene { background: var(--stav-probiha); color: var(--bila); }
 
   .cs-radek { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
   .cipy { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -687,9 +687,9 @@ const data = (x: (typeof polozky)[number]) => ({
   .karta__detail { margin-top: auto; font-weight: 700; color: var(--cervena); }
   .karta__detail:hover { text-decoration: underline; }
   .stav { padding: 2px 8px; border-radius: 999px; font: 700 10px/1.4 var(--font-text); letter-spacing: .06em; text-transform: uppercase; }
-  .stav--probiha { background: var(--cervena); color: var(--bila); }
+  .stav--probiha { background: var(--stav-probiha); color: var(--bila); }
   .stav--ukonceno { background: var(--linka); color: var(--text-2); }
-  .stav--planovano { border: 1.5px solid var(--cervena); color: var(--cervena); }
+  .stav--planovano { border: 1.5px solid var(--stav-planovano); color: var(--stav-planovano); }
 
   /* Harmonogram */
   .harmonogram { display: flex; flex-direction: column; gap: 16px; }

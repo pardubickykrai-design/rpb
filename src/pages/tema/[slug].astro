@@ -6,7 +6,7 @@ import Znak from '../../components/Znak.astro';
 import ProjektKarta from '../../components/ProjektKarta.astro';
 import OblastKarta from '../../components/OblastKarta.astro';
 import { nactiTemata, sklonuj, textNaPlose } from '../../lib/obsah';
-import { CILOVE_SKUPINY_NAZEV } from '../../lib/format';
+import { CILOVE_SKUPINY_BARVA, CILOVE_SKUPINY_NAZEV } from '../../lib/format';
 import { CILOVE_SKUPINY } from '../../content.config';
 
 export async function getStaticPaths() {
@@ -61,7 +61,7 @@ const skupiny = CILOVE_SKUPINY.map((c) => ({ id: c, pocet: vse.filter((p) => p.d
           <button type="button" class="cip" data-cil="" aria-pressed="true">Všechny</button>
           {skupiny.map((s) => (
             <button type="button" class="cip" data-cil={s.id} aria-pressed="false">
-              {CILOVE_SKUPINY_NAZEV[s.id]} <span class="cip__pocet">{s.pocet}</span>
+              <span class="cs-tecka" style={`--cs:${CILOVE_SKUPINY_BARVA[s.id]}`} aria-hidden="true"></span>{CILOVE_SKUPINY_NAZEV[s.id]} <span class="cip__pocet">{s.pocet}</span>
             </button>
           ))}
         </div>

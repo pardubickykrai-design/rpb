@@ -1,5 +1,6 @@
 ---
 nazev: "CzechTrade"
+web: "https://www.czechtrade.cz/"
 skupina: "spolupracujici"
 poradi: 130
 ---

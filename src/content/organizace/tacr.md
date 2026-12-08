@@ -1,5 +1,6 @@
 ---
 nazev: "Technologická agentura České republiky"
+web: "https://www.tacr.gov.cz/"
 zkratka: "TA ČR"
 skupina: "spolupracujici"
 poradi: 170

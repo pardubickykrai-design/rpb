@@ -7,17 +7,20 @@ cil: "Na základě odborných analýz určit území, kde jsou klimatické probl
 cilove_skupiny: [obce, obcane, verejny-sektor]
 organizace:
   - { id: ieva, role: vedouci }
-  - { id: rra-pk, role: spoluprace-interni }
-  - { id: envicons, role: spoluprace-externi }
 obdobi:
   zacatek: "2022-03"
-  konec: "2026"
-  poznamka: "s možností pokračování v dalších letech"
-financovani: [sfzp, norske-fondy, pardubicky-kraj]
-rozpocet: "Celkem 25 801 862 Kč: Norské fondy 19 738 424 Kč, SFŽP 3 483 251 Kč, Pardubický kraj 2 580 187 Kč"
+  prubezne: true
+  poznamka: "dlouhodobá krajská strategie, od roku 2025 ji financuje Pardubický kraj"
+financovani: [pardubicky-kraj, sfzp, norske-fondy]
+rozpocet: "Pardubický kraj od roku 2025 přispívá 2 000 000 Kč ročně. Předtím projekt Aplikace adaptačních opatření v Pardubickém kraji za celkem 25 801 862 Kč: Norské fondy 19 738 424 Kč, SFŽP 3 483 251 Kč, Pardubický kraj 2 580 187 Kč"
 nastroje: ["Poradenství a konzultace", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Územní intervence", "Multi-helix spolupráce"]
 k_overeni:
-  - "RRA PK ve formuláři 04 uvádí u ReSAO: projekt ukončen. Formulář od IEVA (07) zatím chybí, ověřit konec a navazující aktivity."
+  - "Formulář IEVA (7. 12. 2026): ReSAO je strategie, ne časově omezený projekt. Zvážit, zda ho na webu nevést jako oblast. Interní a externí spolupráce: není (RRA PK a ENVICONS odebrány)."
+overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
+cisla: [{ hodnota: "2 mil. Kč", popis: "ročně od Pardubického kraje" }, { hodnota: "6", popis: "dokončených opatření" }, { hodnota: "7", popis: "nově připravovaných opatření" }]
+odkazy:
+  - { nazev: "ReSAO na webu IEVA", url: "https://ieva.cz/projekty/resao" }
+aktualizovano: "2026-12-07"
 poradi: 30
 ---
 
@@ -29,6 +32,16 @@ poradi: 30
 
 ## Co už se povedlo
 
+- Výsadby a úpravy okolí rybníka Žabinec (Biskupice)
+- Studie zadržování vody v obci (Vápenný Podol)
+- Monitoring a posouzení rizik dnových sedimentů a povrchových vod na Králickém potoce a Tiché Orlici
+- Krajinářské úpravy v katastru obce Topol
 - Výsadba nového sadu kaštanovníků (Nasavrky)
-- Obnova polních cest (Chrudim)
-- Revitalizace lesního rybníka (Strašov) a volnočasového areálu (Králíky)
+- Pasportizace opuštěných vrtů ve Vysokomýtské a Ústeckoorlické synklinále
+
+## Aktivity
+
+- Implementace krajské adaptační strategie
+- Projektové přípravy a studie pro obce
+- Studie dopadů změny klimatu
+- Připravuje se: projektová dokumentace obnovy rybníků (Sruby, Malá Straka, Koclířov a lesní rybník ve Strašově), protipovodňová studie (Trstěnice), studie napájení návesního rybníka (Drozdice) a projektová dokumentace pro Plynárenský potok
