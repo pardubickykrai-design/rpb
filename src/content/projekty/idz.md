@@ -22,10 +22,12 @@ rozpocet: "Celkem 111 848 956 Kč: EU 85 827 297 Kč, státní rozpočet 14 836 
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Networking", "Akce a události", "Soutěže", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Výměna dobré praxe", "Platformy a pracovní skupiny", "Exkurze a studijní návštěvy"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 k_overeni:
-  - "Formulář Odboru školství (02) ke klíčové aktivitě 2.7 zatím nepřišel."
+  - "Odbor školství (formulář 02) uvádí aktuální etapu 2026 až 2028, podklad ORI a finální publikace etapu od ledna 2025. Na webu zůstává údaj ORI, který celkové údaje ověřuje."
+  - "Formulář 02: dílčí platforma pro gymnázia v textu 2024, v přehledu 2025 (technické školy 2025 a 2026). Na webu bez roku."
 aktualizovano: "2026-12-08"
 cisla: [{ hodnota: "220+", popis: "akcí pro střední školy v roce 2026" }, { hodnota: "4 000+", popis: "účastí studentů na akcích" }, { hodnota: "24", popis: "zapojených škol" }, { hodnota: "111,8 mil. Kč", popis: "celkový rozpočet projektu" }]
 odkazy:
+  - { nazev: "IDZ na Školském portálu Pardubického kraje", url: "https://www.klickevzdelani.cz/clanky/?filter_category_slug=idz-implementace-dlouhodobeho-zameru-pk" }
   - { nazev: "Podnikavost pro středoškoláky (P-PINK)", url: "https://p-pink.cz/podnikavost-pro-stredoskolaky-idz/" }
 poradi: 10
 ---
@@ -45,6 +47,7 @@ poradi: 10
 - Rekordní krajské kolo Festivalu vědy a techniky 2026: 95 projektů, 120 studentů a 28 škol
 - Studenti SŠIE DELTA Pardubice vyhráli kategorii Státní správa v národním kole České AI olympiády s platformou Kontrabyro
 - Soutěž Parádní sociální nápad přilákala 19 studentských projektů
+- Tři platformy pro spolupráci ve vzdělávání se scházejí nejméně dvakrát ročně. Platforma vedoucích pracovníků středních škol má navíc dílčí platformy pro gymnázia a pro technické odborné školy
 - V první etapě (prosinec 2023 až prosinec 2024) byly splněny všechny indikátory ve všech klíčových aktivitách
 
 ## Aktivity
@@ -54,7 +57,8 @@ poradi: 10
 - Kariérové poradenství, prevence předčasných odchodů ze vzdělávání a rovné příležitosti: CCV Pardubice
 - Základní kompetence v nematuritních oborech a poradenské služby pro pedagogy: CCV Pardubice
 - Vzdělávání pracovníků středních a vyšších odborných škol a konzervatoří: CCV Pardubice
-- Krajský akční plán rozvoje vzdělávání (KAP III) a spolupráce aktérů vzdělávací politiky v kraji: všichni partneři
+- Spolupráce aktérů vzdělávací politiky: tři platformy pro vedoucí pracovníky středních škol, pro vedoucí pracovníky školských poradenských zařízení a pro realizátory místních akčních plánů (MAP), Pardubický kraj
+- Roční akční plány Krajského akčního plánu rozvoje vzdělávání (KAP III): RRA PK, P-PINK, CCV Pardubice a SFÉRA
 
 ## Jak se zapojit
 

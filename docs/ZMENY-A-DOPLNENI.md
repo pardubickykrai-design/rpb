@@ -8,16 +8,12 @@ Výchozí zadání tvoří poptávka (2. 9. 2026), nabídka č. 2 (17. 8. 2026),
 
 ### Formuláře od organizací
 
-Formulářů bylo rozesláno 8. Vrátily se 3 (01 Odbor rozvoje a investic, 03 Odbor sociálních věcí, 04 RRA PK) a pokrývají 15 z 27 projektů a oblastí.
+Formulářů bylo rozesláno 8. Vrátilo se 6 (01 Odbor rozvoje a investic, 02 Odbor školství, 03 Odbor sociálních věcí, 04 RRA PK, 06 CCV, 07 IEVA). P-PINK poslal aktualizaci za rok 2026 a odbor regionálního rozvoje podklad k TWINUP4CE.
 
 | Formulář | Organizace | Čeká se na |
 |---|---|---|
-| 02 | Pardubický kraj, Odbor školství | IDZ (klíčová aktivita 2.7) |
 | 05 | DSVČ (vč. EBCB a EBFO) | Hrady a zámky nás spojují II, Objev skryté skvosty II, Poznávací cesty, Kongresová turistika, Filmová turistika, popis organizace |
-| 06 | CCV Pardubice | DigCompEdu, role v IDZ, popis organizace |
-| 07 | IEVA | ReSAO (RRA PK uvádí, že projekt skončil), popis organizace |
 | 08 | TPZ PK | Zaměstnanost, popis organizace. Finální publikace (22. 10. 2026) uvádí, že TPZ PK v letech 2024 až 2026 nerealizoval žádný projekt, a mezi institucemi ho už neuvádí. Formulář proto nejspíš není potřeba; rozhodnout s krajem, zda Zaměstnanost na webu ponechat. |
-| bez formuláře | P-PINK | CHEERS4EU, Cirkulární hub, AI Talentový program, Podpora podnikání a podnikavosti, popis organizace. Formulář nevznikl, P-PINK si měl projekty projít interně. |
 
 Popisy deseti spolupracujících institucí (UPCE, SFÉRA, město Pardubice, CzechInvest, CzechTrade, KHK PK, Eurocentrum, CRR, TA ČR, API) a East Bohemian Airport jsou převzaté z podkladu a nikdo je zatím neověřil. U AKADEMIE Libchavy popis chybí úplně.
 
@@ -54,6 +50,7 @@ Na webu platí novější údaje z formulářů. Kraj by měl vědět, že se li
 - TWINUP4CE: pravidla programu vyžadují logo Interreg CENTRAL EUROPE s vlajkou EU, kraj ale napsal, že loga EU na webu nebudou.
 - ReSAO: podle IEVA jde o strategii, ne o projekt. Vést ji jako „další řešenou oblast“?
 - SMART akcelerátor+ II: ověřit oficiální název role P-PINK a termín schválení žádosti.
+- IDZ: Odbor školství uvádí aktuální etapu 2026 až 2028, Odbor rozvoje a investic a finální publikace etapu od ledna 2025. Který údaj platí?
 
 ### Provoz po předání (rozhodne kraj)
 
@@ -115,6 +112,8 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 | 8. 12. 2026 | Strategie rozvoje PK: doplněno, že platí do roku 2027 a naváže na ni připravovaná strategie od roku 2028. | Revize, bod Udržitelnost. |
 | 8. 12. 2026 | Aktualizace za rok 2026 od P-PINK (CHEERS4EU, Cirkulární hub, podnikavost, IDZ, AI talenti, SMART akcelerátor+ II) a podklad TWINUP4CE. Položky označené [interní], jména studentů a kontaktní osoby na web nešly. | Podklady P-PINK a odboru regionálního rozvoje. |
 | 8. 12. 2026 | ReSAO podle formuláře IEVA (7. 12. 2026): dlouhodobá strategie bez data konce, kraj od roku 2025 přispívá 2 mil. Kč ročně, 6 dokončených a 7 připravovaných opatření, bez spolupráce RRA PK a ENVICONS. ENVICONS odebrán z přehledu institucí. | Formulář 07 IEVA. Rozpočet 25,8 mil. Kč patřil projektu Aplikace adaptačních opatření v Pardubickém kraji. |
+| 8. 12. 2026 | IDZ podle formuláře Odboru školství (02): klíčová aktivita 2.7 se třemi platformami (vedoucí pracovníci SŠ, vedoucí pracovníci školských poradenských zařízení, realizátoři MAP), odkaz na IDZ na Školském portálu. TECHNOhrátky na web nejdou, nejsou součástí IDZ. | Formulář 02. Rozpor v etapě (2025 vs. 2026) je v otázkách pro kraj. |
+| 8. 12. 2026 | DigCompEdu podle formuláře CCV (06): celý rok 2025, 89 akcí, 93 škol, 758 pedagogů, 1 619 000 Kč. Popis CCV doplněn o další činnosti. | Formulář 06 nahradil starší čísla z podkladu (50+ seminářů, 100+ škol, 658 účastníků). |
 
 ## 3. Výsledky testování (3. 12. 2026)
 

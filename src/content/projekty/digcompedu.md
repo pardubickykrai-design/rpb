@@ -8,27 +8,28 @@ cilove_skupiny: [verejny-sektor]
 organizace:
   - { id: ccv-pardubice, role: vedouci }
 obdobi:
-  zacatek: "2025"
-  konec: "2025"
+  zacatek: "2025-01"
+  konec: "2025-12"
 financovani: [npo]
-rozpocet: "Národní plán obnovy (NextGenerationEU)"
+rozpocet: "Národní plán obnovy (NextGenerationEU), finanční objem aktivit 1 619 000 Kč"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Výměna dobré praxe"]
-k_overeni:
-  - "MASTER uvádí čísla DigCompEdu mezi čísly ke kontrole. Projekt končil v roce 2025, ověřit konečné počty."
-cisla: [{ hodnota: "50+", popis: "seminářů a webinářů" }, { hodnota: "100+", popis: "zapojených škol" }, { hodnota: "658", popis: "účastníků" }]
+cisla: [{ hodnota: "89", popis: "vzdělávacích akcí" }, { hodnota: "93", popis: "zapojených škol" }, { hodnota: "758", popis: "proškolených pedagogů" }]
 odkazy:
   - { nazev: "DigCompEdu na webu NPI ČR", url: "https://digcompedu.npi.cz/" }
+overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
+aktualizovano: "2026-12-08"
 poradi: 20
 ---
 
 ## S čím vám pomůže
 
-- Semináře a webináře v tematických oblastech s praktickým využitím ve výuce
+- Semináře a webináře v tematických oblastech s praktickým využitím ve výuce, prezenčně i online
 - Programy na zakázku podle priorit škol
 
 ## Co už se povedlo
 
-- Přes 50 seminářů a webinářů pro více než 100 zapojených škol a 658 účastníků
+- V roce 2025 proběhlo 89 vzdělávacích akcí, zapojilo se 93 škol a vzděláváním prošlo 758 pedagogických pracovníků
+- Projekt byl ukončen 31. prosince 2025
 
 ## Aktivity
 
