@@ -1,6 +1,6 @@
 # Co zbývá doplnit a změny oproti zadání
 
-Průběžně vedený přehled. Poslední aktualizace: 3. 12. 2026 (testování ve fázi 6).
+Průběžně vedený přehled. Poslední aktualizace: 8. 12. 2026.
 
 Výchozí zadání tvoří poptávka (2. 9. 2026), nabídka č. 2 (17. 8. 2026), mapa webu a zadávací dokument webu (MASTER v0.3 ze 7. 10. 2026). Aktuální znění zadávacího dokumentu je v `podklady/RPB_web_MASTER_v0.3.md` (mimo repozitář).
 
@@ -18,12 +18,11 @@ Popisy deseti spolupracujících institucí (UPCE, SFÉRA, město Pardubice, Cze
 
 ### Rozhodnutí, která čekají na objednatele
 
-- **Koordinační platforma**: finální publikace ji popisuje jako návrh Koordinační rady RPB. Ověřit u kraje, zda ji na webu představit (objednávka ji zmiňuje v bodě 4).
 - **Zaměstnanost a TPZ PK**: viz formulář 08 výše.
 - **Cílové skupiny mimo číselník**: Poznávací cesty (Média, Cestovní kanceláře, Zahraničí) a Filmová turistika (Filmaři) nemají žádnou ze sedmi skupin a ve filtru podle skupiny se neobjeví. Návrh: přiřadit k Podnikatelům a MSP.
-- **Navazující projekty jako samostatné položky**: Podpora dostupnosti sociálních služeb II a III a SMART akcelerátor+ II. Zatím jsou jen v poznámce u původního projektu, chybí k nim perex a u II a III rozpočet.
+- **Navazující projekty jako samostatné položky**: Podpora dostupnosti sociálních služeb II a III jsou zatím jen v poznámce u původního projektu, chybí k nim perex a rozpočet. SMART akcelerátor+ II má v detailu SMART akcelerátoru+ vlastní blok Pokračování.
 - **Rozvojový fond Pardubického kraje**: Odbor rozvoje a investic souhlasí, aby byl na webu zmíněn, ale chybí podrobnosti.
-- **Rozpory v podkladech, které vyřeší formuláře**: konečná čísla DigCompEdu, počty památek u Hradů a zámků II.
+- **Rozpory v podkladech**: počty památek u Hradů a zámků II (viz otázky níže). Konečná čísla DigCompEdu dodalo CCV.
 
 ### Rozdíly mezi finální publikací (22. 10. 2026) a formuláři
 
@@ -90,7 +89,7 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 | 12. 10. 2026 | Nasazení přes GitHub a Vercel. | Rozhodnutí objednatele. Každá změna v hlavní větvi se zveřejní automaticky, ostatní větve mají náhled. |
 | 12. 10. 2026 | Texty projektů se nepřepínají podle cílové skupiny, cílová skupina funguje jen jako filtr. | Varianty by znamenaly asi 180 textů navíc, nad rámec 46 hodin na copywriting v nabídce. Lze doplnit později. |
 | 12. 10. 2026 | Na webu se zobrazují i údaje z podkladu, ne jen údaje ověřené organizacemi (nový stav `podklad`). | Ověřená data v době vývoje nebyla. Ověřené údaje se postupně přepínají na `overeno`. |
-| 12. 10. 2026 | Koordinační platforma nemá vlastní stránku, přestože ji objednávka zmiňuje. | Rozhodnutí zpracovatele: finální publikace ji popisuje jen jako návrh Koordinační rady RPB. Ověřuje se s krajem (viz otevřené body). |
+| 12. 10. 2026 | Koordinační platforma nemá vlastní stránku, přestože ji objednávka zmiňuje. | Rozhodnutí zpracovatele: finální publikace ji popisuje jen jako návrh Koordinační rady RPB. Kraj potvrdil, že se na webu neuvádí. |
 | 12. 10. 2026 | Objev skryté skvosty II je samostatný projekt (celkem 27 položek). | V publikaci, schématu i podkladech pro organizace vystupuje samostatně. Lze změnit. |
 | 12. 10. 2026 | Dlaždice na úvodní stránce ukazují číslo tématu i počet projektů a oblastí. | Identita v3 má na dlaždici číslo tématu, zadávací dokument počet. Zobrazuje se obojí. |
 | 13. 10. 2026 | Žádné odkazy na jiné weby, včetně tlačítka „Pardubický kraj“ v hlavičce z identity. | Rozhodnutí objednatele. |
