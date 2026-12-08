@@ -15,9 +15,18 @@ rozpocet: "Interreg Česko–Polsko 2021–2027, DSVČ 80 939 EUR, celkový rozp
 nastroje: ["Marketing", "Akce a události", "Monitoring a analýzy", "Výměna dobré praxe", "Platformy a pracovní skupiny"]
 k_overeni:
   - "Publikace uvádí u cílových skupin i \"Zahraničí\"."
-  - "\"S čím vám pomůže\" není v publikaci, odvozeno z popisu aktivit v analytickém podkladu."
 odkazy:
-  - { nazev: "Projekt na webu Destinační společnosti Východní Čechy", url: "https://www.vychodni-cechy.org/cs/projekty/projekty-v-realizaci/118-objev-skryte-skvosty-ii" }
+  - { nazev: "Objev skryté skvosty", url: "https://www.skryteskvosty.eu/" }
+  - { nazev: "Projekt na webu DSVČ", url: "https://www.vychodni-cechy.org/cs/projekty/projekty-v-realizaci/118-objev-skryte-skvosty-ii" }
+dalsi_partneri:
+  - "Okresní hospodářská komora Liberec, vedoucí partner projektu"
+  - "DMO Lužické a Žitavské hory"
+  - "Dolnośląska Organizacja Turystyczna (Polsko)"
+  - "Jizerské hory – Turistický region Liberecko, Jablonecko, Frýdlantsko a Tanvaldsko"
+  - "Královéhradecká krajská centrála cestovního ruchu"
+  - "Liberecký kraj"
+cisla: [{ hodnota: "20", popis: "skrytých skvostů v Pardubickém kraji" }, { hodnota: "7", popis: "partnerů z Česka a Polska" }]
+aktualizovano: "2026-12-08"
 poradi: 20
 ---
 
@@ -28,11 +37,15 @@ poradi: 20
 
 ## Co už se povedlo
 
+- Profesionální fotografie a reels pro všechny skryté skvosty Pardubického kraje a jejich zveřejnění na portálu skryteskvosty.eu
+- Mezi skvosty patří například sgrafitové domy v Uhersku, roubený kostel ve Velinách, hrad Rabštejnek, vodní kovací hamr ve Svobodných Hamrech nebo radioaktivní pramen v Mladkově
 - Výběr méně turisticky vytížených lokalit pod společnou česko-polskou značkou Objev skryté skvosty
-- Tipy na takzvané tajné skvosty, tedy atraktivní místa s nižší návštěvností
+- Průběžná propagace zapojených míst na sociálních sítích
 
 ## Aktivity
 
-- Marketingová propagace skrytých skvostů
-- Tvorba turistického produktu
-- Katalog inspirativních výletů
+- Tvorba produktu: 20 vybraných skrytých skvostů v Pardubickém kraji
+- Profesionální fotografie a krátká videa (reels) pro zapojená místa
+- Online kampaň, bannery a inzerce v regionálních i celostátních médiích
+- Press trip pro novináře a prezentační akce
+- Analýza návštěvnosti z dat mobilních operátorů a závěrečná konference
