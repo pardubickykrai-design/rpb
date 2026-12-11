@@ -34,7 +34,7 @@ const skupinaNazev = {
   <div class="obal stranka">
     <Drobecky polozky={[{ nazev: 'Instituce', href: '/organizace/' }, { nazev: o.data.zkratka ?? o.data.nazev }]} />
     <header class:list={['hlava', { 'hlava--logo': logoOrganizace(o.id) }]}>
-      {logoOrganizace(o.id) && <img class="hlava__logo" src={logoOrganizace(o.id)} alt={`Logo: ${o.data.nazev}`} />}
+      {logoOrganizace(o.id) && <img class:list={['hlava__logo', { 'hlava__logo--tmave': logoOrganizace(o.id)!.tmave }]} src={logoOrganizace(o.id)!.url} alt={`Logo: ${o.data.nazev}`} />}
       <p class="stitek">{skupinaNazev}</p>
       <h1>{o.data.nazev}</h1>
       {o.data.zkratka && o.data.zkratka !== o.data.nazev && <p class="hlava__zkratka">Zkratka: {o.data.zkratka}</p>}
@@ -98,6 +98,7 @@ const skupinaNazev = {
   .stranka { display: flex; flex-direction: column; gap: 32px; padding-block: 32px 72px; }
   .hlava { display: flex; flex-direction: column; gap: 14px; }
   .hlava__logo { align-self: flex-start; width: auto; max-width: 240px; height: 72px; object-fit: contain; padding: 12px 16px; border-radius: 6px; background: var(--bila); box-sizing: content-box; }
+  .hlava__logo--tmave { background: var(--nocni-modra); }
   h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1; max-width: 22ch; }
   .hlava__zkratka { color: var(--text-2); }
   .mrizka { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }

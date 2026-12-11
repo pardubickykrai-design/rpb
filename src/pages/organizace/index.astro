@@ -34,8 +34,8 @@ const skupiny = [
             {clenove.map((o) => (
               <li>
                 <a href={`/organizace/${o.id}/`} class="karta">
-                  <span class:list={['karta__znacka', { 'karta__znacka--logo': logoOrganizace(o.id) }]} aria-hidden="true">
-                    {logoOrganizace(o.id) ? <img src={logoOrganizace(o.id)} alt="" loading="lazy" decoding="async" /> : (o.data.zkratka ?? o.data.nazev)}
+                  <span class:list={['karta__znacka', { 'karta__znacka--logo': logoOrganizace(o.id), 'karta__znacka--tmave': logoOrganizace(o.id)?.tmave }]} aria-hidden="true">
+                    {logoOrganizace(o.id) ? <img src={logoOrganizace(o.id)!.url} alt="" loading="lazy" decoding="async" /> : (o.data.zkratka ?? o.data.nazev)}
                   </span>
                   <span class="karta__nazev">{o.data.zkratka ?? o.data.nazev}</span>
                   <span class="karta__popis">{o.data.zkratka ? o.data.nazev : prvniVeta(o.body)}</span>
@@ -88,6 +88,7 @@ const skupiny = [
     color: var(--nocni-modra);
   }
   .karta__znacka--logo { padding: 14px 16px; background: var(--bila); }
+  .karta__znacka--tmave { background: var(--nocni-modra); border-color: var(--nocni-modra); }
   .karta__znacka img { display: block; width: 100%; max-width: 160px; height: 56px; object-fit: contain; }
   .karta__nazev { font: 800 17px/1.15 var(--font-titulky); font-stretch: 110%; }
   .karta__popis { font-size: 13px; line-height: 1.4; color: var(--text-2); }
