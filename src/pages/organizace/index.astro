@@ -1,9 +1,10 @@
 ---
-// Přehled organizací ve dvou skupinách podle podkladu (MASTER 6.6). Loga jen se svolením, zatím zkratky.
+// Přehled organizací ve skupinách podle podkladu (MASTER 6.6). Loga jen se svolením (src/assets/loga), jinak zkratka.
 import { getCollection } from 'astro:content';
 import Zaklad from '../../layouts/Zaklad.astro';
 import Drobecky from '../../components/Drobecky.astro';
 import { sklonuj } from '../../lib/obsah';
+import { logoOrganizace } from '../../lib/loga';
 
 const organizace = (await getCollection('organizace')).sort((a, b) => a.data.poradi - b.data.poradi);
 const projekty = await getCollection('projekty');
@@ -33,7 +34,9 @@ const skupiny = [
             {clenove.map((o) => (
               <li>
                 <a href={`/organizace/${o.id}/`} class="karta">
-                  <span class="karta__znacka" aria-hidden="true">{o.data.zkratka ?? o.data.nazev}</span>
+                  <span class:list={['karta__znacka', { 'karta__znacka--logo': logoOrganizace(o.id) }]} aria-hidden="true">
+                    {logoOrganizace(o.id) ? <img src={logoOrganizace(o.id)} alt="" loading="lazy" decoding="async" /> : (o.data.zkratka ?? o.data.nazev)}
+                  </span>
                   <span class="karta__nazev">{o.data.zkratka ?? o.data.nazev}</span>
                   <span class="karta__popis">{o.data.zkratka ? o.data.nazev : prvniVeta(o.body)}</span>
                   {pocet(o.id) > 0 && <span class="karta__pocet">{sklonuj(pocet(o.id), ['projekt nebo oblast', 'projekty a oblasti', 'projektů a oblastí'])}</span>}
@@ -84,6 +87,8 @@ const skupiny = [
     overflow-wrap: anywhere;
     color: var(--nocni-modra);
   }
+  .karta__znacka--logo { padding: 14px 16px; background: var(--bila); }
+  .karta__znacka img { display: block; width: 100%; max-width: 160px; height: 56px; object-fit: contain; }
   .karta__nazev { font: 800 17px/1.15 var(--font-titulky); font-stretch: 110%; }
   .karta__popis { font-size: 13px; line-height: 1.4; color: var(--text-2); }
   .karta__pocet { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--cervena); }
