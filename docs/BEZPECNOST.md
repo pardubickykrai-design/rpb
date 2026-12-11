@@ -30,7 +30,7 @@ Tyto body nejde vyřešit v kódu, závisí na pravidlech a smlouvách kraje.
 4. **Tarif Vercelu.** Bezplatný tarif Hobby je podle podmínek Vercelu jen pro nekomerční osobní použití. Pro web kraje je potřeba tarif Pro, nebo jiný hosting.
 5. **Veřejný repozitář.** Kód je na GitHubu veřejně (důvod: omezení tarifu Hobby). Neobsahuje tajné údaje ani podklady, ale pravidla kraje mohou vyžadovat soukromý repozitář. Na tarifu Pro to jde.
 6. **Účty a přístupy.** Zapnout dvoufázové ověření na GitHubu i Vercelu u všech, kdo mají přístup. Při předání převést repozitář a projekt na účty kraje a odebrat přístupy dodavatele.
-7. **Náhledy na Vercelu.** Každá větev má veřejnou náhledovou adresu (včetně interní stránky `/kontrola-dat/`). Na tarifu Pro lze náhledy chránit heslem nebo přihlášením (Deployment Protection).
+7. **Náhledy na Vercelu.** Každá větev má veřejnou náhledovou adresu (včetně interní stránky `/kontrola-dat/`). Na tarifu Pro lze náhledy chránit heslem nebo přihlášením (Deployment Protection). Všechny adresy na Vercelu posílají hlavičku `X-Robots-Tag: noindex, nofollow`, takže je vyhledávače neindexují. Nastavení je jen v `vercel.json` a na ostrý web (podstránka paradnikraj.cz) se nepřenáší.
 8. **Doména a HTTPS.** Doménu, certifikát a případně DNSSEC zajišťuje kraj. Hlavička HSTS je nastavena konzervativně (1 rok, bez subdomén a bez preload), aby neovlivnila jiné weby na doméně kraje.
 9. **Kontakt pro hlášení bezpečnostních chyb.** Až kraj určí kontakt, přidá se soubor `/.well-known/security.txt`.
 
