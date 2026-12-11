@@ -148,3 +148,15 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 | Funkce | filtry, řazení, adresy filtrů, časová osa, hledání | fungují; hledání najde výrazy bez diakritiky i zkratky |
 
 Opravy z testování: kontrast počtů na tyrkysové a zelené dlaždici, kontrast drobečkové navigace na barevných hlavičkách, kontrast neaktivních hodnot filtrů a počtů v čipech, přístupný název odkazů v mapě vazeb, tlačítko pro odeslání filtrů, pořadí nadpisů na stránce Témata, odlišné názvy dvou vyhledávacích polí, přetékání mapy vazeb a mini osy u dlouhého období na mobilu, zavření mobilního menu klávesou Esc.
+
+### Závěrečná kontrola (11. 12. 2026)
+
+| Test | Rozsah | Výsledek |
+|---|---|---|
+| Chrome 158 a Edge 158 | 73 stránek na počítači (1280 px) a mobilu (390 px): přetékání, chyby JavaScriptu, filtry, filtr nástroje, časová osa, hledání, mobilní menu | bez nálezů |
+| Přístupnost WCAG 2.1 A a AA (axe-core) | 73 stránek na 1280 a 390 px | bez nálezů |
+| Kontrola HTML (html-validate) | všechny stránky | bez chyb kromě přesměrování interní stránky kontroly dat |
+| Interní odkazy | všechny stránky | žádný nevede na neexistující stránku |
+| Externí odkazy | 47 adres | všechny fungují (dva weby blokují automatické dotazy, v prohlížeči se otevřou) |
+| Interní poznámky a osobní údaje | text všech stránek | na webu nejsou; stránka kontroly dat se ve veřejném sestavení jen přesměruje na úvod |
+| Safari (WebKit) a Firefox | | neotestováno, chybí prohlížeče pro automatický test; doporučen ruční průchod |
