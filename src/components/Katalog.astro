@@ -68,8 +68,16 @@ const volbyVedouci = pouzite(polozky.flatMap((x) => x.vedouci))
 const volbyOrg = pouzite(polozky.flatMap((x) => x.vsechnyOrg))
   .map((id) => ({ id, nazev: zkratkaOrg(organizace.get(id)) }))
   .sort((a, b) => a.nazev.localeCompare(b.nazev, 'cs'));
+// Na časové ose je filtr financování zjednodušený: programy Interreg jsou sloučené do jedné volby
+// a kolektivní systémy se nenabízejí. Nástroje se tam nefiltrují.
+const naOse = pohled === 'harmonogram';
+const INTERREG = 'interreg';
+const jeInterreg = (id: string) => id.startsWith('interreg-');
+const finPolozky = (x: (typeof polozky)[number]) => (x.fin.some(jeInterreg) ? [...x.fin, INTERREG] : x.fin);
 const volbyFin = pouzite(polozky.flatMap((x) => x.fin))
+  .filter((id) => !naOse || (!jeInterreg(id) && id !== 'kolektivni-systemy'))
   .map((id) => ({ id, nazev: fin.get(id)?.data.zkratka ?? fin.get(id)?.data.nazev ?? id }))
+  .concat(naOse && polozky.some((x) => x.fin.some(jeInterreg)) ? [{ id: INTERREG, nazev: 'Interreg' }] : [])
   .sort((a, b) => a.nazev.localeCompare(b.nazev, 'cs'));
 const pouziteNastroje = new Set(polozky.flatMap((x) => x.p.data.nastroje));
 const volbyNas = NASTROJE_SKUPINY.map((sk) => ({
@@ -108,7 +116,7 @@ const data = (x: (typeof polozky)[number]) => ({
   'data-cs': x.p.data.cilove_skupiny.join(' '),
   'data-ved': x.vedouci.join(' '),
   'data-org': x.vsechnyOrg.join(' '),
-  'data-fin': x.fin.join(' '),
+  'data-fin': finPolozky(x).join(' '),
   'data-nas': x.p.data.nastroje.map(nastrojId).join(' '),
   'data-od': x.od === undefined ? '' : String(x.od),
   'data-do': x.prubezne ? 'p' : x.do === undefined ? '' : String(x.do),
@@ -184,7 +192,7 @@ const data = (x: (typeof polozky)[number]) => ({
             <label><input type="checkbox" name="org" value={o.id} /><span>{o.nazev}</span><span class="pocet" data-pocet-pro={`org:${o.id}`}></span></label>
           ))}
         </fieldset>
-        <fieldset class="nastroje-filtr">
+        {!naOse && <fieldset class="nastroje-filtr">
           <legend>Nástroj</legend>
           {volbyNas.map((sk) => (
             <div class="nastroje-filtr__skupina" style={`--barva:${sk.barva}`}>
@@ -194,7 +202,7 @@ const data = (x: (typeof polozky)[number]) => ({
               ))}
             </div>
           ))}
-        </fieldset>
+        </fieldset>}
         <fieldset>
           <legend>Zdroj financování</legend>
           {volbyFin.map((f) => (
@@ -282,7 +290,6 @@ const data = (x: (typeof polozky)[number]) => ({
                     <div class="radek" {...data(x)} style={`--barva:${x.tema.data.barva}`}>
                       <div class="radek__popis">
                         <a href={`/projekty/${x.id}/`}>{x.nazev}</a>
-                        {x.vedouci.length > 0 && <span class="radek__org"><span class="sr-only">Vede </span>{x.vedouci.map((id) => zkratkaOrg(organizace.get(id))).join(', ')}</span>}
                       </div>
                       <div class="radek__draha">
                         {b ? (
@@ -721,7 +728,6 @@ const data = (x: (typeof polozky)[number]) => ({
   .radek__popis a { font-weight: 600; }
   .radek__popis a:hover { color: var(--cervena); text-decoration: underline; }
   .radek__popis { gap: 3px; }
-  .radek__org { align-self: flex-start; padding: 1px 7px; border-radius: 4px; background: var(--papir); font: 700 10.5px/1.5 var(--font-text); letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); }
   .radek__draha { position: relative; height: 26px; }
   .radek__bez { position: absolute; inset: 0; display: flex; align-items: center; padding-left: 6px; font-size: 12px; font-style: italic; color: var(--text-2); }
   .pruh {
