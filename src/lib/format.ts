@@ -59,6 +59,40 @@ export const CILOVE_SKUPINY_NAZEV: Record<string, string> = {
 
 export const ROLE_NAZEV: Record<string, string> = {
   vedouci: 'Vede',
-  'spoluprace-interni': 'Spolupracuje (krajská organizace)',
-  'spoluprace-externi': 'Spolupracuje (partner)',
+  'spoluprace-interni': 'Spolupracují krajské organizace',
+  'spoluprace-externi': 'Spolupracují partneři',
 };
+
+/**
+ * Nástroje podle schématu RPB rozdělené do čtyř barevných skupin.
+ * Barva se používá u štítků nástrojů na detailu a ve filtru katalogu.
+ */
+export const NASTROJE_SKUPINY = [
+  {
+    id: 'podpora',
+    nazev: 'Podpora a poradenství',
+    barva: '#C8102E',
+    nastroje: ['Dotační politika a finanční výpomoc', 'Poradenství a konzultace', 'Stipendia', 'Odměny', 'Soutěže'],
+  },
+  {
+    id: 'znalosti',
+    nazev: 'Vzdělávání a sdílení zkušeností',
+    barva: '#3862AA',
+    nastroje: ['Vzdělávání a rozvoj dovedností', 'Výměna dobré praxe', 'Exkurze a studijní návštěvy', 'Policy learning', 'Akce a události'],
+  },
+  {
+    id: 'spoluprace',
+    nazev: 'Spolupráce a propojování',
+    barva: '#1E7A46',
+    nastroje: ['Networking', 'Platformy a pracovní skupiny', 'Multi-helix spolupráce', 'Marketing'],
+  },
+  {
+    id: 'strategie',
+    nazev: 'Strategie, data a pilotní řešení',
+    barva: '#6B4FBB',
+    nastroje: ['Strategické dokumenty a akční plány', 'Monitoring a analýzy', 'Portály, databáze a katalogy', 'Územní intervence', 'Pilotní ověřování'],
+  },
+] as const;
+
+export const skupinaNastroje = (n: string) =>
+  NASTROJE_SKUPINY.find((s) => (s.nastroje as readonly string[]).includes(n)) ?? NASTROJE_SKUPINY[0];

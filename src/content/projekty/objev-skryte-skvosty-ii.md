@@ -12,6 +12,7 @@ obdobi:
   konec: "2026-12"
 financovani: [interreg-cz-pl]
 rozpocet: "Interreg Česko–Polsko 2021–2027, DSVČ 80 939 EUR, celkový rozpočet konsorcia 650 773 EUR"
+rozpocet_celkem: "651 tis. EUR"
 nastroje: ["Marketing", "Akce a události", "Monitoring a analýzy", "Výměna dobré praxe", "Platformy a pracovní skupiny"]
 k_overeni:
   - "Publikace uvádí u cílových skupin i \"Zahraničí\"."

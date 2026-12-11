@@ -4,7 +4,7 @@ tema: "cestovni-ruch"
 typ: "oblast"
 perex: "East Bohemia Film Office pomáhá filmovým štábům najít v kraji vhodné lokace, vyjednat natáčení a zajistit zázemí."
 cil: "Zvýšit atraktivitu kraje jako filmové lokace, podpořit vznik audiovizuálních děl v regionu a propagovat turistické cíle prostřednictvím filmů a seriálů."
-cilove_skupiny: []
+cilove_skupiny: [velke-podniky, verejny-sektor]
 organizace:
   - { id: dsvc, role: vedouci }
 obdobi:
@@ -13,8 +13,6 @@ obdobi:
 financovani: [pardubicky-kraj]
 rozpocet: "Pardubický kraj a DSVČ"
 nastroje: ["Poradenství a konzultace", "Marketing", "Networking", "Monitoring a analýzy"]
-k_overeni:
-  - "Cílová skupina v publikaci (Filmaři) není v číselníku sedmi skupin. Rozhodnout, jak ji přiřadit."
 cisla: [{ hodnota: "15+", popis: "poptávek produkcí v roce 2025" }, { hodnota: "6", popis: "natáčení s osobní účastí EBFO" }, { hodnota: "10", popis: "filmových profesionálů na location tour" }]
 odkazy:
   - { nazev: "East Bohemia Film Office", url: "https://eastbohemiafilmoffice.cz/cs" }

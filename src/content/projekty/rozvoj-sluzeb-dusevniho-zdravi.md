@@ -13,6 +13,7 @@ obdobi:
   konec: "2025-12"
 financovani: [opz-plus, pardubicky-kraj]
 rozpocet: "Celkem 14 309 580 Kč: ESF+ 10 980 456 Kč, Pardubický kraj 3 329 123 Kč"
+rozpocet_celkem: "14,3 mil. Kč"
 nastroje: ["Poradenství a konzultace", "Networking", "Policy learning", "Vzdělávání a rozvoj dovedností", "Monitoring a analýzy", "Výměna dobré praxe", "Platformy a pracovní skupiny"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-11-27"

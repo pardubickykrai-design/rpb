@@ -58,13 +58,15 @@ for (const z of zarizeni) {
   if (!(po > 0 && po < pred)) zaznam('funkce', `${z.nazev} katalog`, `filtr Studenti: ${pred} → ${po}`);
   if (!page.url().includes('cil=studenti')) zaznam('funkce', `${z.nazev} katalog`, 'filtr se nezapsal do adresy');
 
-  // Funkce: časová osa, přepnutí na celé období
+  // Funkce: časová osa začíná rokem 2022 a filtr podle nástroje zúží výběr
   aktualni = '/casova-osa/';
   await page.goto(`${ZAKLAD}/casova-osa/`, { waitUntil: 'networkidle' });
-  const rokuPred = await page.locator('.osa__roky span').count();
-  await page.locator('[data-rozsah]').click();
-  const rokuPo = await page.locator('.osa__roky span').count();
-  if (!(rokuPo > rokuPred)) zaznam('funkce', `${z.nazev} časová osa`, `celé období: ${rokuPred} → ${rokuPo} let`);
+  const prvniRok = await page.locator('.osa__roky span').first().textContent();
+  if (prvniRok?.trim() !== '2022') zaznam('funkce', `${z.nazev} časová osa`, `osa začíná rokem ${prvniRok}`);
+  aktualni = '/projekty/?nas=policy-learning';
+  await page.goto(`${ZAKLAD}/projekty/?nas=policy-learning`, { waitUntil: 'networkidle' });
+  const sNastrojem = await page.locator('.seznam .karta:not([hidden])').count();
+  if (!(sNastrojem > 0 && sNastrojem < pred)) zaznam('funkce', `${z.nazev} katalog`, `filtr nástroje: ${sNastrojem} položek`);
 
   // Funkce: hledání bez diakritiky a se zkratkou
   for (const dotaz of ['dusevni zdravi', 'hsou', 'rra pk']) {

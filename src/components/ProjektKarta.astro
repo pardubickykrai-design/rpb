@@ -2,7 +2,7 @@
 // Velká karta neinvestičního projektu na stránce tématu (identita v3, stránka Téma).
 import MiniOsa from './MiniOsa.astro';
 import OrganizaceSRoli from './OrganizaceSRoli.astro';
-import { nactiFinancovani, sekce, zobrazit, type Projekt, type Tema } from '../lib/obsah';
+import { nactiFinancovani, rozdelNazev, sekce, textBezOdkazu, zobrazit, type Projekt, type Tema } from '../lib/obsah';
 
 interface Props {
   projekt: Projekt;
@@ -11,7 +11,8 @@ interface Props {
 const { projekt, tema } = Astro.props;
 const fin = await nactiFinancovani();
 const d = projekt.data;
-const pomuze = zobrazit(d.overeno.popis) ? sekce(projekt, 'S čím vám pomůže') : [];
+const pomuze = zobrazit(d.overeno.popis) ? sekce(projekt, 'S čím vám pomůže').map(textBezOdkazu) : [];
+const titulek = rozdelNazev(d.nazev);
 const zdroje = zobrazit(d.overeno.financovani)
   ? d.financovani.map((f) => fin.get(f.id)).filter(Boolean).map((f) => f!.data.zkratka ?? f!.data.nazev)
   : [];
@@ -19,7 +20,7 @@ const zdroje = zobrazit(d.overeno.financovani)
 <article class="pk" data-cs={d.cilove_skupiny.join(' ')} style={`--barva:${tema.data.barva}`}>
   <div class="pk__hlavni">
     <p class="pk__typ">Neinvestiční projekt</p>
-    <h3><a href={`/projekty/${projekt.id}/`}>{d.nazev}</a></h3>
+    <h3><a href={`/projekty/${projekt.id}/`}>{titulek.hlavni}{titulek.podnazev && <span class="pk__podnazev">{titulek.podnazev}</span>}</a></h3>
     <p class="pk__perex">{d.perex}</p>
     {pomuze.length > 0 && (
       <div class="pk__pomuze">
@@ -77,10 +78,11 @@ const zdroje = zobrazit(d.overeno.financovani)
     color: var(--text-2);
     font-stretch: normal;
   }
+  .pk__podnazev { display: block; margin-top: 6px; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.2; letter-spacing: -0.01em; }
   .pk__pomuze ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -111,6 +113,5 @@ const zdroje = zobrazit(d.overeno.financovani)
   @media (max-width: 900px) {
     .pk { grid-template-columns: 1fr; }
     .pk__bok { border-left: 0; border-top: 1px solid var(--linka); }
-    .pk__pomuze ul { grid-template-columns: 1fr; }
   }
 </style>

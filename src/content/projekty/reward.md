@@ -14,6 +14,7 @@ obdobi:
   poznamka: "poslední tři měsíce slouží k uzavření projektu"
 financovani: [interreg-europe]
 rozpocet: "Interreg Europe, celkem 2 197 465 EUR, z toho RRA PK 210 810 EUR"
+rozpocet_celkem: "2,2 mil. EUR"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Policy learning", "Multi-helix spolupráce", "Výměna dobré praxe", "Platformy a pracovní skupiny", "Exkurze a studijní návštěvy"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-12-01"

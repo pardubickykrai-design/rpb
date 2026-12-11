@@ -42,8 +42,8 @@ poradi: 40
 
 ## Aktivity
 
-- Snižování regionálních rozdílů
-- Řešení sociálních témat v území
-- Koordinace udržitelného cestovního ruchu
-- Nadační fond HOMERUN
-- Pravidelná setkání řídicích výborů
+- Pomáhá snižovat rozdíly mezi regiony kraje
+- Řeší sociální témata přímo v území
+- Koordinuje udržitelný cestovní ruch
+- Spolu s městy a firmami podporuje mladé lidi přes [Nadační fond HOMERUN](/projekty/nadacni-fond-homerun/)
+- Pravidelně svolává řídicí výbory jednotlivých území

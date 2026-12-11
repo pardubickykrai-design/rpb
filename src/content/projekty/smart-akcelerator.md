@@ -14,6 +14,7 @@ obdobi:
   poznamka: "navazuje SMART akcelerátor+ II od ledna 2027 do června 2029"
 financovani: [op-jak, pardubicky-kraj]
 rozpocet: "Celkem 49 100 000 Kč: OP JAK 40 400 000 Kč, Pardubický kraj 8 700 000 Kč. Navazující projekt SMART akcelerátor+ II: předpoklad 65 000 000 Kč (OP JAK 55 250 000 Kč, kraj a partneři 9 750 000 Kč)."
+rozpocet_celkem: "49,1 mil. Kč"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Marketing", "Networking", "Platformy a pracovní skupiny", "Soutěže", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Portály, databáze a katalogy", "Multi-helix spolupráce", "Pilotní ověřování", "Výměna dobré praxe"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 k_overeni:
@@ -47,14 +48,14 @@ poradi: 10
 
 ## Aktivity
 
-- Řízení projektu a činnost RIS3 týmu, který koordinuje naplňování krajské inovační strategie a metodicky podporuje oborové platformy
-- Pilotní ověření: mentoringový program PLATINN pro malé a střední podniky
-- Pilotní ověření: podpora komercializace výsledků výzkumu Univerzity Pardubice
-- Pilotní ověření: inovace a chytrá řešení v hospodářsky a sociálně ohrožených územích prostřednictvím manažerů přímo v území
-- Pilotní ověření: Datový portál Pardubického kraje pro sdílení a vizualizaci dat
-- Strategické intervence podle priorit krajské přílohy RIS3: průřezová témata (kyberbezpečnost, digitalizace, Průmysl 4.0, cirkulární ekonomika) a domény specializace kraje
-- Marketing inovačního ekosystému pod společnou značkou Parádní kraj
-- Platformy pro spolupráci: Inovační platforma Pardubického kraje (IPPK), Krajské inovační platformy (KIP) a Krajská rada pro inovace (KRPI)
+- Projekt řídí RIS3 tým, který koordinuje naplňování krajské inovační strategie a metodicky podporuje oborové platformy
+- Mentoringový program PLATINN pomáhá malým a středním podnikům
+- S [Univerzitou Pardubice](/organizace/univerzita-pardubice/) se ověřuje podpora komercializace výsledků výzkumu
+- Manažeři přímo v území přinášejí inovace a chytrá řešení do [hospodářsky a sociálně ohrožených území](/projekty/hsou/)
+- Datový portál Pardubického kraje slouží ke sdílení a vizualizaci dat
+- Strategické intervence sledují priority krajské přílohy RIS3: průřezová témata (kyberbezpečnost, digitalizace, Průmysl 4.0, cirkulární ekonomika) a domény specializace kraje
+- Inovační ekosystém kraje se představuje pod společnou značkou Parádní kraj
+- Ke spolupráci slouží Inovační platforma Pardubického kraje (IPPK), Krajské inovační platformy (KIP) a Krajská rada pro inovace (KRPI)
 
 ## Pokračování
 

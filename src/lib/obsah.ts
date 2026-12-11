@@ -84,3 +84,40 @@ export function podobne(p: Projekt, vse: Projekt[], pocet = 3): Projekt[] {
     .slice(0, pocet)
     .map(({ q }) => q);
 }
+
+/**
+ * Název ve tvaru „ZKRATKA (celý název)“ rozdělí na dva řádky: zkratka jako hlavní titulek, celý název pod ním.
+ * Ostatní názvy vrací beze změny. Např. „IDZ (Implementace dlouhodobého záměru)“.
+ */
+export function rozdelNazev(nazev: string): { hlavni: string; podnazev?: string } {
+  const m = nazev.match(/^(\S{2,10})\s+\((.+)\)$/);
+  if (!m) return { hlavni: nazev };
+  const pod = m[2].charAt(0).toUpperCase() + m[2].slice(1);
+  return { hlavni: m[1], podnazev: pod };
+}
+
+const escapuj = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/**
+ * Text odrážky s odkazy ve tvaru Markdownu [text](/adresa/) převede na bezpečné HTML.
+ * Povolené jsou jen vnitřní adresy začínající lomítkem a adresy https.
+ */
+export function textSOdkazy(text: string): string {
+  let html = '';
+  let posledni = 0;
+  for (const m of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+    const [cely, popis, url] = m;
+    html += escapuj(text.slice(posledni, m.index));
+    html += /^(\/|https:\/\/)/.test(url) ? `<a href="${escapuj(url)}">${escapuj(popis)}</a>` : escapuj(popis);
+    posledni = (m.index ?? 0) + cely.length;
+  }
+  return html + escapuj(text.slice(posledni));
+}
+
+/** Text bez odkazů (pro karty a hledání). */
+export const textBezOdkazu = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1');
+
+/** Identifikátor nástroje do adresy filtru, např. „Policy learning“ → „policy-learning“. */
+export const nastrojId = (n: string) =>
+  n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

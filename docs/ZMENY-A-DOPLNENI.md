@@ -1,6 +1,6 @@
 # Co zbývá doplnit a změny oproti zadání
 
-Průběžně vedený přehled. Poslední aktualizace: 8. 12. 2026.
+Průběžně vedený přehled. Poslední aktualizace: 11. 12. 2026.
 
 Výchozí zadání tvoří poptávka (2. 9. 2026), nabídka č. 2 (17. 8. 2026), mapa webu a zadávací dokument webu (MASTER v0.3 ze 7. 10. 2026). Aktuální znění zadávacího dokumentu je v `podklady/RPB_web_MASTER_v0.3.md` (mimo repozitář).
 
@@ -51,6 +51,14 @@ Na webu platí novější údaje z formulářů. Kraj by měl vědět, že se li
 - Toulky česko-polským pohraničím vlakem i pěšky: projekt DSVČ, který není ve finální publikaci. Chce ho kraj na webu?
 - Hrady a zámky nás spojují II: publikace uvádí 35 památek z východních Čech, DSVČ 18 hradů a zámků za Pardubický kraj.
 - IDZ: Odbor školství uvádí aktuální etapu 2026 až 2028, Odbor rozvoje a investic a finální publikace etapu od ledna 2025. Který údaj platí?
+
+### Otázky ze zpětné vazby (11. 12. 2026)
+
+- Podpora DSVČ 2: potvrdit s DSVČ konkrétní aktivity a výsledky za rok 2026, popis je zatím podle projektu z roku 2025.
+- Filmová turistika: přidat i Neziskový sektor? Tým uvedl „možná“.
+- „Divně rozházené pomlčky v přehledu projektů“: upraveny odrážky na kartách v tématu (jeden sloupec). Pokud tým myslel jiné místo, upřesnit.
+- Loga institucí na časové ose: dodat loga a souhlas s jejich užitím.
+- Hackathony P-PINK u IDZ: doplněno podle týmu, ve formulářích je výslovně jen Studentský ideathon a Expedice podnikavosti.
 
 ### Provoz po předání (rozhodne kraj)
 
@@ -114,7 +122,16 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 | 8. 12. 2026 | ReSAO podle formuláře IEVA (7. 12. 2026): dlouhodobá strategie bez data konce, kraj od roku 2025 přispívá 2 mil. Kč ročně, 6 dokončených a 7 připravovaných opatření, bez spolupráce RRA PK a ENVICONS. ENVICONS odebrán z přehledu institucí. | Formulář 07 IEVA. Rozpočet 25,8 mil. Kč patřil projektu Aplikace adaptačních opatření v Pardubickém kraji. |
 | 8. 12. 2026 | IDZ podle formuláře Odboru školství (02): klíčová aktivita 2.7 se třemi platformami (vedoucí pracovníci SŠ, vedoucí pracovníci školských poradenských zařízení, realizátoři MAP), odkaz na IDZ na Školském portálu. TECHNOhrátky na web nejdou, nejsou součástí IDZ. | Formulář 02. Rozpor v etapě (2025 vs. 2026) je v otázkách pro kraj. |
 | 8. 12. 2026 | DigCompEdu podle formuláře CCV (06): celý rok 2025, 89 akcí, 93 škol, 758 pedagogů, 1 619 000 Kč. Popis CCV doplněn o další činnosti. | Formulář 06 nahradil starší čísla z podkladu (50+ seminářů, 100+ škol, 658 účastníků). |
-| 8. 12. 2026 | DSVČ: formulář nepřišel, údaje převzaty z webu DSVČ (Projekty v realizaci), Výroční zprávy DSVČ 2025 a Plánu činnosti 2026. Aktualizovány Hrady a zámky nás spojují II, Objev skryté skvosty II, Poznávací cesty, Kongresová a Filmová turistika. Nově projekt Toulky česko-polským pohraničím vlakem i pěšky. Projekt Podpora DSVČ II (provozní dotace MMR) na web nešel, jde o financování provozu, ne o samostatnou aktivitu. | Pokyn zpracovatelky čerpat k DSVČ z webu a z dodaných dokumentů. |
+| 8. 12. 2026 | DSVČ: formulář nepřišel, údaje převzaty z webu DSVČ (Projekty v realizaci), Výroční zprávy DSVČ 2025 a Plánu činnosti 2026. Aktualizovány Hrady a zámky nás spojují II, Objev skryté skvosty II, Poznávací cesty, Kongresová a Filmová turistika. Nově projekt Toulky česko-polským pohraničím vlakem i pěšky. Projekt Podpora DSVČ 2 byl nejdřív vynechán, 11. 12. 2026 doplněn na pokyn týmu (viz níže). | Pokyn zpracovatelky čerpat k DSVČ z webu a z dodaných dokumentů. |
+| 11. 12. 2026 | Detail projektu: Konkrétní aktivity jsou nahoře, cíl je zvýrazněný rámeček, dlaždice s čísly se nezalamují. Financování v bočním panelu ukazuje jedno číslo (nové pole `rozpocet_celkem`) a zkratky zdrojů, rozpis je schovaný pod odkazem Podrobnosti o financování. | Zpětná vazba týmu 11. 12. 2026: financování bylo příliš podrobné, aktivity patří nahoru. |
+| 11. 12. 2026 | Nástroje mají barvy podle čtyř skupin ze schématu RPB (podpora a poradenství, vzdělávání a sdílení zkušeností, spolupráce a propojování, strategie a data) a každý vede do katalogu s filtrem podle nástroje. Katalog má nový filtr Nástroj. | Zpětná vazba týmu: z PDF se nepřeneslo barevné rozlišení a proklik na filtr. |
+| 11. 12. 2026 | Názvy ve tvaru „ZKRATKA (celý název)“ (IDZ, HSOÚ) se zobrazují na dva řádky: zkratka jako titulek, celý název pod ní. Nadpis detailu je širší. Na kartách v tématu je seznam S čím vám pomůže v jednom sloupci. | Zpětná vazba týmu: dlouhé názvy zabíraly tři řádky jen v levé části, IDZ měl využít šířku místo dvou sloupců. |
+| 11. 12. 2026 | Texty aktivit přepsány do vět (např. „Polytechnické vzdělávání zaštiťují RRA PK a SFÉRA“) u IDZ, AI talentů, HSOÚ, SMART akcelerátoru+ a Sociálního podnikání. V odrážkách lze nově odkazovat na stránky partnerů zápisem `[text](/organizace/…/)`, u IDZ jsou odkazy na RRA PK, SFÉRU, P-PINK, CCV a kraj. | Zpětná vazba týmu: web má víc místa než infografika, texty mají být čitelnější a s odkazy i na partnery. |
+| 11. 12. 2026 | AI talenti: místo dlaždice s měsíční odměnou počet spolupracujících firem a institucí (9) a projektů s výsledkem pro praxi (4). IDZ: místo rozpočtu dlaždice 95 projektů na Festivalu vědy a techniky 2026. | Zpětná vazba týmu: ukazovat výsledky a spolupráce, ne odměnu nebo rozpočet. |
+| 11. 12. 2026 | Časová osa: začíná vždy rokem 2022 (zrušeno přepnutí na celé období od roku 2004, kde se roky překrývaly), průběžné projekty jsou plnou barvou s otevřeným koncem (šipka) místo přechodu, vedoucí organizace je pod názvem jako samostatný štítek, Statutární město Pardubice má zkratku Město Pardubice. | Zpětná vazba týmu. Loga institucí zatím nejsou, chybí podklady a souhlas s užitím. |
+| 11. 12. 2026 | Cílové skupiny: karty jsou barevně odlišené barvou skupiny a zarovnané i při dvouřádkovém nadtitulku. Patička je přes celou šířku ve čtyřech sloupcích (o webu, navigace, zapojené organizace, užitečné odkazy) se spodním řádkem. Opravena chybějící mezera v textu „18 projektů a 11 oblastí“ na úvodní stránce. | Zpětná vazba týmu. |
+| 11. 12. 2026 | Zapojené organizace: kratší názvy rolí, u dalších partnerů je vedoucí partner projektu označen hvězdičkou s popiskem po najetí myší (pro čtečky textem). | Zpětná vazba týmu: seznam partnerů byl přeplněný. |
+| 11. 12. 2026 | Nový projekt Podpora Destinační společnosti Východní Čechy 2 (DSVČ, MMR, 1 581 294 Kč, leden až prosinec 2026). Popis podle předchozího projektu ve Výroční zprávě DSVČ 2025. Filmová turistika: cílové skupiny Firmy a společnosti a Veřejný sektor. Poznávací cesty: Obce, města a regiony a Veřejný sektor. | Zpětná vazba týmu 11. 12. 2026. |
 
 ## 3. Výsledky testování (3. 12. 2026)
 

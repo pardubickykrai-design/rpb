@@ -1,5 +1,6 @@
 ---
 nazev: "Statutární město Pardubice"
+zkratka: "Město Pardubice"
 web: "https://www.pardubice.eu/"
 skupina: "spolupracujici"
 poradi: 110

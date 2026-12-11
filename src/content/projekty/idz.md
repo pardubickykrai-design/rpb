@@ -19,13 +19,14 @@ obdobi:
   poznamka: "první etapa do prosince 2024, druhá etapa od ledna 2025 do srpna 2028"
 financovani: [op-jak, pardubicky-kraj]
 rozpocet: "Celkem 111 848 956 Kč: EU 85 827 297 Kč, státní rozpočet 14 836 764 Kč, Pardubický kraj 11 184 895 Kč"
+rozpocet_celkem: "111,8 mil. Kč"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Networking", "Akce a události", "Soutěže", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Výměna dobré praxe", "Platformy a pracovní skupiny", "Exkurze a studijní návštěvy"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 k_overeni:
   - "Odbor školství (formulář 02) uvádí aktuální etapu 2026 až 2028, podklad ORI a finální publikace etapu od ledna 2025. Na webu zůstává údaj ORI, který celkové údaje ověřuje."
   - "Formulář 02: dílčí platforma pro gymnázia v textu 2024, v přehledu 2025 (technické školy 2025 a 2026). Na webu bez roku."
 aktualizovano: "2026-12-08"
-cisla: [{ hodnota: "220+", popis: "akcí pro střední školy v roce 2026" }, { hodnota: "4 000+", popis: "účastí studentů na akcích" }, { hodnota: "24", popis: "zapojených škol" }, { hodnota: "111,8 mil. Kč", popis: "celkový rozpočet projektu" }]
+cisla: [{ hodnota: "220+", popis: "akcí pro střední školy v roce 2026" }, { hodnota: "4 000+", popis: "účastí studentů na akcích" }, { hodnota: "24", popis: "škol zapojených do aktivit podnikavosti" }, { hodnota: "95", popis: "projektů na krajském Festivalu vědy a techniky 2026" }]
 odkazy:
   - { nazev: "IDZ na Školském portálu Pardubického kraje", url: "https://www.klickevzdelani.cz/clanky/?filter_category_slug=idz-implementace-dlouhodobeho-zameru-pk" }
   - { nazev: "Podnikavost pro středoškoláky (P-PINK)", url: "https://p-pink.cz/podnikavost-pro-stredoskolaky-idz/" }
@@ -52,15 +53,14 @@ poradi: 10
 
 ## Aktivity
 
-- Polytechnické vzdělávání: RRA PK a SFÉRA
-- Podnikavost a Studentský podnikatelský klub: P-PINK
-- Kariérové poradenství, prevence předčasných odchodů ze vzdělávání a rovné příležitosti: CCV Pardubice
-- Základní kompetence v nematuritních oborech a poradenské služby pro pedagogy: CCV Pardubice
-- Vzdělávání pracovníků středních a vyšších odborných škol a konzervatoří: CCV Pardubice
-- Spolupráce aktérů vzdělávací politiky: tři platformy pro vedoucí pracovníky středních škol, pro vedoucí pracovníky školských poradenských zařízení a pro realizátory místních akčních plánů (MAP), Pardubický kraj
-- Roční akční plány Krajského akčního plánu rozvoje vzdělávání (KAP III): RRA PK, P-PINK, CCV Pardubice a SFÉRA
+- Polytechnické vzdělávání zaštiťují [RRA PK](/organizace/rra-pk/) a [SFÉRA](/organizace/sfera/): exkurze, workshopy a podpora technických dovedností žáků
+- Podnikavost rozvíjí [P-PINK](/organizace/p-pink/): Studentský podnikatelský klub, Expedice podnikavosti, hackathony a ideathony pro studenty
+- Kariérové poradenství, prevenci předčasných odchodů ze vzdělávání a rovné příležitosti má na starosti [CCV Pardubice](/organizace/ccv-pardubice/)
+- [CCV Pardubice](/organizace/ccv-pardubice/) také rozvíjí základní kompetence v nematuritních oborech, nabízí poradenské služby pedagogům a vzdělává pracovníky středních a vyšších odborných škol a konzervatoří
+- [Pardubický kraj](/organizace/pardubicky-kraj/) vede tři platformy pro spolupráci: pro vedoucí pracovníky středních škol, pro vedoucí pracovníky školských poradenských zařízení a pro realizátory místních akčních plánů (MAP)
+- Roční akční plány Krajského akčního plánu rozvoje vzdělávání (KAP III) připravují společně [RRA PK](/organizace/rra-pk/), [P-PINK](/organizace/p-pink/), [CCV Pardubice](/organizace/ccv-pardubice/) a [SFÉRA](/organizace/sfera/)
 
 ## Jak se zapojit
 
-- Střední škola se může zapojit do aktivit podnikavosti: workshopy, exkurze do P-PINK, setkání s podnikateli, Expedice podnikavosti s Veletrhem studentských firem, Studentský ideathon a kulaté stoly pro pedagogy. Obraťte se na P-PINK.
-- S kariérovým poradenstvím a vzděláváním pedagogů pomůže CCV Pardubice, s polytechnickým vzděláváním SFÉRA a RRA PK.
+- Střední škola se může zapojit do aktivit podnikavosti: workshopy, exkurze do P-PINK, setkání s podnikateli, Expedice podnikavosti s Veletrhem studentských firem, Studentský ideathon a kulaté stoly pro pedagogy. Obraťte se na [P-PINK](/organizace/p-pink/).
+- S kariérovým poradenstvím a vzděláváním pedagogů pomůže [CCV Pardubice](/organizace/ccv-pardubice/), s polytechnickým vzděláváním [SFÉRA](/organizace/sfera/) a [RRA PK](/organizace/rra-pk/).

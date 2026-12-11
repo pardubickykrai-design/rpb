@@ -13,6 +13,7 @@ obdobi:
   poznamka: "poslední tři měsíce slouží k uzavření projektu"
 financovani: [interreg-europe]
 rozpocet: "Interreg Europe, celkem 1 740 422 EUR, z toho P-PINK 188 410 EUR"
+rozpocet_celkem: "1,74 mil. EUR"
 nastroje: ["Vzdělávání a rozvoj dovedností", "Marketing", "Networking", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Policy learning", "Multi-helix spolupráce", "Výměna dobré praxe", "Platformy a pracovní skupiny", "Exkurze a studijní návštěvy"]
 dalsi_partneri:
   - "Provincie Limburg (Nizozemsko), vedoucí partner projektu"

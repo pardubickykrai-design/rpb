@@ -7,11 +7,12 @@ import {
   nactiOrganizace,
   nactiTemata,
   kratkyNazevTematu,
+  nastrojId,
   zkratkaOrg,
   zobrazit,
   zobrazovanyNazev,
 } from '../lib/obsah';
-import { CILOVE_SKUPINY_BARVA, CILOVE_SKUPINY_NAZEV, STAV_NAZEV, obdobiSlovy, stavProjektu } from '../lib/format';
+import { CILOVE_SKUPINY_BARVA, CILOVE_SKUPINY_NAZEV, NASTROJE_SKUPINY, STAV_NAZEV, obdobiSlovy, stavProjektu } from '../lib/format';
 import { CILOVE_SKUPINY } from '../content.config';
 
 interface Props {
@@ -70,6 +71,11 @@ const volbyOrg = pouzite(polozky.flatMap((x) => x.vsechnyOrg))
 const volbyFin = pouzite(polozky.flatMap((x) => x.fin))
   .map((id) => ({ id, nazev: fin.get(id)?.data.zkratka ?? fin.get(id)?.data.nazev ?? id }))
   .sort((a, b) => a.nazev.localeCompare(b.nazev, 'cs'));
+const pouziteNastroje = new Set(polozky.flatMap((x) => x.p.data.nastroje));
+const volbyNas = NASTROJE_SKUPINY.map((sk) => ({
+  ...sk,
+  volby: sk.nastroje.filter((n) => pouziteNastroje.has(n)).map((n) => ({ id: nastrojId(n), nazev: n })),
+})).filter((sk) => sk.volby.length > 0);
 const volbyCs = CILOVE_SKUPINY.filter((c) => polozky.some((x) => x.p.data.cilove_skupiny.includes(c)));
 
 const roky = polozky.flatMap((x) => [x.od, x.do].filter((v): v is number => v !== undefined).map((v) => Math.floor(v / 12)));
@@ -103,6 +109,7 @@ const data = (x: (typeof polozky)[number]) => ({
   'data-ved': x.vedouci.join(' '),
   'data-org': x.vsechnyOrg.join(' '),
   'data-fin': x.fin.join(' '),
+  'data-nas': x.p.data.nastroje.map(nastrojId).join(' '),
   'data-od': x.od === undefined ? '' : String(x.od),
   'data-do': x.prubezne ? 'p' : x.do === undefined ? '' : String(x.do),
   'data-stav': x.stav ?? '',
@@ -177,6 +184,17 @@ const data = (x: (typeof polozky)[number]) => ({
             <label><input type="checkbox" name="org" value={o.id} /><span>{o.nazev}</span><span class="pocet" data-pocet-pro={`org:${o.id}`}></span></label>
           ))}
         </fieldset>
+        <fieldset class="nastroje-filtr">
+          <legend>Nástroj</legend>
+          {volbyNas.map((sk) => (
+            <div class="nastroje-filtr__skupina" style={`--barva:${sk.barva}`}>
+              <p class="nastroje-filtr__nazev">{sk.nazev}</p>
+              {sk.volby.map((n) => (
+                <label><input type="checkbox" name="nas" value={n.id} /><span class="ctverecek"></span><span>{n.nazev}</span><span class="pocet" data-pocet-pro={`nas:${n.id}`}></span></label>
+              ))}
+            </div>
+          ))}
+        </fieldset>
         <fieldset>
           <legend>Zdroj financování</legend>
           {volbyFin.map((f) => (
@@ -234,16 +252,15 @@ const data = (x: (typeof polozky)[number]) => ({
       </ul>
 
       <!-- Pohled Harmonogram -->
-      <div class="harmonogram" data-pohled-obsah="harmonogram" hidden={pohled !== 'harmonogram'} data-osa-od={osaOd} data-osa-do={osaDo} data-nejdrive={nejdrive}>
+      <div class="harmonogram" data-pohled-obsah="harmonogram" hidden={pohled !== 'harmonogram'} data-osa-od={osaOd} data-osa-do={osaDo}>
         <div class="osa-lista">
           <div class="legenda" aria-hidden="true">
             <span><i class="vz vz--probiha"></i>Probíhá</span>
             <span><i class="vz vz--planovano"></i>Plánováno</span>
             <span><i class="vz vz--ukonceno"></i>Ukončeno</span>
-            <span><i class="vz vz--prubezne"></i>Průběžně</span>
+            <span><i class="vz vz--prubezne"></i>Průběžně, bez data ukončení</span>
           </div>
           <div class="osa-tlacitka">
-            <button type="button" class="male-tlacitko" data-rozsah="cele" aria-pressed="false">Celé období od {nejdrive}</button>
             <button type="button" class="male-tlacitko" data-tabulka aria-pressed="false">Zobrazit jako tabulku</button>
           </div>
         </div>
@@ -265,7 +282,7 @@ const data = (x: (typeof polozky)[number]) => ({
                     <div class="radek" {...data(x)} style={`--barva:${x.tema.data.barva}`}>
                       <div class="radek__popis">
                         <a href={`/projekty/${x.id}/`}>{x.nazev}</a>
-                        <span>{x.vedouci.map((id) => zkratkaOrg(organizace.get(id))).join(', ')}</span>
+                        {x.vedouci.length > 0 && <span class="radek__org"><span class="sr-only">Vede </span>{x.vedouci.map((id) => zkratkaOrg(organizace.get(id))).join(', ')}</span>}
                       </div>
                       <div class="radek__draha">
                         {b ? (
@@ -319,7 +336,7 @@ const data = (x: (typeof polozky)[number]) => ({
 <script>
   type Polozka = {
     id: string; tema: string; temata: string[]; cislo: number; poradi: number; typ: string; cs: string[]; ved: string[]; org: string[];
-    fin: string[]; od: number | null; do: number | null; prubezne: boolean; stav: string; nazev: string;
+    fin: string[]; nas: string[]; od: number | null; do: number | null; prubezne: boolean; stav: string; nazev: string;
   };
   const koren = document.querySelector<HTMLElement>('.katalog')!;
   const form = koren.querySelector<HTMLFormElement>('.filtry__obsah')!;
@@ -329,13 +346,13 @@ const data = (x: (typeof polozky)[number]) => ({
     const rozdel = (s?: string) => (s ? s.split(' ').filter(Boolean) : []);
     return {
       id: d.id!, tema: d.tema!, temata: rozdel(d.temata), cislo: Number(d.cislo), poradi: Number(d.poradi), typ: d.typ!, cs: rozdel(d.cs),
-      ved: rozdel(d.ved), org: rozdel(d.org), fin: rozdel(d.fin), od: d.od ? Number(d.od) : null,
+      ved: rozdel(d.ved), org: rozdel(d.org), fin: rozdel(d.fin), nas: rozdel(d.nas), od: d.od ? Number(d.od) : null,
       do: d.do === 'p' ? null : d.do ? Number(d.do) : null, prubezne: d.do === 'p', stav: d.stav ?? '', nazev: d.nazev ?? '',
     };
   });
   const dnes = Number(koren.dataset.dnes);
   const konecRoku = Math.floor(dnes / 12) * 12 + 11;
-  const VICE = ['tema', 'typ', 'stav', 'ved', 'org', 'fin'] as const;
+  const VICE = ['tema', 'typ', 'stav', 'ved', 'org', 'fin', 'nas'] as const;
   type Stav = { cil: string; od: string; do: string; letos: boolean; pohled: string; razeni: string } & Record<(typeof VICE)[number], string[]>;
 
   function cti(): Stav {
@@ -356,6 +373,7 @@ const data = (x: (typeof polozky)[number]) => ({
     if (!mnozina('ved', s.ved, p.ved)) return false;
     if (!mnozina('org', s.org, p.org)) return false;
     if (!mnozina('fin', s.fin, p.fin)) return false;
+    if (!mnozina('nas', s.nas, p.nas)) return false;
     if (krome !== 'letos' && s.letos && !(p.do !== null && p.do >= dnes && p.do <= konecRoku)) return false;
     if (s.od || s.do) {
       if (p.od === null) return false;
@@ -435,7 +453,7 @@ const data = (x: (typeof polozky)[number]) => ({
         if (!vyhovuje(p, s, klic)) return false;
         if (klic === 'cil') return p.cs.includes(hodnota);
         if (klic === 'letos') return p.do !== null && p.do >= dnes && p.do <= konecRoku;
-        const pole: Record<string, string[]> = { tema: p.temata, typ: [p.typ], stav: [p.stav], ved: p.ved, org: p.org, fin: p.fin };
+        const pole: Record<string, string[]> = { tema: p.temata, typ: [p.typ], stav: [p.stav], ved: p.ved, org: p.org, fin: p.fin, nas: p.nas };
         return pole[klic]?.includes(hodnota);
       }).length;
       el.textContent = String(pocet);
@@ -536,42 +554,8 @@ const data = (x: (typeof polozky)[number]) => ({
     }),
   );
 
-  // Harmonogram: přepnutí rozsahu osy na celé období a tabulkový pohled
+  // Harmonogram: přepnutí na tabulkový pohled
   const harmonogram = koren.querySelector<HTMLElement>('.harmonogram')!;
-  const osaOdVychozi = Number(harmonogram.dataset.osaOd);
-  const osaDo = Number(harmonogram.dataset.osaDo);
-  const nejdrive = Number(harmonogram.dataset.nejdrive);
-  function nastavRozsah(od: number) {
-    const rozsah = (osaDo + 1 - od) * 12;
-    const proc = (m: number) => ((m - od * 12) / rozsah) * 100;
-    const osa = harmonogram.querySelector<HTMLElement>('.osa')!;
-    osa.style.setProperty('--roku', String(osaDo - od + 1));
-    const roky = harmonogram.querySelector('.osa__roky')!;
-    roky.innerHTML = '';
-    for (let r = od; r <= osaDo; r++) {
-      const s = document.createElement('span');
-      s.textContent = String(r);
-      if (r === Math.floor(dnes / 12)) s.className = 'ted';
-      roky.appendChild(s);
-    }
-    harmonogram.querySelectorAll<HTMLElement>('.radek').forEach((r) => {
-      const p = polozky.find((x) => x.id === r.dataset.id)!;
-      const pruh = r.querySelector<HTMLElement>('.pruh');
-      if (!pruh || p.od === null) return;
-      const zacatek = Math.max(proc(p.od), 0);
-      const konec = p.prubezne ? 100 : Math.min(proc((p.do ?? p.od) + 1), 100);
-      pruh.style.left = `${zacatek}%`;
-      pruh.style.width = `${Math.max(konec - zacatek, 0)}%`;
-      pruh.classList.toggle('pruh--zleva', proc(p.od) < 0);
-    });
-    harmonogram.querySelector<HTMLElement>('.dnes')?.style.setProperty('--dnes-cislo', String(proc(dnes) / 100));
-  }
-  const tlacitkoRozsah = harmonogram.querySelector<HTMLButtonElement>('[data-rozsah]')!;
-  tlacitkoRozsah.addEventListener('click', () => {
-    const cele = tlacitkoRozsah.getAttribute('aria-pressed') !== 'true';
-    tlacitkoRozsah.setAttribute('aria-pressed', String(cele));
-    nastavRozsah(cele ? nejdrive : osaOdVychozi);
-  });
   const tlacitkoTabulka = harmonogram.querySelector<HTMLButtonElement>('[data-tabulka]')!;
   tlacitkoTabulka.addEventListener('click', () => {
     const tabulka = tlacitkoTabulka.getAttribute('aria-pressed') !== 'true';
@@ -648,6 +632,9 @@ const data = (x: (typeof polozky)[number]) => ({
   fieldset label.nula .ctverecek { opacity: .4; }
   fieldset input[type='checkbox'] { width: 18px; height: 18px; margin: 0; accent-color: var(--nocni-modra); flex: none; }
   .ctverecek { width: 10px; height: 10px; border-radius: 2px; background: var(--barva); flex: none; }
+  .nastroje-filtr__skupina { display: flex; flex-direction: column; gap: 2px; }
+  .nastroje-filtr__skupina + .nastroje-filtr__skupina { margin-top: 8px; }
+  .nastroje-filtr__nazev { margin: 4px 0 2px; font: 700 11px/1.3 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: var(--barva); }
   .obdobi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .obdobi__pole { display: flex; flex-direction: column; align-items: stretch !important; gap: 4px; font-size: 13px; color: var(--text-2); }
   select { min-height: 40px; padding: 6px 10px; border: 1.5px solid var(--ramecek); border-radius: 8px; background: var(--bila); color: var(--nocni-modra); font: 500 14px var(--font-text); }
@@ -700,7 +687,7 @@ const data = (x: (typeof polozky)[number]) => ({
   .vz { display: inline-block; width: 24px; height: 10px; border-radius: 999px; background: var(--modra); }
   .vz--planovano { background: transparent; border: 1.5px dashed var(--modra); }
   .vz--ukonceno { background: transparent; border: 1.5px solid var(--modra); }
-  .vz--prubezne { background: linear-gradient(90deg, var(--modra), transparent); }
+  .vz--prubezne { width: 30px; border-radius: 999px 0 0 999px; clip-path: polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%); }
   .osa-tlacitka { display: flex; flex-wrap: wrap; gap: 8px; }
   .male-tlacitko { min-height: 36px; padding: 6px 14px; border: 1.5px solid var(--ramecek); border-radius: 999px; background: var(--bila); color: var(--nocni-modra); font: 600 13px var(--font-text); cursor: pointer; }
   .male-tlacitko[aria-pressed='true'] { background: var(--nocni-modra); color: var(--bila); border-color: var(--nocni-modra); }
@@ -733,7 +720,8 @@ const data = (x: (typeof polozky)[number]) => ({
   .radek__popis { display: flex; flex-direction: column; padding-left: 32px; font-size: 14px; line-height: 1.25; }
   .radek__popis a { font-weight: 600; }
   .radek__popis a:hover { color: var(--cervena); text-decoration: underline; }
-  .radek__popis span { font-size: 12px; color: var(--text-2); }
+  .radek__popis { gap: 3px; }
+  .radek__org { align-self: flex-start; padding: 1px 7px; border-radius: 4px; background: var(--papir); font: 700 10.5px/1.5 var(--font-text); letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); }
   .radek__draha { position: relative; height: 26px; }
   .radek__bez { position: absolute; inset: 0; display: flex; align-items: center; padding-left: 6px; font-size: 12px; font-style: italic; color: var(--text-2); }
   .pruh {
@@ -754,7 +742,7 @@ const data = (x: (typeof polozky)[number]) => ({
   .pruh span { overflow: hidden; text-overflow: ellipsis; }
   .pruh--ukonceno { background: var(--bila); border: 1.5px solid var(--barva); color: var(--nocni-modra); }
   .pruh--planovano { background: var(--bila); border: 1.5px dashed var(--barva); color: var(--nocni-modra); }
-  .pruh--prubezne { background: linear-gradient(90deg, var(--barva) 55%, color-mix(in srgb, var(--barva) 10%, white)); border-radius: 999px 0 0 999px; }
+  .pruh--prubezne { padding-right: 18px; border-radius: 999px 0 0 999px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
   .pruh--zleva { border-top-left-radius: 0; border-bottom-left-radius: 0; }
   .radek--zvyrazneny { background: color-mix(in srgb, var(--barva) 12%, transparent); border-radius: 6px; outline: 2px solid var(--barva); }
   .dnes {

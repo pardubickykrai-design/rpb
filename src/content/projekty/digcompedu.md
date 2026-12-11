@@ -12,6 +12,7 @@ obdobi:
   konec: "2025-12"
 financovani: [npo]
 rozpocet: "Národní plán obnovy (NextGenerationEU), finanční objem aktivit 1 619 000 Kč"
+rozpocet_celkem: "1,6 mil. Kč"
 nastroje: ["Poradenství a konzultace", "Vzdělávání a rozvoj dovedností", "Výměna dobré praxe"]
 cisla: [{ hodnota: "89", popis: "vzdělávacích akcí" }, { hodnota: "93", popis: "zapojených škol" }, { hodnota: "758", popis: "proškolených pedagogů" }]
 odkazy:

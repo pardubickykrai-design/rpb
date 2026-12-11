@@ -102,6 +102,8 @@ const projekty = defineCollection({
     stav: z.enum(['planovano', 'probiha', 'ukonceno']).optional(),
     financovani: z.array(reference('financovani')).default([]),
     rozpocet: z.string().optional(),
+    // Jedno souhrnné číslo do bočního panelu, např. "111,8 mil. Kč". Podrobný rozpis je v poli rozpocet.
+    rozpocet_celkem: z.string().optional(),
     nastroje: z.array(z.string()).default([]),
     // Nejvýš čtyři výrazná čísla (dlaždice nahoře v detailu), např. { hodnota: "24", popis: "zapojených škol" }.
     cisla: z.array(z.object({ hodnota: z.string(), popis: z.string() })).max(4).default([]),

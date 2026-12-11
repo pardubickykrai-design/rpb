@@ -13,6 +13,7 @@ obdobi:
   poznamka: "aktuální etapa od ledna 2026 do prosince 2027"
 financovani: [op-tp, pardubicky-kraj]
 rozpocet: "Etapa 2026 a 2027 celkem 2 895 875 Kč: OP TP 2 751 081 Kč, Pardubický kraj 144 794 Kč. Předchozí etapa 2024 a 2025 celkem 5 465 106 Kč."
+rozpocet_celkem: "2,9 mil. Kč"
 nastroje: ["Networking", "Platformy a pracovní skupiny", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Územní intervence", "Policy learning", "Multi-helix spolupráce"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-11-27"

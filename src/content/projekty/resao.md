@@ -13,6 +13,7 @@ obdobi:
   poznamka: "dlouhodobá krajská strategie, od roku 2025 ji financuje Pardubický kraj"
 financovani: [pardubicky-kraj, sfzp, norske-fondy]
 rozpocet: "Pardubický kraj od roku 2025 přispívá 2 000 000 Kč ročně. Předtím projekt Aplikace adaptačních opatření v Pardubickém kraji za celkem 25 801 862 Kč: Norské fondy 19 738 424 Kč, SFŽP 3 483 251 Kč, Pardubický kraj 2 580 187 Kč"
+rozpocet_celkem: "2 mil. Kč ročně"
 nastroje: ["Poradenství a konzultace", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Územní intervence", "Multi-helix spolupráce"]
 k_overeni:
   - "Formulář IEVA (7. 12. 2026): ReSAO je strategie, ne časově omezený projekt. Zvážit, zda ho na webu nevést jako oblast. Interní a externí spolupráce: není (RRA PK a ENVICONS odebrány)."

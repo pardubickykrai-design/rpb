@@ -14,6 +14,7 @@ obdobi:
   poznamka: "vlastní krajský dotační program od roku 2015"
 financovani: [pardubicky-kraj]
 rozpocet: "Krajský dotační program s roční alokací 1,3 milionu Kč (2025 i 2026), doplněný o národní a evropské zdroje"
+rozpocet_celkem: "1,3 mil. Kč ročně"
 nastroje: ["Dotační politika a finanční výpomoc", "Poradenství a konzultace", "Networking", "Akce a události", "Platformy a pracovní skupiny", "Soutěže", "Monitoring a analýzy", "Výměna dobré praxe", "Portály, databáze a katalogy"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-11-27"
@@ -39,6 +40,6 @@ poradi: 20
 
 ## Aktivity
 
-- Spoint Business Coffee
-- Mapa sociálních podniků
-- Soutěž Parádní sociální nápad
+- Setkávání podnikatelů na Spoint Business Coffee
+- Mapa sociálních podniků v kraji
+- Soutěž Parádní sociální nápad, do které se v roce 2026 přihlásilo 19 studentských projektů

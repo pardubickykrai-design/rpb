@@ -14,6 +14,7 @@ obdobi:
   poznamka: "podpora služeb do prosince 2025; navazují projekty II (2026 až 2027) a III (2026 až 2028)"
 financovani: [opz-plus, pardubicky-kraj]
 rozpocet: "Celkem 240 470 118 Kč: ESF+ 184 524 745 Kč, státní rozpočet 31 898 361 Kč, Pardubický kraj 24 047 011 Kč"
+rozpocet_celkem: "240,5 mil. Kč"
 nastroje: ["Dotační politika a finanční výpomoc", "Vzdělávání a rozvoj dovedností", "Strategické dokumenty a akční plány", "Monitoring a analýzy", "Policy learning", "Výměna dobré praxe"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 k_overeni:

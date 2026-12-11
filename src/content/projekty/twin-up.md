@@ -18,6 +18,7 @@ obdobi:
   konec: "2027-12"
 financovani: [interreg-central-europe]
 rozpocet: "Interreg Central Europe, celkem 799 127 EUR, z toho Pardubický kraj 152 558 EUR. 80 % hradí Evropský fond pro regionální rozvoj."
+rozpocet_celkem: "799 tis. EUR"
 nastroje: ["Poradenství a konzultace", "Strategické dokumenty a akční plány", "Policy learning", "Výměna dobré praxe", "Vzdělávání a rozvoj dovedností", "Monitoring a analýzy", "Multi-helix spolupráce", "Platformy a pracovní skupiny", "Exkurze a studijní návštěvy"]
 overeno: { popis: overeno, harmonogram: overeno, financovani: overeno, vysledky: overeno }
 aktualizovano: "2026-12-08"

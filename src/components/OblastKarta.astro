@@ -1,6 +1,6 @@
 ---
 // Karta další řešené oblasti na stránce tématu (identita v3).
-import { nactiOrganizace, sekce, zkratkaOrg, zobrazit, type Projekt, type Tema } from '../lib/obsah';
+import { nactiOrganizace, rozdelNazev, sekce, textBezOdkazu, zkratkaOrg, zobrazit, type Projekt, type Tema } from '../lib/obsah';
 import { CILOVE_SKUPINY_BARVA, CILOVE_SKUPINY_NAZEV, datumSlovy } from '../lib/format';
 
 interface Props {
@@ -19,17 +19,19 @@ const orgText = d.organizace
 const body = zobrazit(d.overeno.popis)
   ? (sekce(projekt, 'Aktivity').length ? sekce(projekt, 'Aktivity') : sekce(projekt, 'S čím vám pomůže')).slice(0, 4)
   : [];
+const bodyText = body.map(textBezOdkazu);
+const titulek = rozdelNazev(d.nazev);
 const cislo = zobrazit(d.overeno.vysledky) ? d.cisla[0] : undefined;
 ---
 <article class="ok" data-cs={d.cilove_skupiny.join(' ')} style={`--barva:${tema.data.barva}`}>
   <div class="ok__hlava">
-    <h3><a href={`/projekty/${projekt.id}/`}>{d.nazev}</a></h3>
+    <h3><a href={`/projekty/${projekt.id}/`}>{titulek.hlavni}{titulek.podnazev && <span class="ok__podnazev">{titulek.podnazev}</span>}</a></h3>
     {od && <span class="ok__od">{od}</span>}
   </div>
   <p class="ok__perex">{d.perex}</p>
   {(body.length > 0 || cislo) && (
     <div class="ok__obsah">
-      {body.length > 0 && <ul class="ok__body">{body.map((b) => <li>{b}</li>)}</ul>}
+      {body.length > 0 && <ul class="ok__body">{bodyText.map((b) => <li>{b}</li>)}</ul>}
       {cislo && <p class="ok__cislo"><strong>{cislo.hodnota}</strong> {cislo.popis}</p>}
     </div>
   )}
@@ -58,6 +60,7 @@ const cislo = zobrazit(d.overeno.vysledky) ? d.cisla[0] : undefined;
   .ok__hlava { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   h3 { font-size: 24px; font-stretch: 110%; letter-spacing: -0.015em; line-height: 1.05; }
   h3 a:hover { color: var(--cervena); }
+  .ok__podnazev { display: block; margin-top: 4px; font-size: 17px; line-height: 1.2; letter-spacing: 0; }
   .ok__od { flex: none; font-size: 13px; color: var(--text-2); }
   .ok__perex { color: var(--text-perex); line-height: 1.55; font-size: 16px; }
   .ok__obsah { display: flex; flex-direction: column; gap: 12px; }

@@ -1,64 +1,66 @@
 ---
 import Znak from './Znak.astro';
 
-// Zapojené organizace v patičce podle identity (MASTER 8.4), interní odkazy na jejich stránky
+// Patička ve čtyřech sloupcích: o webu, navigace, zapojené organizace a užitečné odkazy (MASTER 8.4).
+const odkazy = [
+  { nazev: 'Témata', href: '/temata/' },
+  { nazev: 'Projekty', href: '/projekty/' },
+  { nazev: 'Časová osa', href: '/casova-osa/' },
+  { nazev: 'Cílové skupiny', href: '/cilove-skupiny/' },
+  { nazev: 'Instituce', href: '/organizace/' },
+  { nazev: 'Mapa vazeb', href: '/mapa-vazeb/' },
+];
+const oWebu = [
+  { nazev: 'O iniciativě', href: '/o-iniciative/' },
+  { nazev: 'Zdroje', href: '/zdroje/' },
+  { nazev: 'Kontakty', href: '/kontakty/' },
+  { nazev: 'Prohlášení o přístupnosti', href: '/pristupnost/' },
+];
+// Zapojené organizace, interní odkazy na jejich stránky
 const organizace = [
-  { nazev: 'RRA PK', href: '/organizace/rra-pk/' },
-  { nazev: 'P-PINK', href: '/organizace/p-pink/' },
-  { nazev: 'CCV', href: '/organizace/ccv-pardubice/' },
-  { nazev: 'TPZ PK', href: '/organizace/tpz-pk/' },
-  { nazev: 'DSVČ', href: '/organizace/dsvc/' },
+  { nazev: 'Regionální rozvojová agentura (RRA PK)', href: '/organizace/rra-pk/' },
+  { nazev: 'Pardubický podnikatelský inkubátor (P-PINK)', href: '/organizace/p-pink/' },
+  { nazev: 'Centrum celoživotního vzdělávání (CCV)', href: '/organizace/ccv-pardubice/' },
+  { nazev: 'Teritoriální pakt zaměstnanosti (TPZ PK)', href: '/organizace/tpz-pk/' },
+  { nazev: 'Destinační společnost Východní Čechy (DSVČ)', href: '/organizace/dsvc/' },
 ];
 // Externí odkazy schválené krajem (3. 12. 2026)
 const uzitecne = [
   { nazev: 'Pardubický kraj', href: 'https://www.pardubickykraj.cz/' },
   { nazev: 'RRA PK', href: 'https://rrapk.cz/' },
-  { nazev: 'Datový portál PK', href: 'https://data.pardubickykraj.cz/' },
-  { nazev: 'Školský portál PK', href: 'https://www.klickevzdelani.cz/' },
-];
-const odkazy = [
-  { nazev: 'Témata', href: '/temata/' },
-  { nazev: 'Projekty', href: '/projekty/' },
-  { nazev: 'Časová osa', href: '/casova-osa/' },
-  { nazev: 'Instituce', href: '/organizace/' },
-  { nazev: 'Mapa vazeb', href: '/mapa-vazeb/' },
-  { nazev: 'O iniciativě', href: '/o-iniciative/' },
-  { nazev: 'Zdroje', href: '/zdroje/' },
-  { nazev: 'Kontakty', href: '/kontakty/' },
-  { nazev: 'Prohlášení o přístupnosti', href: '/pristupnost/' },
+  { nazev: 'Datový portál Pardubického kraje', href: 'https://data.pardubickykraj.cz/' },
+  { nazev: 'Školský portál Pardubického kraje', href: 'https://www.klickevzdelani.cz/' },
 ];
 ---
 <footer class="paticka">
   <div class="obal paticka__mrizka">
     <div class="paticka__znacka">
       <a href="/" class="paticka__logo">
-        <Znak varianta="bila-cervena" velikost={28} />
-        <span><strong>Region příležitostí a budoucnosti</strong> · iniciativa Pardubického kraje</span>
+        <Znak varianta="bila-cervena" velikost={32} />
+        <strong>Region příležitostí a budoucnosti</strong>
       </a>
-      <p class="paticka__pozn">
-        Vybrané neinvestiční projekty a aktivity Pardubického kraje a jeho partnerů: pro koho jsou, co přinášejí
-        a kdo za nimi stojí.
+      <p>
+        Iniciativa Pardubického kraje. Přehled neinvestičních projektů a aktivit kraje a jeho partnerů: pro koho jsou,
+        co přinášejí a kdo za nimi stojí.
       </p>
     </div>
-    <div class="paticka__navigace">
-      <nav aria-label="Odkazy v patičce">
-        <ul>
-          {odkazy.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}
-        </ul>
-      </nav>
-      <nav aria-label="Užitečné odkazy" class="paticka__org paticka__uzitecne">
-        <span>Užitečné odkazy</span>
-        <ul>
-          {uzitecne.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}
-        </ul>
-      </nav>
-      <nav aria-label="Zapojené organizace" class="paticka__org">
-        <span>Zapojené organizace</span>
-        <ul>
-          {organizace.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}
-        </ul>
-      </nav>
-    </div>
+    <nav aria-labelledby="pata-web" class="paticka__sloupec">
+      <h2 id="pata-web">Na webu</h2>
+      <ul>{odkazy.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}</ul>
+      <ul class="paticka__mensi">{oWebu.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}</ul>
+    </nav>
+    <nav aria-labelledby="pata-org" class="paticka__sloupec">
+      <h2 id="pata-org">Zapojené organizace</h2>
+      <ul>{organizace.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}</ul>
+    </nav>
+    <nav aria-labelledby="pata-odkazy" class="paticka__sloupec">
+      <h2 id="pata-odkazy">Užitečné odkazy</h2>
+      <ul>{uzitecne.map((o) => <li><a href={o.href}>{o.nazev} <span aria-hidden="true">↗</span></a></li>)}</ul>
+    </nav>
+  </div>
+  <div class="obal paticka__spodek">
+    <p>© {new Date().getFullYear()} Pardubický kraj</p>
+    <p>Údaje pocházejí od organizací zapojených do iniciativy a průběžně se aktualizují.</p>
   </div>
 </footer>
 
@@ -66,44 +68,38 @@ const odkazy = [
   .paticka {
     background: var(--nocni-modra);
     color: var(--paticka-text);
-    padding-block: 40px;
+    padding-block: 48px 28px;
     font-size: 14px;
   }
   .paticka__mrizka {
-    display: flex;
-    justify-content: space-between;
-    gap: 40px;
-    flex-wrap: wrap;
-  }
-  .paticka__znacka {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-width: 560px;
-  }
-  .paticka__logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .paticka__logo strong { color: var(--bila); font-weight: 600; }
-  .paticka__pozn { line-height: 1.55; }
-  .paticka ul {
     display: grid;
-    grid-template-columns: repeat(2, auto);
-    gap: 4px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+    gap: 32px 48px;
   }
-  .paticka__navigace { display: flex; flex-wrap: wrap; gap: 32px 48px; }
-  .paticka__org { display: flex; flex-direction: column; gap: 8px; }
-  .paticka__org span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .paticka__org ul { grid-template-columns: repeat(3, auto); }
-  .paticka__uzitecne ul { grid-template-columns: repeat(2, auto); }
-  .paticka nav a {
-    display: inline-block;
-    padding: 6px 0;
+  .paticka__znacka { display: flex; flex-direction: column; gap: 16px; }
+  .paticka__logo { display: flex; align-items: center; gap: 12px; }
+  .paticka__logo strong { color: var(--bila); font: 700 17px/1.2 var(--font-titulky); font-stretch: 110%; }
+  .paticka__znacka p { max-width: 42ch; line-height: 1.6; }
+  .paticka__sloupec { display: flex; flex-direction: column; gap: 10px; }
+  .paticka h2 { color: var(--bila); font: 700 12px/1.3 var(--font-text); letter-spacing: .08em; text-transform: uppercase; }
+  .paticka ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .paticka__mensi { margin-top: 10px !important; padding-top: 10px !important; border-top: 1px solid rgba(255, 255, 255, .15); }
+  .paticka a { display: inline-block; padding: 4px 0; line-height: 1.4; }
+  .paticka a:hover { color: var(--bila); text-decoration: underline; }
+  .paticka__spodek {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    font-size: 13px;
   }
-  .paticka nav a:hover { color: var(--bila); text-decoration: underline; }
+  @media (max-width: 1000px) {
+    .paticka__mrizka { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .paticka__mrizka { grid-template-columns: 1fr; }
+  }
 </style>

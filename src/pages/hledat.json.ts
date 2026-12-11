@@ -49,7 +49,7 @@ export async function GET() {
       .map((o) => organizace.find((x) => x.id === o.id.id))
       .map((o) => `${o?.data.nazev ?? ''} ${o?.data.zkratka ?? ''}`)
       .join(' ');
-  const bezMarkdownu = (t?: string) => (t ?? '').replace(/^#+\s.*$/gm, '').replace(/^\s*-\s+/gm, '').replace(/\s+/g, ' ').trim();
+  const bezMarkdownu = (t?: string) => (t ?? '').replace(/^#+\s.*$/gm, '').replace(/^\s*-\s+/gm, '').replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\s+/g, ' ').trim();
 
   const zaznamy = [
     ...projekty.map((p) => {
