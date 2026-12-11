@@ -34,13 +34,15 @@ const skupinaNazev = {
   <div class="obal stranka">
     <Drobecky polozky={[{ nazev: 'Instituce', href: '/organizace/' }, { nazev: o.data.zkratka ?? o.data.nazev }]} />
     <header class:list={['hlava', { 'hlava--logo': logoOrganizace(o.id) }]}>
+      <div class="hlava__text">
+        <p class="stitek">{skupinaNazev}</p>
+        <h1>{o.data.nazev}</h1>
+        {o.data.zkratka && o.data.zkratka !== o.data.nazev && <p class="hlava__zkratka">Zkratka: {o.data.zkratka}</p>}
+        {o.data.web && (
+          <a class="hlava__web" href={o.data.web}>Web organizace: {o.data.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>
+        )}
+      </div>
       {logoOrganizace(o.id) && <img class:list={['hlava__logo', { 'hlava__logo--tmave': logoOrganizace(o.id)!.tmave }]} src={logoOrganizace(o.id)!.url} alt={`Logo: ${o.data.nazev}`} />}
-      <p class="stitek">{skupinaNazev}</p>
-      <h1>{o.data.nazev}</h1>
-      {o.data.zkratka && o.data.zkratka !== o.data.nazev && <p class="hlava__zkratka">Zkratka: {o.data.zkratka}</p>}
-      {o.data.web && (
-        <a class="hlava__web" href={o.data.web}>Web organizace: {o.data.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>
-      )}
     </header>
 
     <div class="mrizka">
@@ -96,8 +98,14 @@ const skupinaNazev = {
 
 <style>
   .stranka { display: flex; flex-direction: column; gap: 32px; padding-block: 32px 72px; }
-  .hlava { display: flex; flex-direction: column; gap: 14px; }
-  .hlava__logo { align-self: flex-start; width: auto; max-width: 240px; height: 72px; object-fit: contain; padding: 12px 16px; border-radius: 6px; background: var(--bila); box-sizing: content-box; }
+  .hlava { display: flex; flex-direction: column; gap: 20px; }
+  .hlava__text { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  @media (max-width: 759px) { .hlava__logo { height: 48px; padding: 10px 14px; } }
+  @media (min-width: 760px) {
+    .hlava--logo { flex-direction: row; justify-content: space-between; align-items: center; gap: 40px; }
+    .hlava--logo .hlava__logo { flex: none; order: 0; align-self: center; }
+  }
+  .hlava__logo { align-self: flex-start; order: -1; width: auto; max-width: 240px; height: 72px; object-fit: contain; padding: 12px 16px; border-radius: 6px; background: var(--bila); box-sizing: content-box; }
   .hlava__logo--tmave { background: var(--nocni-modra); }
   h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1; max-width: 22ch; }
   .hlava__zkratka { color: var(--text-2); }
