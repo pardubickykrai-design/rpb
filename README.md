@@ -15,3 +15,9 @@ npm run build    # sestavení webu do složky dist/
 ## Nasazení
 
 Každá změna ve větvi `main` se na Vercelu automaticky sestaví a zveřejní. Změny v jiných větvích dostanou náhledovou adresu ke kontrole.
+
+## Dokumentace
+
+- `docs/NAVOD-PRO-KRAJ.md`: jak upravovat obsah, přidat projekt nebo logo a zveřejnit novou verzi.
+- `docs/ZMENY-A-DOPLNENI.md` (a `.docx`): změny oproti zadání, co zbývá doplnit, výsledky testů.
+- `docs/BEZPECNOST.md`: bezpečnost a hosting pro IT kraje.
