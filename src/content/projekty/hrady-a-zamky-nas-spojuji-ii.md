@@ -2,7 +2,7 @@
 nazev: "Hrady a zámky nás spojují II"
 tema: "cestovni-ruch"
 typ: "projekt"
-perex: "Druhá etapa projektu propojuje 35 památek z východních Čech a 23 hradů a zámků Dolního Slezska do společné turistické nabídky Evropské stezky hradů a zámků."
+perex: "Projekt propojil hrady a zámky česko-polského pohraničí, z toho 18 z Pardubického kraje, do společné turistické nabídky Evropské stezky hradů a zámků."
 cil: "Využít kulturní a historický potenciál česko-polského pohraničí, propojit ho do turistického produktu Evropská stezka hradů a zámků Česko–Polsko a přilákat návštěvníky i do méně známých míst."
 cilove_skupiny: [obce, obcane]
 organizace:
@@ -11,12 +11,11 @@ obdobi:
   zacatek: "2024-04"
   konec: "2026-03"
 financovani: [interreg-va-cz-pl]
-rozpocet: "Interreg V-A Česká republika – Polsko, DSVČ 116 244 EUR, celkový rozpočet konsorcia 746 535 EUR"
+rozpocet: "Interreg V-A Česká republika – Polsko, rozpočet DSVČ 139 235 EUR, celkový rozpočet konsorcia 746 535 EUR"
 rozpocet_celkem: "747 tis. EUR"
 nastroje: ["Marketing", "Akce a události", "Monitoring a analýzy", "Portály, databáze a katalogy", "Výměna dobré praxe", "Platformy a pracovní skupiny"]
 k_overeni:
   - "Publikace uvádí u cílových skupin i \"Zahraničí\", které není v číselníku sedmi skupin."
-  - "Publikace uvádí 35 památek z východních Čech, plán činnosti DSVČ 2026 18 zapojených hradů a zámků za Pardubický kraj. Na webu je 18 za kraj, perex ponechán podle publikace."
 odkazy:
   - { nazev: "Evropská stezka hradů a zámků", url: "https://www.stezkahraduazamku.eu/" }
   - { nazev: "Stezka hradů a zámků pro polské a další návštěvníky", url: "https://castlesandpalaces.eu/cs/o-nas" }
@@ -26,8 +25,8 @@ dalsi_partneri:
   - "Královéhradecká krajská centrála cestovního ruchu"
   - "Centrála cestovního ruchu Olomouckého kraje"
   - "Opolska Regionalna Organizacja Turystyczna (Polsko)"
-cisla: [{ hodnota: "18", popis: "hradů a zámků z Pardubického kraje" }, { hodnota: "4", popis: "studijní cesty v roce 2025" }, { hodnota: "3", popis: "roadshow v Praze, Varšavě a Bratislavě" }]
-aktualizovano: "2026-12-08"
+cisla: [{ hodnota: "18", popis: "hradů a zámků z Pardubického kraje" }, { hodnota: "9,7 mil.", popis: "zobrazení placené online kampaně u všech partnerů" }, { hodnota: "4 659", popis: "sledujících na Facebooku Evropské stezky hradů a zámků" }, { hodnota: "3", popis: "roadshow pro novináře v Praze, Varšavě a Bratislavě" }]
+aktualizovano: "2026-12-11"
 poradi: 10
 ---
 
@@ -38,11 +37,12 @@ poradi: 10
 
 ## Co už se povedlo
 
-- Katalog inspirativních výletů, samolepky s QR kódem a roll-up produktu
-- Čtyři studijní cesty v roce 2025: Pardubický kraj, Dolnoslezské vojvodství, Královéhradecký a Olomoucký kraj
-- Fotosoutěž na webu Evropské stezky hradů a zámků (duben až září 2025)
-- V roce 2026 roadshow v Praze, Varšavě a Bratislavě a studijní cesta do Opolského vojvodství
-- Redesign webů pro větší přehlednost pro návštěvníky
+- Projekt představili turistickým informačním centrům u všech partnerů, katalog inspirativních výletů se rozdával v infocentrech a na prezentačních akcích
+- Studijní cesty (study tour) u všech partnerů projektu
+- Placená online kampaň: celkem 9 688 269 zobrazení u všech partnerů
+- Facebookový profil Evropské stezky hradů a zámků má 4 659 sledujících, instagramový 957
+- Překlady průvodcovských textů pro zapojené památky a fotosoutěž na webu stezky
+- Roadshow pro novináře v Praze, Bratislavě a Varšavě
 
 ## Aktivity
 
@@ -50,3 +50,8 @@ poradi: 10
 - Studijní cesty po zapojených regionech spojené se setkáním turistických informačních center
 - Prezentační akce a roadshow pro cestovní kanceláře a média
 - Videospoty a překlady průvodcovských textů pro zapojené památky
+
+## Pokračování
+
+- Projekt skončil 31. března 2026, spolupráce partnerů ale pokračuje
+- Partneři společně připravují publikační plán pro sociální sítě a doplňují na web stezky akce a novinky ze zapojených hradů a zámků

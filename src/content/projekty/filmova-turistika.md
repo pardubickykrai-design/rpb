@@ -3,7 +3,7 @@ nazev: "Filmová turistika"
 tema: "cestovni-ruch"
 typ: "oblast"
 perex: "East Bohemia Film Office pomáhá filmovým štábům najít v kraji vhodné lokace, vyjednat natáčení a zajistit zázemí."
-cil: "Zvýšit atraktivitu kraje jako filmové lokace, podpořit vznik audiovizuálních děl v regionu a propagovat turistické cíle prostřednictvím filmů a seriálů."
+cil: "Zvýšit atraktivitu kraje jako filmové lokace, poskytovat servis filmovým produkcím, podpořit vznik audiovizuálních děl v regionu a propagovat turistické cíle prostřednictvím filmů a seriálů."
 cilove_skupiny: [velke-podniky, verejny-sektor]
 organizace:
   - { id: dsvc, role: vedouci }
@@ -13,10 +13,10 @@ obdobi:
 financovani: [pardubicky-kraj]
 rozpocet: "Pardubický kraj a DSVČ"
 nastroje: ["Poradenství a konzultace", "Marketing", "Networking", "Monitoring a analýzy"]
-cisla: [{ hodnota: "15+", popis: "poptávek produkcí v roce 2025" }, { hodnota: "6", popis: "natáčení s osobní účastí EBFO" }, { hodnota: "10", popis: "filmových profesionálů na location tour" }]
+cisla: [{ hodnota: "15+", popis: "poptávek produkcí v roce 2025" }, { hodnota: "13", popis: "nových poptávek v roce 2026" }, { hodnota: "5", popis: "filmových předpremiér v roce 2026" }, { hodnota: "15", popis: "nových lokací v databázi po location tour" }]
 odkazy:
   - { nazev: "East Bohemia Film Office", url: "https://eastbohemiafilmoffice.cz/cs" }
-aktualizovano: "2026-12-08"
+aktualizovano: "2026-12-11"
 poradi: 50
 ---
 
@@ -30,14 +30,16 @@ poradi: 50
 
 ## Co už se povedlo
 
-- V roce 2025 přes 15 poptávek od tuzemských i zahraničních produkcí, včetně dvou velkých zahraničních
-- Dvoudenní location tour (říjen 2025) pro deset filmových profesionálů, například na Mladějovskou úzkorozchodnou dráhu, do Jevíčka, Brněnce nebo Litomyšle
-- Natáčení v kraji v roce 2025, například Pět švestek, Dřevorubec, Princezna stokrát jinak nebo Wifina pro Českou televizi
-- Předpremiéra dokumentu Hrabě d'Artagnan: Zapomenuté duely (2025) a filmu Dřevorubec v Pardubicích (2026)
-- V roce 2024 přes 12 poptávek na vyhledání lokací
+- V roce 2025 přes 15 poptávek od tuzemských i zahraničních produkcí, v roce 2026 dalších 13
+- Nejčastěji se hledají průmyslové areály, historické objekty, přírodní lokace, nemocnice a místa pro žánrové projekty
+- Location tour pro filmové profesionály (říjen 2025) přidala do databáze 15 nových lokací
+- Pět slavnostních předpremiér v Pardubicích v roce 2026: Princezna stokrát jinak, Ovce žerou první, Pět švestek, 6 gramů a Dřevorubec
+- Nová spolupráce s Litomyšl festem a první setkání regionálních filmových kanceláří s Czech Film Commission
+- Cyklus Zaostřeno na lokaci na Facebooku, rozhlasový seriál Českého rozhlasu Pardubice o natáčení v kraji a prezentace na KVIFF, Finále Plzeň a Kamera OKO
 
 ## Aktivity
 
-- Katalog filmových lokací v kraji
+- Katalog filmových lokací v kraji, který se průběžně doplňuje
 - Location tour pro filmové profesionály
-- Účast na filmových festivalech a setkáních s producenty ve spolupráci s Czech Film Commission
+- Slavnostní předpremiéry filmů natočených v kraji
+- Spolupráce s Czech Film Commission, Asociací producentů v audiovizi a dalšími regionálními filmovými kancelářemi

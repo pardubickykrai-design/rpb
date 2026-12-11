@@ -15,10 +15,10 @@ rozpocet: "Pardubický kraj a DSVČ"
 nastroje: ["Poradenství a konzultace", "Marketing", "Networking", "Monitoring a analýzy", "Portály, databáze a katalogy", "Akce a události"]
 k_overeni:
   - "Publikace uvádí u cílových skupin i \"Odborná veřejnost\" a \"Zahraničí\", které nejsou v číselníku."
-cisla: [{ hodnota: "200", popis: "účastníků konference Enjoy the Event 2025" }, { hodnota: "16", popis: "řečníků" }, { hodnota: "23", popis: "vystavovatelů" }, { hodnota: "50+", popis: "zástupců eventových agentur na workshopu v Praze" }]
+cisla: [{ hodnota: "18", popis: "vyřízených poptávek v roce 2025" }, { hodnota: "3.", popis: "ročník konference Enjoy the Event (2026)" }, { hodnota: "200", popis: "účastníků konference v roce 2025" }, { hodnota: "3", popis: "setkání partnerů v roce 2026" }]
 odkazy:
   - { nazev: "East Bohemia Convention Bureau", url: "https://kongresypardubickykraj.cz/cs" }
-aktualizovano: "2026-12-08"
+aktualizovano: "2026-12-11"
 poradi: 40
 ---
 
@@ -30,11 +30,12 @@ poradi: 40
 
 ## Co už se povedlo
 
-- 2. ročník konference Enjoy the Event (19. března 2025, Litomyšl) s rekordními 200 účastníky, 16 řečníky a 23 vystavovateli
-- Prezentace nabídky kraje více než 50 zástupcům eventových agentur na workshopu Czech Convention Bureau (únor 2025)
-- Networkingový workshop v Praze propojil regionální partnery s korporátními firmami a eventovými agenturami (říjen 2025)
-- Vzdělávací workshop pro partnery o tom, jak komunikovat svou jedinečnou nabídku (listopad 2025)
-- Vyřizování poptávek a informování zadavatelů akcí o možnostech v regionu
+- 3. ročník konference Enjoy the Event (18. března 2026, Zámecké návrší Litomyšl) pro zadavatele a dodavatele akcí z celé ČR, 4. ročník se připravuje na 17. března 2027
+- Nové letní networkingové setkání partnerů a firem při Smetanově Litomyšli (2. července 2026)
+- Podzimní setkání partnerů na Dostihovém závodišti Pardubice (5. září 2026)
+- Oslovování nově vznikajících hotelů a konferenčních prostor v Pardubicích ještě před jejich otevřením
+- Nové tematické přehledy na webu kongresypardubickykraj.cz, například industriální a historická místa nebo akce pod širým nebem
+- V roce 2025 vyřídilo East Bohemia Convention Bureau 18 poptávek, konferenci Enjoy the Event navštívilo rekordních 200 účastníků
 
 ## Aktivity
 

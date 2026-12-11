@@ -8,7 +8,7 @@ Výchozí zadání tvoří poptávka (2. 9. 2026), nabídka č. 2 (17. 8. 2026),
 
 ### Formuláře od organizací
 
-Formulářů bylo rozesláno 8. Vrátilo se 6 (01 Odbor rozvoje a investic, 02 Odbor školství, 03 Odbor sociálních věcí, 04 RRA PK, 06 CCV, 07 IEVA). P-PINK poslal aktualizaci za rok 2026 a odbor regionálního rozvoje podklad k TWINUP4CE.
+Formulářů bylo rozesláno 8. Vrátilo se 7 (01 Odbor rozvoje a investic, 02 Odbor školství, 03 Odbor sociálních věcí, 04 RRA PK, 05 DSVČ, 06 CCV, 07 IEVA). P-PINK poslal aktualizaci za rok 2026 a odbor regionálního rozvoje podklad k TWINUP4CE.
 
 | Formulář | Organizace | Čeká se na |
 |---|---|---|
@@ -49,12 +49,12 @@ Na webu platí novější údaje z formulářů. Kraj by měl vědět, že se li
 - ReSAO: podle IEVA jde o strategii, ne o projekt. Vést ji jako „další řešenou oblast“?
 - SMART akcelerátor+ II: ověřit oficiální název role P-PINK a termín schválení žádosti.
 - Toulky česko-polským pohraničím vlakem i pěšky: projekt DSVČ, který není ve finální publikaci. Chce ho kraj na webu?
-- Hrady a zámky nás spojují II: publikace uvádí 35 památek z východních Čech, DSVČ 18 hradů a zámků za Pardubický kraj.
 - IDZ: Odbor školství uvádí aktuální etapu 2026 až 2028, Odbor rozvoje a investic a finální publikace etapu od ledna 2025. Který údaj platí?
 
 ### Otázky ze zpětné vazby (11. 12. 2026)
 
-- Podpora DSVČ 2: potvrdit s DSVČ konkrétní aktivity a výsledky za rok 2026, popis je zatím podle projektu z roku 2025.
+- Podpora DSVČ 2: formulář 05 tento projekt nezmiňuje. Potvrdit s DSVČ konkrétní aktivity a výsledky za rok 2026, popis je zatím podle projektu z roku 2025.
+- Poznávací cesty: formulář 05 uvádí 28 cest s 91 účastníky „od roku 2024“, ale součet 9 + 19 odpovídá letům 2025 a 2026 a rok 2024 měl 23 cest. Ověřit s DSVČ.
 - Filmová turistika: přidat i Neziskový sektor? Tým uvedl „možná“.
 - „Divně rozházené pomlčky v přehledu projektů“: upraveny odrážky na kartách v tématu (jeden sloupec). Pokud tým myslel jiné místo, upřesnit.
 - Loga institucí na časové ose: dodat loga a souhlas s jejich užitím.
@@ -132,6 +132,7 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 | 11. 12. 2026 | Cílové skupiny: karty jsou barevně odlišené barvou skupiny a zarovnané i při dvouřádkovém nadtitulku. Patička je přes celou šířku ve čtyřech sloupcích (o webu, navigace, zapojené organizace, užitečné odkazy) se spodním řádkem. Opravena chybějící mezera v textu „18 projektů a 11 oblastí“ na úvodní stránce. | Zpětná vazba týmu. |
 | 11. 12. 2026 | Zapojené organizace: kratší názvy rolí, u dalších partnerů je vedoucí partner projektu označen hvězdičkou s popiskem po najetí myší (pro čtečky textem). | Zpětná vazba týmu: seznam partnerů byl přeplněný. |
 | 11. 12. 2026 | Nový projekt Podpora Destinační společnosti Východní Čechy 2 (DSVČ, MMR, 1 581 294 Kč, leden až prosinec 2026). Popis podle předchozího projektu ve Výroční zprávě DSVČ 2025. Filmová turistika: cílové skupiny Firmy a společnosti a Veřejný sektor. Poznávací cesty: Obce, města a regiony a Veřejný sektor. | Zpětná vazba týmu 11. 12. 2026. |
+| 11. 12. 2026 | Formulář 05 od DSVČ zapracován. Hrady a zámky nás spojují II: rozpočet DSVČ opraven na 139 235 EUR, 18 hradů a zámků za kraj (místo 35 z východních Čech), výsledky online kampaně a sociálních sítí, nová část Pokračování (projekt skončil v březnu 2026, spolupráce pokračuje). Objev skryté skvosty II: DSVČ je partner, ne vedoucí organizace (projekt vede OHK Liberec), výsledky za rok 2026 včetně závěrečné konference. Poznávací cesty: 19 cest v roce 2026, nové trhy a TTD pretour. Kongresová turistika: 18 poptávek v roce 2025, akce roku 2026. Filmová turistika: upravený cíl, 13 poptávek a 5 předpremiér v roce 2026, nové aktivity. Jména kontaktních osob na web nejdou. | Formulář 05 (DSVČ), doručen 11. 12. 2026. |
 
 ## 3. Výsledky testování (3. 12. 2026)
 
