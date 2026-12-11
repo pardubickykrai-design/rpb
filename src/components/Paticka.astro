@@ -1,7 +1,7 @@
 ---
 import Znak from './Znak.astro';
 
-// Patička ve čtyřech sloupcích: o webu, navigace, zapojené organizace a užitečné odkazy (MASTER 8.4).
+// Patička: značka a tři sloupce odkazů (navigace, o iniciativě, užitečné odkazy).
 const odkazy = [
   { nazev: 'Témata', href: '/temata/' },
   { nazev: 'Projekty', href: '/projekty/' },
@@ -15,14 +15,6 @@ const oWebu = [
   { nazev: 'Zdroje', href: '/zdroje/' },
   { nazev: 'Kontakty', href: '/kontakty/' },
   { nazev: 'Prohlášení o přístupnosti', href: '/pristupnost/' },
-];
-// Zapojené organizace, interní odkazy na jejich stránky
-const organizace = [
-  { nazev: 'Regionální rozvojová agentura (RRA PK)', href: '/organizace/rra-pk/' },
-  { nazev: 'Pardubický podnikatelský inkubátor (P-PINK)', href: '/organizace/p-pink/' },
-  { nazev: 'Centrum celoživotního vzdělávání (CCV)', href: '/organizace/ccv-pardubice/' },
-  { nazev: 'Teritoriální pakt zaměstnanosti (TPZ PK)', href: '/organizace/tpz-pk/' },
-  { nazev: 'Destinační společnost Východní Čechy (DSVČ)', href: '/organizace/dsvc/' },
 ];
 // Externí odkazy schválené krajem (3. 12. 2026)
 const uzitecne = [
@@ -47,11 +39,10 @@ const uzitecne = [
     <nav aria-labelledby="pata-web" class="paticka__sloupec">
       <h2 id="pata-web">Na webu</h2>
       <ul>{odkazy.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}</ul>
-      <ul class="paticka__mensi">{oWebu.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}</ul>
     </nav>
-    <nav aria-labelledby="pata-org" class="paticka__sloupec">
-      <h2 id="pata-org">Zapojené organizace</h2>
-      <ul>{organizace.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}</ul>
+    <nav aria-labelledby="pata-iniciativa" class="paticka__sloupec">
+      <h2 id="pata-iniciativa">O iniciativě</h2>
+      <ul>{oWebu.map((o) => <li><a href={o.href}>{o.nazev}</a></li>)}</ul>
     </nav>
     <nav aria-labelledby="pata-odkazy" class="paticka__sloupec">
       <h2 id="pata-odkazy">Užitečné odkazy</h2>
@@ -83,7 +74,6 @@ const uzitecne = [
   .paticka__sloupec { display: flex; flex-direction: column; gap: 10px; }
   .paticka h2 { color: var(--bila); font: 700 12px/1.3 var(--font-text); letter-spacing: .08em; text-transform: uppercase; }
   .paticka ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
-  .paticka__mensi { margin-top: 10px !important; padding-top: 10px !important; border-top: 1px solid rgba(255, 255, 255, .15); }
   .paticka a { display: inline-block; padding: 4px 0; line-height: 1.4; }
   .paticka a:hover { color: var(--bila); text-decoration: underline; }
   .paticka__spodek a { padding: 0; text-decoration: underline; text-underline-offset: 3px; }
