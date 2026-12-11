@@ -77,11 +77,10 @@ Přehled pro IT a bezpečnostního manažera kraje je v `docs/BEZPECNOST.md`. Kr
 
 ### Před spuštěním webu
 
-- Kontakty a Prohlášení o přístupnosti uvádějí jako správce Krajský úřad Pardubického kraje, Odbor rozvoje a investic, Komenského náměstí 125, 532 11 Pardubice. Kraj má ověřit adresu a doplnit e-mail nebo telefon pro dotazy a hlášení chyb.
+- Kontakty a Prohlášení o přístupnosti uvádějí jako správce Krajský úřad Pardubického kraje, Odbor rozvoje a investic, Komenského náměstí 125, 532 11 Pardubice. E-mail kontakt@paradnikraj.cz doplněn 11. 12. 2026 (Kontakty, Prohlášení o přístupnosti, patička).
 - Doména a tarif Vercelu: bezplatný tarif Hobby je podle podmínek Vercelu jen pro nekomerční osobní použití, pro web kraje bude potřeba tarif Pro, případně jiný hosting. Rozhodne kraj.
 - Externí odkazy: kraj schválil odkazy na Pardubický kraj, RRA PK, Datový portál PK a Školský portál PK (patička, stránky kraje a RRA PK). Další adresy z formulářů jsou připravené v `podklady/odkazy-z-formularu.md`, na web jdou jen se souhlasem kraje.
 - Loga: kraj představí 16. 12. 2026 nové logo a novou barevnou škálu, ve které bude i RPB. Po zveřejnění upravit barvy (proměnné v `src/styles/`) a doplnit logo. Loga EU na webu nebudou.
-- Kontaktní e-mail: kraj zvažuje obecnou adresu, případně kontakt na odpovědnou osobu. Čeká se na přesnou adresu.
 - Koordinační platforma: podle kraje se na webu neuvádí.
 - Loga institucí: identita v3 je obsahuje, ale podle zadání se smí použít jen se svolením organizací. Zatím se zobrazují zkratky.
 - Interní stránka `/kontrola-dat/` je dostupná jen při lokální práci (`astro dev`); ve veřejném sestavení přesměruje na úvodní stránku.

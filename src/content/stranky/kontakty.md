@@ -17,6 +17,8 @@ Odbor rozvoje a investic<br>
 Komenského náměstí 125<br>
 532 11 Pardubice
 
+E-mail: [kontakt@paradnikraj.cz](mailto:kontakt@paradnikraj.cz)
+
 ## Našli jste chybu nebo neaktuální údaj?
 
-Údaje k projektům průběžně aktualizujeme se zapojenými organizacemi. Pokud narazíte na chybu nebo zastaralou informaci, napište správci webu. Opravu zajistíme co nejdříve.
+Údaje k projektům průběžně aktualizujeme se zapojenými organizacemi. Pokud narazíte na chybu nebo zastaralou informaci, napište nám na [kontakt@paradnikraj.cz](mailto:kontakt@paradnikraj.cz). Opravu zajistíme co nejdříve.

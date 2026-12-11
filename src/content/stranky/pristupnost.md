@@ -29,7 +29,7 @@ Prohlášení bylo vypracováno dne 3. prosince 2026 na základě vlastního pos
 
 ## Zpětná vazba a kontaktní údaje
 
-Pokud narazíte na problém s přístupností, obraťte se na správce webu: Krajský úřad Pardubického kraje, Odbor rozvoje a investic, Komenského náměstí 125, 532 11 Pardubice. Odpovíme bez zbytečného odkladu.
+Pokud narazíte na problém s přístupností, obraťte se na správce webu e-mailem na [kontakt@paradnikraj.cz](mailto:kontakt@paradnikraj.cz) nebo poštou na adresu Krajský úřad Pardubického kraje, Odbor rozvoje a investic, Komenského náměstí 125, 532 11 Pardubice. Odpovíme bez zbytečného odkladu.
 
 ## Postupy pro prosazování práva
 
